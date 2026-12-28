@@ -1,0 +1,2904 @@
+<!-- شخصی‌سازی آواتار (Avatar Builder) -->
+<!DOCTYPE html><html lang="fa" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>شخصی‌سازی آواتار — Quiz Core RTL</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#F59E0B',
+        'on-primary': '#1C1000',
+        'primary-container': '#D97706',
+        'on-primary-container': '#2A2A2A',
+        'secondary': '#38BDF8',
+        'on-secondary': '#001E2F',
+        'secondary-container': '#1E3A8A',
+        'on-secondary-container': '#E0F2FE',
+        'tertiary': '#A855F7',
+        'on-tertiary': '#171717',
+        'tertiary-container': '#3B0764',
+        'on-tertiary-container': '#F3E8FF',
+        'background': '#071538',
+        'on-background': '#F8FAFC',
+        'surface': '#08183F',
+        'surface-dim': '#040D24',
+        'surface-bright': '#1E3A8A',
+        'surface-container-lowest': '#0D204D',
+        'surface-container-low': '#112659',
+        'surface-container': '#162E6B',
+        'surface-container-high': '#1E3A8A',
+        'surface-container-highest': '#2647A3',
+        'on-surface': '#F8FAFC',
+        'surface-variant': '#1E3A8A',
+        'on-surface-variant': '#CBD5E1',
+        'outline': '#64748B',
+        'outline-variant': '#2B4C8C',
+        'inverse-surface': '#F8FAFC',
+        'inverse-on-surface': '#0F172A',
+        'reading-surface': '#FFFFFF',
+        'on-reading-surface': '#0F172A',
+        'royal-deep': '#071538',
+        'royal-mid': '#153B93',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#064E3B',
+        'on-success-container': '#D1FAE5',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#451A03',
+        'on-warning-container': '#FEF3C7',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#7F1D1D',
+        'on-error-container': '#FEE2E2',
+        'selected': '#38BDF8',
+        'on-selected': '#001E2F',
+        'selected-container': '#0C4A6E',
+        'on-selected-container': '#E0F2FE',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Vazirmatn"', 'sans-serif'],
+        'headline': ['"Vazirmatn"', 'sans-serif'],
+        'title': ['"Vazirmatn"', 'sans-serif'],
+        'body': ['"Vazirmatn"', 'sans-serif'],
+        'label': ['"Vazirmatn"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes ctaShine {
+      0% { transform: translateX(120%); }
+      35%, 100% { transform: translateX(-140%); }
+    }
+    .motion-cta-shine::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+      animation: ctaShine 3.6s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .motion-cta-shine::after { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-royal-deep text-on-surface font-body">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-gradient-to-b from-royal-deep via-royal-mid to-royal-deep relative flex flex-col overflow-x-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Outer Canvas Trivia Doodle Pattern (Backdrop ONLY) -->
+    <svg aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full opacity-[0.09] z-0 text-on-surface">
+      <defs>
+        <pattern id="trivia-doodles-avatar" width="120" height="120" patternUnits="userSpaceOnUse">
+          <text x="16" y="34" fill="currentColor" font-size="24" font-weight="700" transform="rotate(-12 16 34)">؟</text>
+          <path d="M84 18 L76 34 L84 34 L78 48 L94 30 L85 30 Z" fill="currentColor"></path>
+          <path d="M32 82 L36 90 L45 91 L38 97 L40 106 L32 101 L24 106 L26 97 L19 91 L28 90 Z" fill="none" stroke="currentColor" stroke-width="2"></path>
+          <circle cx="92" cy="88" r="9" fill="none" stroke="currentColor" stroke-width="2"></circle>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#trivia-doodles-avatar)"></rect>
+    </svg>
+
+    <!-- Contextual Header -->
+    <header data-slot="avatar-header" class="relative z-10 bg-surface-container-lowest/95 border-b border-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm sticky top-0">
+      <div class="flex items-center gap-gutter-sm">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" data-slot="header-back-trigger" data-motion="card-press" type="button" aria-label="بازگشت" class="min-h-[48px] min-w-[48px] rounded-md bg-surface-container-low text-on-surface border border-outline-variant hover:bg-surface-container active:scale-[0.97] inline-flex items-center justify-center transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+        </button>
+        <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">شخصی‌سازی آواتار</h1>
+      </div>
+
+      <!-- Coin Balance Counter -->
+      <div data-slot="counter-coins" class="min-h-[48px] px-gutter-sm rounded-md bg-surface-container-low border border-outline-variant flex items-center gap-gutter-xs">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" fill="#F59E0B" stroke="#FEF3C7" stroke-width="1.5"></circle>
+          <circle cx="12" cy="12" r="6.5" fill="#D97706"></circle>
+          <text x="12" y="15.5" text-anchor="middle" fill="#FEF3C7" font-size="9" font-weight="700">$</text>
+        </svg>
+        <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">۱۲۴۰</span>
+      </div>
+    </header>
+
+    <main class="relative z-10 flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-lg pb-12">
+
+      <!-- 1. Live Central Avatar Preview Stage (RTL/LTR layout-safe) -->
+      <section data-slot="avatar-preview-stage" aria-label="پیش‌نمایش زنده آواتار" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col items-center gap-gutter-md">
+        <div class="w-full flex items-center justify-between">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">پیش‌نمایش زنده</span>
+          <span id="avatar-save-badge" data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container border border-success/40">تجهیز شده ✓</span>
+        </div>
+
+        <!-- Layered SVG Avatar Stage -->
+        <div class="w-40 h-40 rounded-full bg-surface-container border-4 border-secondary flex items-center justify-center relative overflow-hidden">
+          <svg id="avatar-preview-svg" width="144" height="144" viewBox="0 0 120 120" aria-label="آواتار فعلی">
+            <defs>
+              <linearGradient id="stageBgGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#1E3A8A"></stop>
+                <stop offset="100%" stop-color="#0D204D"></stop>
+              </linearGradient>
+            </defs>
+            <!-- Frame/Backdrop -->
+            <circle id="svg-backdrop" cx="60" cy="60" r="56" fill="url(#stageBgGrad)"></circle>
+            <!-- Shoulders -->
+            <path d="M24 114c4-20 18-30 36-30s32 10 36 30" fill="#38BDF8"></path>
+            <!-- Face -->
+            <circle cx="60" cy="62" r="24" fill="#FDE68A"></circle>
+            <!-- Hair -->
+            <path id="svg-hair" d="M36 58c0-16 11-26 24-26s24 10 24 26c-4-8-14-12-24-12s-20 4-24 12z" fill="#1E293B"></path>
+            <!-- Eyes -->
+            <circle id="svg-eye-l" cx="51" cy="62" r="3.2" fill="#0F172A"></circle>
+            <circle id="svg-eye-r" cx="69" cy="62" r="3.2" fill="#0F172A"></circle>
+            <!-- Mouth -->
+            <path id="svg-mouth" d="M52 74c3 4 13 4 16 0" fill="none" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"></path>
+            <!-- Hat / Headwear -->
+            <g id="svg-hat">
+              <path d="M40 38 L46 22 L60 30 L74 22 L80 38 Z" fill="#F59E0B" stroke="#FEF3C7" stroke-width="1.5" stroke-linejoin="round"></path>
+            </g>
+          </svg>
+        </div>
+
+        <!-- RTL/LTR Safe Dual CTAs -->
+        <div class="w-full grid grid-cols-2 gap-gutter-sm">
+          <button id="avatar-randomize-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" data-slot="action-avatar-randomize" data-motion="card-press" type="button" class="min-h-[48px] px-gutter-md rounded-md bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low active:scale-[0.98] inline-flex items-center justify-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">casino</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">تصادفی</span>
+          </button>
+
+          <button id="avatar-save-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" data-slot="action-avatar-save" data-motion="cta-shine" type="button" class="relative overflow-hidden motion-cta-shine min-h-[48px] px-gutter-md rounded-md bg-primary text-on-primary border-b-4 border-primary-container hover:brightness-105 active:scale-[0.98] inline-flex items-center justify-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">ذخیره و استفاده</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 2. Layer Selector Tabs -->
+      <section data-slot="avatar-layer-tabs" aria-label="لایه‌های آواتار" class="flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">انتخاب بخش</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">۶ لایه</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-xs overflow-x-auto pb-gutter-xs" role="tablist">
+          <button type="button" role="tab" aria-selected="true" data-layer="hat" class="layer-tab min-h-[48px] px-gutter-md rounded-md bg-selected-container border-2 border-secondary text-on-selected-container whitespace-nowrap shrink-0 inline-flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">crown</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">کلاه و سربند</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-layer="hair" class="layer-tab min-h-[48px] px-gutter-md rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface whitespace-nowrap shrink-0 inline-flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">face</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">مدل مو</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-layer="hairColor" class="layer-tab min-h-[48px] px-gutter-md rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface whitespace-nowrap shrink-0 inline-flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">palette</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">رنگ مو</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-layer="eyeColor" class="layer-tab min-h-[48px] px-gutter-md rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface whitespace-nowrap shrink-0 inline-flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">visibility</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">رنگ چشم</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-layer="mouth" class="layer-tab min-h-[48px] px-gutter-md rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface whitespace-nowrap shrink-0 inline-flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">sentiment_satisfied</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">دهان و حالت</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-layer="backdrop" class="layer-tab min-h-[48px] px-gutter-md rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface whitespace-nowrap shrink-0 inline-flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">filter_frames</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">قاب و پس‌زمینه</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 3. Item Inventory Grid (Owned, Locked, Equipped) -->
+      <section data-slot="avatar-item-grid" aria-label="آیتم‌های موجود" class="flex flex-col gap-gutter-sm">
+        <div id="inventory-grid" class="grid grid-cols-3 gap-gutter-sm">
+          <!-- Item 1: Equipped -->
+          <button type="button" data-item-id="hat-crown" data-status="equipped" data-motion="card-press" class="item-card min-h-[112px] p-gutter-sm rounded-md bg-selected-container border-2 border-secondary text-on-selected-container flex flex-col items-center justify-between gap-gutter-xs">
+            <span class="w-full flex justify-end">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-1.5 rounded bg-secondary text-on-secondary">فعال</span>
+            </span>
+            <span class="material-symbols-outlined text-[28px] text-primary" aria-hidden="true">crown</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-center">تاج طلایی</span>
+          </button>
+
+          <!-- Item 2: Owned -->
+          <button type="button" data-item-id="hat-none" data-status="owned" data-motion="card-press" class="item-card min-h-[112px] p-gutter-sm rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container-low flex flex-col items-center justify-between gap-gutter-xs">
+            <span class="w-full flex justify-end">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">دارید</span>
+            </span>
+            <span class="material-symbols-outlined text-[28px] text-on-surface-variant" aria-hidden="true">block</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-center">بدون کلاه</span>
+          </button>
+
+          <!-- Item 3: Owned -->
+          <button type="button" data-item-id="hat-cap" data-status="owned" data-motion="card-press" class="item-card min-h-[112px] p-gutter-sm rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container-low flex flex-col items-center justify-between gap-gutter-xs">
+            <span class="w-full flex justify-end">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">دارید</span>
+            </span>
+            <span class="material-symbols-outlined text-[28px] text-secondary" aria-hidden="true">school</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-center">کلاه دانش</span>
+          </button>
+
+          <!-- Item 4: Locked (Coins) -->
+          <button type="button" data-item-id="hat-helm" data-status="locked" data-motion="card-press" class="item-card min-h-[112px] p-gutter-sm rounded-md bg-surface-container-low/80 border border-outline-variant text-on-surface-variant flex flex-col items-center justify-between gap-gutter-xs">
+            <span class="w-full flex items-center justify-between">
+              <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">lock</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">۲۵۰ سکه</span>
+            </span>
+            <span class="material-symbols-outlined text-[28px]" aria-hidden="true">security</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-center">کلاهخود</span>
+          </button>
+
+          <!-- Item 5: Locked (Level) -->
+          <button type="button" data-item-id="hat-wizard" data-status="locked" data-motion="card-press" class="item-card min-h-[112px] p-gutter-sm rounded-md bg-surface-container-low/80 border border-outline-variant text-on-surface-variant flex flex-col items-center justify-between gap-gutter-xs">
+            <span class="w-full flex items-center justify-between">
+              <span class="material-symbols-outlined text-[16px] text-secondary" aria-hidden="true">lock</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary tabular-nums">سطح ۱۵</span>
+            </span>
+            <span class="material-symbols-outlined text-[28px]" aria-hidden="true">auto_awesome</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-center">کلاه جادو</span>
+          </button>
+
+          <!-- Item 6: Locked (Coins) -->
+          <button type="button" data-item-id="hat-headphones" data-status="locked" data-motion="card-press" class="item-card min-h-[112px] p-gutter-sm rounded-md bg-surface-container-low/80 border border-outline-variant text-on-surface-variant flex flex-col items-center justify-between gap-gutter-xs">
+            <span class="w-full flex items-center justify-between">
+              <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">lock</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">۴۰۰ سکه</span>
+            </span>
+            <span class="material-symbols-outlined text-[28px]" aria-hidden="true">headphones</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-center">هدفون گیمینگ</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 4. Quick "Get More Items" Link to Shop -->
+      <section data-slot="avatar-shop-link" aria-label="فروشگاه آیتم‌ها">
+        <button type="button" data-slot="action-go-shop" data-motion="card-press" class="min-h-[48px] w-full px-gutter-lg py-gutter-md rounded-md bg-surface-container-lowest border border-outline-variant hover:bg-surface-container-low active:scale-[0.98] flex items-center justify-between gap-gutter-sm">
+          <span class="inline-flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">storefront</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">دریافت آیتم‌های بیشتر از فروشگاه</span>
+          </span>
+          <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">chevron_left</span>
+        </button>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var saveBadge = document.getElementById('avatar-save-badge');
+      var svgHat = document.getElementById('svg-hat');
+      var svgHair = document.getElementById('svg-hair');
+      var svgEyeL = document.getElementById('svg-eye-l');
+      var svgEyeR = document.getElementById('svg-eye-r');
+      var svgMouth = document.getElementById('svg-mouth');
+
+      var hairColors = ['#1E293B', '#92400E', '#F59E0B', '#38BDF8'];
+      var eyeColors = ['#0F172A', '#1D4ED8', '#15803D', '#7E22CE'];
+      var mouths = [
+        'M52 74c3 4 13 4 16 0',
+        'M52 75h16',
+        'M50 72c4 7 16 7 20 0'
+      ];
+
+      // Tab switching
+      document.querySelectorAll('.layer-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          document.querySelectorAll('.layer-tab').forEach(function (t) {
+            t.setAttribute('aria-selected', 'false');
+            t.className = 'layer-tab min-h-[48px] px-gutter-md rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface whitespace-nowrap shrink-0 inline-flex items-center gap-gutter-xs';
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.className = 'layer-tab min-h-[48px] px-gutter-md rounded-md bg-selected-container border-2 border-secondary text-on-selected-container whitespace-nowrap shrink-0 inline-flex items-center gap-gutter-xs';
+        });
+      });
+
+      // Item equip interaction for owned items
+      document.querySelectorAll('.item-card').forEach(function (card) {
+        card.addEventListener('click', function () {
+          if (card.getAttribute('data-status') === 'locked') {
+            return;
+          }
+          document.querySelectorAll('.item-card').forEach(function (c) {
+            if (c.getAttribute('data-status') !== 'locked') {
+              c.setAttribute('data-status', 'owned');
+              c.className = 'item-card min-h-[112px] p-gutter-sm rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container-low flex flex-col items-center justify-between gap-gutter-xs';
+              c.querySelector('span > span').textContent = 'دارید';
+              c.querySelector('span > span').className = 'font-label text-label-sm text-on-surface-variant';
+            }
+          });
+          card.setAttribute('data-status', 'equipped');
+          card.className = 'item-card min-h-[112px] p-gutter-sm rounded-md bg-selected-container border-2 border-secondary text-on-selected-container flex flex-col items-center justify-between gap-gutter-xs';
+          card.querySelector('span > span').textContent = 'فعال';
+          card.querySelector('span > span').className = 'font-label text-label-sm px-1.5 rounded bg-secondary text-on-secondary';
+
+          var id = card.getAttribute('data-item-id');
+          svgHat.style.display = id === 'hat-none' ? 'none' : 'block';
+          saveBadge.textContent = 'ذخیره نشده';
+        });
+      });
+
+      // Randomize preview
+      document.getElementById('avatar-randomize-btn').addEventListener('click', function () {
+        var hc = hairColors[Math.floor(Math.random() * hairColors.length)];
+        var ec = eyeColors[Math.floor(Math.random() * eyeColors.length)];
+        var m = mouths[Math.floor(Math.random() * mouths.length)];
+        svgHair.setAttribute('fill', hc);
+        svgEyeL.setAttribute('fill', ec);
+        svgEyeR.setAttribute('fill', ec);
+        svgMouth.setAttribute('d', m);
+        svgHat.style.display = Math.random() > 0.35 ? 'block' : 'none';
+        saveBadge.textContent = 'ذخیره نشده';
+      });
+
+      // Save / Equip
+      document.getElementById('avatar-save-btn').addEventListener('click', function () {
+        saveBadge.textContent = 'تجهیز شده ✓';
+      });
+    })();
+  </script>
+
+
+</body></html>
+
+<!-- تنظیمات (Settings) -->
+<!DOCTYPE html><html lang="fa" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تنظیمات — Quiz Core RTL</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#F59E0B',
+        'on-primary': '#1C1000',
+        'primary-container': '#D97706',
+        'on-primary-container': '#2A2A2A',
+        'secondary': '#38BDF8',
+        'on-secondary': '#001E2F',
+        'secondary-container': '#1E3A8A',
+        'on-secondary-container': '#E0F2FE',
+        'tertiary': '#A855F7',
+        'on-tertiary': '#171717',
+        'tertiary-container': '#3B0764',
+        'on-tertiary-container': '#F3E8FF',
+        'background': '#071538',
+        'on-background': '#F8FAFC',
+        'surface': '#08183F',
+        'surface-dim': '#040D24',
+        'surface-bright': '#1E3A8A',
+        'surface-container-lowest': '#0D204D',
+        'surface-container-low': '#112659',
+        'surface-container': '#162E6B',
+        'surface-container-high': '#1E3A8A',
+        'surface-container-highest': '#2647A3',
+        'on-surface': '#F8FAFC',
+        'surface-variant': '#1E3A8A',
+        'on-surface-variant': '#CBD5E1',
+        'outline': '#64748B',
+        'outline-variant': '#2B4C8C',
+        'inverse-surface': '#F8FAFC',
+        'inverse-on-surface': '#0F172A',
+        'reading-surface': '#FFFFFF',
+        'on-reading-surface': '#0F172A',
+        'royal-deep': '#071538',
+        'royal-mid': '#153B93',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#064E3B',
+        'on-success-container': '#D1FAE5',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#451A03',
+        'on-warning-container': '#FEF3C7',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#7F1D1D',
+        'on-error-container': '#FEE2E2',
+        'selected': '#38BDF8',
+        'on-selected': '#001E2F',
+        'selected-container': '#0C4A6E',
+        'on-selected-container': '#E0F2FE',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Vazirmatn"', 'sans-serif'],
+        'headline': ['"Vazirmatn"', 'sans-serif'],
+        'title': ['"Vazirmatn"', 'sans-serif'],
+        'body': ['"Vazirmatn"', 'sans-serif'],
+        'label': ['"Vazirmatn"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes ctaShine {
+      0% { transform: translateX(120%); }
+      35%, 100% { transform: translateX(-140%); }
+    }
+    .motion-cta-shine::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+      animation: ctaShine 3.6s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .motion-cta-shine::after { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-royal-deep text-on-surface font-body">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-gradient-to-b from-royal-deep via-royal-mid to-royal-deep relative flex flex-col overflow-x-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Outer Canvas Trivia Doodle Pattern (Backdrop ONLY) -->
+    <svg aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full opacity-[0.09] z-0 text-on-surface">
+      <defs>
+        <pattern id="trivia-doodles-settings" width="120" height="120" patternUnits="userSpaceOnUse">
+          <text x="16" y="34" fill="currentColor" font-size="24" font-weight="700" transform="rotate(-12 16 34)">؟</text>
+          <path d="M84 18 L76 34 L84 34 L78 48 L94 30 L85 30 Z" fill="currentColor"></path>
+          <path d="M32 82 L36 90 L45 91 L38 97 L40 106 L32 101 L24 106 L26 97 L19 91 L28 90 Z" fill="none" stroke="currentColor" stroke-width="2"></path>
+          <circle cx="92" cy="88" r="9" fill="none" stroke="currentColor" stroke-width="2"></circle>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#trivia-doodles-settings)"></rect>
+    </svg>
+
+    <!-- Contextual Header -->
+    <header data-slot="settings-header" class="relative z-10 bg-surface-container-lowest/95 border-b border-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm sticky top-0">
+      <div class="flex items-center gap-gutter-sm">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" data-slot="header-back-trigger" data-motion="card-press" type="button" aria-label="بازگشت" class="min-h-[48px] min-w-[48px] rounded-md bg-surface-container-low text-on-surface border border-outline-variant hover:bg-surface-container active:scale-[0.97] inline-flex items-center justify-center transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+        </button>
+        <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">تنظیمات</h1>
+      </div>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-surface-container text-on-surface-variant border border-outline-variant">پیکربندی</span>
+    </header>
+
+    <main class="relative z-10 flex-1 px-page-margin py-gutter-lg flex flex-col gap-section pb-12">
+
+      <!-- 1. Language & Theme -->
+      <section data-slot="settings-language-theme" aria-label="زبان و پوسته" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">translate</span>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">زبان و پوسته</h2>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">چندزبانه</span>
+        </div>
+
+        <!-- Language Selector -->
+        <div data-slot="language-selector" class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">زبان رابط کاربری</span>
+          <div class="grid grid-cols-3 gap-gutter-xs">
+            <button type="button" data-lang="fa" data-motion="card-press" class="lang-btn min-h-[48px] px-gutter-sm rounded-md bg-selected-container border-2 border-secondary text-on-selected-container active:scale-[0.98] inline-flex items-center justify-center">
+              <span data-design-text-token="label-md" class="font-label text-label-md">فارسی</span>
+            </button>
+            <button type="button" data-lang="en" data-motion="card-press" class="lang-btn min-h-[48px] px-gutter-sm rounded-md bg-surface-container-low border border-outline-variant text-on-surface hover:bg-surface-container active:scale-[0.98] inline-flex items-center justify-center">
+              <span data-design-text-token="label-md" class="font-label text-label-md">انگلیسی</span>
+            </button>
+            <button type="button" data-lang="ext" data-motion="card-press" class="lang-btn min-h-[48px] px-gutter-sm rounded-md bg-surface-container-low border border-dashed border-outline-variant text-on-surface-variant hover:bg-surface-container active:scale-[0.98] inline-flex items-center justify-center">
+              <span data-design-text-token="label-md" class="font-label text-label-md">+ زبان جدید</span>
+            </button>
+          </div>
+          <p id="direction-note" data-design-text-token="label-md" class="font-label text-label-md text-secondary pt-gutter-xs">
+            جهت چیدمان: راست‌به‌چپ — هر زبان به صورت مستقل و بدون متن ترکیبی نمایش داده می‌شود
+          </p>
+        </div>
+
+        <!-- Theme Selector -->
+        <div data-slot="theme-selector" class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-outline-variant">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">حالت نمایش (پس‌زمینه آبی سلطنتی حفظ می‌شود)</span>
+          <div class="grid grid-cols-3 gap-gutter-xs">
+            <button type="button" data-theme="dark" data-motion="card-press" class="theme-btn min-h-[48px] px-gutter-xs rounded-md bg-selected-container border-2 border-secondary text-on-selected-container active:scale-[0.98] inline-flex items-center justify-center text-center">
+              <span data-design-text-token="label-md" class="font-label text-label-md">تاریک بازی</span>
+            </button>
+            <button type="button" data-theme="light" data-motion="card-press" class="theme-btn min-h-[48px] px-gutter-xs rounded-md bg-surface-container-low border border-outline-variant text-on-surface hover:bg-surface-container active:scale-[0.98] inline-flex items-center justify-center text-center">
+              <span data-design-text-token="label-md" class="font-label text-label-md">روشن خوانا</span>
+            </button>
+            <button type="button" data-theme="system" data-motion="card-press" class="theme-btn min-h-[48px] px-gutter-xs rounded-md bg-surface-container-low border border-outline-variant text-on-surface hover:bg-surface-container active:scale-[0.98] inline-flex items-center justify-center text-center">
+              <span data-design-text-token="label-md" class="font-label text-label-md">سیستم</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Audio & Haptics -->
+      <section data-slot="settings-audio-haptics" aria-label="صدا و بازخورد لمسی" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm pb-gutter-xs">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">volume_up</span>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">صدا و بازخورد لمسی</h2>
+          </div>
+          <button id="audio-test-btn" type="button" data-slot="audio-test-trigger" data-motion="card-press" class="min-h-[48px] px-gutter-md rounded-md bg-surface-container text-secondary border border-secondary/40 hover:bg-surface-container-high active:scale-[0.97] inline-flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_arrow</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">تست</span>
+          </button>
+        </div>
+
+        <p id="audio-test-feedback" hidden data-design-text-token="label-md" class="font-label text-label-md text-on-success-container bg-success-container px-gutter-md py-gutter-xs rounded-md border border-success/40">
+          پخش افکت صوتی و لرزش تست با موفقیت انجام شد ✓
+        </p>
+
+        <!-- Toggle Rows -->
+        <button type="button" role="switch" aria-checked="true" data-slot="toggle-sfx" class="setting-switch min-h-[48px] w-full px-gutter-md py-gutter-xs rounded-md bg-surface-container-low border border-outline-variant flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">افکت‌های صوتی</span>
+          <span class="switch-track w-11 h-6 rounded-full bg-secondary p-0.5 flex items-center justify-end transition-colors">
+            <span class="w-5 h-5 rounded-full bg-on-secondary"></span>
+          </span>
+        </button>
+
+        <button type="button" role="switch" aria-checked="true" data-slot="toggle-music" class="setting-switch min-h-[48px] w-full px-gutter-md py-gutter-xs rounded-md bg-surface-container-low border border-outline-variant flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">موسیقی پس‌زمینه</span>
+          <span class="switch-track w-11 h-6 rounded-full bg-secondary p-0.5 flex items-center justify-end transition-colors">
+            <span class="w-5 h-5 rounded-full bg-on-secondary"></span>
+          </span>
+        </button>
+
+        <button type="button" role="switch" aria-checked="false" data-slot="toggle-mute-all" class="setting-switch min-h-[48px] w-full px-gutter-md py-gutter-xs rounded-md bg-surface-container-low border border-outline-variant flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">بی‌صدا کردن سریع همه</span>
+          <span class="switch-track w-11 h-6 rounded-full bg-surface-container p-0.5 flex items-center justify-start border border-outline-variant transition-colors">
+            <span class="w-5 h-5 rounded-full bg-on-surface-variant"></span>
+          </span>
+        </button>
+
+        <button type="button" role="switch" aria-checked="true" data-slot="toggle-haptics" class="setting-switch min-h-[48px] w-full px-gutter-md py-gutter-xs rounded-md bg-surface-container-low border border-outline-variant flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">لرزش و بازخورد لمسی</span>
+          <span class="switch-track w-11 h-6 rounded-full bg-secondary p-0.5 flex items-center justify-end transition-colors">
+            <span class="w-5 h-5 rounded-full bg-on-secondary"></span>
+          </span>
+        </button>
+      </section>
+
+      <!-- 3. Account, Sync & Security -->
+      <section data-slot="settings-account-security" aria-label="حساب کاربری، همگام‌سازی و امنیت" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">verified_user</span>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">حساب، همگام‌سازی و امنیت</h2>
+          </div>
+          <!-- Cloud Sync Status Badge -->
+          <span data-slot="cloud-sync-status" data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container border border-success/40 inline-flex items-center gap-1">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">cloud_done</span>
+            همگام‌سازی فعال
+          </span>
+        </div>
+
+        <!-- Guest Account Warning Slot -->
+        <div data-slot="guest-account-warning" class="rounded-md bg-warning-container border border-warning/60 p-gutter-md flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-[20px] text-on-warning-container shrink-0 mt-0.5" aria-hidden="true">warning</span>
+          <div class="flex flex-col gap-0.5">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-warning-container">حساب مهمان متصل نشده است</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-warning-container">برای جلوگیری از حذف امتیازات سطح ۱۲، جیمیل یا شماره موبایل خود را متصل کنید.</span>
+          </div>
+        </div>
+
+        <!-- Account Conflict Notice Slot -->
+        <div id="conflict-notice" data-slot="account-conflict-notice" class="rounded-md bg-secondary-container border border-secondary/60 p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] text-on-secondary-container shrink-0 mt-0.5" aria-hidden="true">sync_problem</span>
+            <div class="flex flex-col gap-0.5">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-secondary-container">تداخل حساب شناسایی شد (اسلات تداخل)</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-secondary-container">حساب دیگری با این جیمیل در سطح ۱۸ ذخیره شده است. حساب مورد نظر را انتخاب کنید.</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-xs">
+            <button type="button" data-motion="card-press" class="min-h-[48px] px-gutter-sm rounded-md bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container">
+              <span data-design-text-token="label-md" class="font-label text-label-md">حفظ حساب فعلی</span>
+            </button>
+            <button type="button" data-motion="card-press" class="min-h-[48px] px-gutter-sm rounded-md bg-secondary text-on-secondary hover:brightness-105">
+              <span data-design-text-token="label-md" class="font-label text-label-md">بازیابی سطح ۱۸</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Link/Change Gmail -->
+        <div data-slot="account-link-gmail" class="rounded-md bg-surface-container-low border border-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">حساب جیمیل</span>
+            <span id="gmail-status-text" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant truncate">متصل نشده</span>
+          </div>
+          <button id="open-gmail-otp" type="button" data-motion="card-press" class="min-h-[48px] px-gutter-md rounded-md bg-primary text-on-primary border-b-2 border-primary-container hover:brightness-105 active:scale-[0.98] shrink-0 inline-flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">mail</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">اتصال جیمیل</span>
+          </button>
+        </div>
+
+        <!-- Link/Change Mobile Number -->
+        <div data-slot="account-link-mobile" class="rounded-md bg-surface-container-low border border-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">شماره موبایل</span>
+            <span id="mobile-status-text" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">۰۹۱۲ *** ۴۵۶۷ (تایید نشده)</span>
+          </div>
+          <button id="open-mobile-otp" type="button" data-motion="card-press" class="min-h-[48px] px-gutter-md rounded-md bg-surface-container text-on-surface border border-outline-variant hover:bg-surface-container-high active:scale-[0.98] shrink-0 inline-flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">smartphone</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">تایید شماره</span>
+          </button>
+        </div>
+
+        <!-- 2FA Toggle & Active Method -->
+        <div data-slot="account-2fa" class="rounded-md bg-surface-container-low border border-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-0.5">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">تایید دو مرحله‌ای</span>
+            <span id="tfa-method-text" data-design-text-token="label-md" class="font-label text-label-md text-secondary">روش فعال: پیامک</span>
+          </div>
+          <button id="tfa-toggle-btn" type="button" role="switch" aria-checked="true" aria-label="تغییر وضعیت تایید دو مرحله‌ای" class="min-h-[48px] px-gutter-xs inline-flex items-center">
+            <span id="tfa-track" class="w-11 h-6 rounded-full bg-secondary p-0.5 flex items-center justify-end transition-colors">
+              <span class="w-5 h-5 rounded-full bg-on-secondary"></span>
+            </span>
+          </button>
+        </div>
+
+        <!-- Logout & Collapsed Danger Zone -->
+        <div class="flex flex-col gap-gutter-sm pt-gutter-xs border-t border-outline-variant">
+          <button id="logout-trigger-btn" type="button" data-slot="account-logout" data-motion="card-press" class="min-h-[48px] w-full px-gutter-md rounded-md bg-surface-container-low border border-outline-variant text-on-surface hover:bg-surface-container active:scale-[0.98] flex items-center justify-between">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">خروج از حساب کاربری</span>
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">logout</span>
+          </button>
+
+          <!-- Collapsed Danger Zone -->
+          <details data-slot="account-delete-danger" class="rounded-md bg-surface-container-low border border-error/40 overflow-hidden">
+            <summary class="min-h-[48px] px-gutter-md flex items-center justify-between cursor-pointer list-none">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-error-container">منطقه خطر: حذف حساب کاربری</span>
+              <span class="material-symbols-outlined text-[20px] text-on-error-container" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="px-gutter-md pb-gutter-md pt-gutter-xs flex flex-col gap-gutter-sm border-t border-error/30">
+              <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">
+                با حذف حساب، تمام سکه‌ها، تاریخچه دوئل‌ها و آواتارها برای همیشه پاک می‌شوند.
+              </p>
+              <button id="delete-account-trigger-btn" type="button" data-motion="card-press" class="min-h-[48px] w-full px-gutter-md rounded-md bg-error text-on-error hover:brightness-110 active:scale-[0.98] inline-flex items-center justify-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete_forever</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">درخواست حذف دائمی حساب</span>
+              </button>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- 4. Notifications & Gameplay -->
+      <section data-slot="settings-notifications" aria-label="اعلان‌ها و گیم‌پلی" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-xs pb-gutter-xs">
+          <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">notifications</span>
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">اعلان‌ها و گیم‌پلی</h2>
+        </div>
+
+        <button type="button" role="switch" aria-checked="true" data-slot="notify-turn-alerts" class="setting-switch min-h-[48px] w-full px-gutter-md py-gutter-xs rounded-md bg-surface-container-low border border-outline-variant flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">اعلان نوبت بازی</span>
+          <span class="switch-track w-11 h-6 rounded-full bg-secondary p-0.5 flex items-center justify-end transition-colors">
+            <span class="w-5 h-5 rounded-full bg-on-secondary"></span>
+          </span>
+        </button>
+
+        <button type="button" role="switch" aria-checked="true" data-slot="notify-friend-invites" class="setting-switch min-h-[48px] w-full px-gutter-md py-gutter-xs rounded-md bg-surface-container-low border border-outline-variant flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">دعوت‌نامه دوستان</span>
+          <span class="switch-track w-11 h-6 rounded-full bg-secondary p-0.5 flex items-center justify-end transition-colors">
+            <span class="w-5 h-5 rounded-full bg-on-secondary"></span>
+          </span>
+        </button>
+
+        <button type="button" role="switch" aria-checked="false" data-slot="gameplay-dnd" class="setting-switch min-h-[48px] w-full px-gutter-md py-gutter-xs rounded-md bg-surface-container-low border border-outline-variant flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">حالت مزاحم نشوید حین دوئل</span>
+          <span class="switch-track w-11 h-6 rounded-full bg-surface-container p-0.5 flex items-center justify-start border border-outline-variant transition-colors">
+            <span class="w-5 h-5 rounded-full bg-on-surface-variant"></span>
+          </span>
+        </button>
+      </section>
+
+      <!-- 5. Support & Legal -->
+      <section data-slot="settings-support-legal" aria-label="پشتیبانی و قوانین" class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col divide-y divide-outline-variant">
+        <button type="button" data-slot="support-contact" class="min-h-[48px] px-gutter-lg py-gutter-md hover:bg-surface-container-low flex items-center justify-between text-right">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">تماس با ما / گزارش خطا</span>
+          <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">chevron_left</span>
+        </button>
+        <button type="button" data-slot="legal-privacy" class="min-h-[48px] px-gutter-lg py-gutter-md hover:bg-surface-container-low flex items-center justify-between text-right">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">حریم خصوصی</span>
+          <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">chevron_left</span>
+        </button>
+        <button type="button" data-slot="legal-terms" class="min-h-[48px] px-gutter-lg py-gutter-md hover:bg-surface-container-low flex items-center justify-between text-right">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">قوانین و مقررات</span>
+          <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">chevron_left</span>
+        </button>
+      </section>
+
+      <footer data-slot="app-version-footer" class="text-center pb-gutter-md">
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">نسخه ۱.۴.۲ • بیلد ۲۴۰۸</span>
+      </footer>
+
+    </main>
+
+    <!-- MODAL 1: Verification & 2FA OTP Sheet -->
+    <div id="otp-modal" hidden data-slot="modal-verification-otp" role="dialog" aria-modal="true" aria-labelledby="otp-modal-title" class="fixed inset-0 z-50 bg-surface-dim/85 flex items-end sm:items-center justify-center p-page-margin">
+      <div class="w-full max-w-md bg-surface-container-lowest border-2 border-secondary/50 rounded-lg p-gutter-xl flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">pin</span>
+            <h3 id="otp-modal-title" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">تایید کد ۶ رقمی</h3>
+          </div>
+          <button id="close-otp-modal" type="button" aria-label="بستن" class="min-h-[48px] min-w-[48px] rounded-md bg-surface-container-low border border-outline-variant hover:bg-surface-container inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px] text-on-surface" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <p id="otp-target-desc" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+          کد ۶ رقمی ارسال‌شده به <span class="font-mono text-on-surface" dir="ltr">player@gmail.com</span> را وارد کنید.
+        </p>
+
+        <!-- Quick Demo State Switcher (Waiting / Error / Success) -->
+        <div class="grid grid-cols-3 gap-gutter-xs">
+          <button type="button" data-otp-state="waiting" class="otp-state-pill min-h-[48px] px-gutter-xs rounded-md bg-selected-container border border-secondary text-on-selected-container">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">در انتظار کد</span>
+          </button>
+          <button type="button" data-otp-state="error" class="otp-state-pill min-h-[48px] px-gutter-xs rounded-md bg-surface-container-low border border-outline-variant text-on-surface">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">حالت خطا</span>
+          </button>
+          <button type="button" data-otp-state="success" class="otp-state-pill min-h-[48px] px-gutter-xs rounded-md bg-surface-container-low border border-outline-variant text-on-surface">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">تایید موفق</span>
+          </button>
+        </div>
+
+        <!-- Waiting / Error Form Area -->
+        <div id="otp-form-area" class="flex flex-col gap-gutter-sm">
+          <label for="otp-input" class="sr-only">کد ۶ رقمی تایید</label>
+          <input id="otp-input" type="text" inputmode="numeric" maxlength="6" dir="ltr" value="482910" class="min-h-[48px] w-full px-gutter-md rounded-md bg-surface-container-low border border-outline-variant text-on-surface font-mono text-title-lg text-center tracking-widest tabular-nums focus:border-secondary focus:ring-secondary">
+
+          <!-- Error Banner -->
+          <div id="otp-error-banner" hidden class="rounded-md bg-error-container border border-error p-gutter-sm flex items-center gap-gutter-xs text-on-error-container">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">error</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">کد وارد شده نامعتبر یا منقضی شده است.</span>
+          </div>
+
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <button id="otp-resend-btn" type="button" class="min-h-[48px] px-gutter-sm rounded-md text-secondary hover:bg-surface-container-low inline-flex items-center gap-1">
+              <span data-design-text-token="label-md" class="font-label text-label-md">ارسال مجدد کد</span>
+              <span id="otp-timer" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">(۰۰:۴۵)</span>
+            </button>
+            <button id="otp-change-target-btn" type="button" class="min-h-[48px] px-gutter-sm rounded-md text-on-surface-variant hover:bg-surface-container-low">
+              <span data-design-text-token="label-md" class="font-label text-label-md">تغییر ایمیل / شماره</span>
+            </button>
+          </div>
+
+          <button id="otp-submit-btn" type="button" class="relative overflow-hidden motion-cta-shine min-h-[48px] w-full px-gutter-xl rounded-md bg-primary text-on-primary border-b-4 border-primary-container hover:brightness-105 inline-flex items-center justify-center">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">تایید و ثبت</span>
+          </button>
+        </div>
+
+        <!-- Success Confirmation Area -->
+        <div id="otp-success-area" hidden class="rounded-md bg-success-container border border-success p-gutter-lg flex flex-col items-center text-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[36px] text-on-success-container" aria-hidden="true">check_circle</span>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-success-container">تایید با موفقیت انجام شد!</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-success-container">اطلاعات حساب شما به فضای ابری متصل شد.</span>
+          <button id="otp-done-btn" type="button" class="min-h-[48px] w-full mt-gutter-xs px-gutter-lg rounded-md bg-surface-container-lowest text-on-surface border border-outline-variant">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">بازگشت به تنظیمات</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL 2: Secondary Confirmation (2FA Disable / Logout / Delete Account) -->
+    <div id="confirm-modal" hidden data-slot="modal-secondary-confirm" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title" class="fixed inset-0 z-50 bg-surface-dim/85 flex items-center justify-center p-page-margin">
+      <div class="w-full max-w-md bg-surface-container-lowest border-2 border-error/60 rounded-lg p-gutter-xl flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[24px] text-error" aria-hidden="true">gpp_maybe</span>
+          <h3 id="confirm-modal-title" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">تایید نهایی عملیات</h3>
+        </div>
+        <p id="confirm-modal-body" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+          آیا از انجام این عملیات مطمئن هستید؟
+        </p>
+        <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
+          <button id="confirm-cancel-btn" type="button" class="min-h-[48px] px-gutter-md rounded-md bg-surface-container-low text-on-surface border border-outline-variant hover:bg-surface-container">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">انصراف</span>
+          </button>
+          <button id="confirm-proceed-btn" type="button" class="min-h-[48px] px-gutter-md rounded-md bg-error text-on-error hover:brightness-110">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">تایید می‌کنم</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      // Language direction preview
+      var dirNote = document.getElementById('direction-note');
+      document.querySelectorAll('.lang-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.lang-btn').forEach(function (b) {
+            b.className = 'lang-btn min-h-[48px] px-gutter-sm rounded-md bg-surface-container-low border border-outline-variant text-on-surface hover:bg-surface-container active:scale-[0.98] inline-flex items-center justify-center';
+          });
+          btn.className = 'lang-btn min-h-[48px] px-gutter-sm rounded-md bg-selected-container border-2 border-secondary text-on-selected-container active:scale-[0.98] inline-flex items-center justify-center';
+          var lang = btn.getAttribute('data-lang');
+          if (lang === 'en') {
+            document.documentElement.setAttribute('dir', 'ltr');
+            dirNote.textContent = 'Layout direction: Left-to-Right (LTR) preview active';
+          } else {
+            document.documentElement.setAttribute('dir', 'rtl');
+            dirNote.textContent = 'جهت چیدمان: راست‌به‌چپ (RTL) — آماده سوئیچ به LTR بدون بهم‌ریختگی';
+          }
+        });
+      });
+
+      // Theme selector active state
+      document.querySelectorAll('.theme-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.theme-btn').forEach(function (b) {
+            b.className = 'theme-btn min-h-[48px] px-gutter-xs rounded-md bg-surface-container-low border border-outline-variant text-on-surface hover:bg-surface-container active:scale-[0.98] inline-flex items-center justify-center text-center';
+          });
+          btn.className = 'theme-btn min-h-[48px] px-gutter-xs rounded-md bg-selected-container border-2 border-secondary text-on-selected-container active:scale-[0.98] inline-flex items-center justify-center text-center';
+        });
+      });
+
+      // Interactive switch toggles
+      document.querySelectorAll('.setting-switch').forEach(function (sw) {
+        sw.addEventListener('click', function () {
+          var checked = sw.getAttribute('aria-checked') === 'true';
+          var next = !checked;
+          sw.setAttribute('aria-checked', String(next));
+          var track = sw.querySelector('.switch-track');
+          var knob = track.firstElementChild;
+          if (next) {
+            track.className = 'switch-track w-11 h-6 rounded-full bg-secondary p-0.5 flex items-center justify-end transition-colors';
+            knob.className = 'w-5 h-5 rounded-full bg-on-secondary';
+          } else {
+            track.className = 'switch-track w-11 h-6 rounded-full bg-surface-container p-0.5 flex items-center justify-start border border-outline-variant transition-colors';
+            knob.className = 'w-5 h-5 rounded-full bg-on-surface-variant';
+          }
+        });
+      });
+
+      // Audio test feedback
+      var testBtn = document.getElementById('audio-test-btn');
+      var testFeedback = document.getElementById('audio-test-feedback');
+      testBtn.addEventListener('click', function () {
+        testFeedback.hidden = false;
+      });
+
+      // OTP Modal logic
+      var otpModal = document.getElementById('otp-modal');
+      var otpTitle = document.getElementById('otp-modal-title');
+      var otpDesc = document.getElementById('otp-target-desc');
+      var otpForm = document.getElementById('otp-form-area');
+      var otpError = document.getElementById('otp-error-banner');
+      var otpSuccess = document.getElementById('otp-success-area');
+
+      function setOtpState(state) {
+        document.querySelectorAll('.otp-state-pill').forEach(function (p) {
+          var active = p.getAttribute('data-otp-state') === state;
+          p.className = active
+            ? 'otp-state-pill min-h-[48px] px-gutter-xs rounded-md bg-selected-container border border-secondary text-on-selected-container'
+            : 'otp-state-pill min-h-[48px] px-gutter-xs rounded-md bg-surface-container-low border border-outline-variant text-on-surface';
+        });
+        if (state === 'success') {
+          otpForm.hidden = true;
+          otpSuccess.hidden = false;
+        } else {
+          otpForm.hidden = false;
+          otpSuccess.hidden = true;
+          otpError.hidden = state !== 'error';
+        }
+      }
+
+      document.getElementById('open-gmail-otp').addEventListener('click', function () {
+        otpTitle.textContent = 'تایید اتصال جیمیل';
+        otpDesc.innerHTML = 'کد ۶ رقمی ارسال‌شده به <span class="font-mono text-on-surface" dir="ltr">player@gmail.com</span> را وارد کنید.';
+        setOtpState('waiting');
+        otpModal.hidden = false;
+      });
+
+      document.getElementById('open-mobile-otp').addEventListener('click', function () {
+        otpTitle.textContent = 'تایید شماره موبایل';
+        otpDesc.innerHTML = 'کد ۶ رقمی پیامک‌شده به <span class="font-mono text-on-surface" dir="ltr">0912 *** 4567</span> را وارد کنید.';
+        setOtpState('waiting');
+        otpModal.hidden = false;
+      });
+
+      document.querySelectorAll('.otp-state-pill').forEach(function (p) {
+        p.addEventListener('click', function () {
+          setOtpState(p.getAttribute('data-otp-state'));
+        });
+      });
+
+      document.getElementById('otp-submit-btn').addEventListener('click', function () {
+        var val = document.getElementById('otp-input').value.trim();
+        setOtpState(val.length === 6 ? 'success' : 'error');
+      });
+
+      document.getElementById('close-otp-modal').addEventListener('click', function () { otpModal.hidden = true; });
+      document.getElementById('otp-done-btn').addEventListener('click', function () { otpModal.hidden = true; });
+      document.getElementById('otp-change-target-btn').addEventListener('click', function () { otpModal.hidden = true; });
+
+      // Secondary Confirmation Modal logic
+      var confirmModal = document.getElementById('confirm-modal');
+      var confirmTitle = document.getElementById('confirm-modal-title');
+      var confirmBody = document.getElementById('confirm-modal-body');
+
+      function openConfirm(title, body) {
+        confirmTitle.textContent = title;
+        confirmBody.textContent = body;
+        confirmModal.hidden = false;
+      }
+
+      document.getElementById('tfa-toggle-btn').addEventListener('click', function () {
+        openConfirm('غیرفعال‌سازی تایید دو مرحله‌ای', 'با غیرفعال کردن 2FA، امنیت حساب شما کاهش می‌یابد. آیا مطمئن هستید؟');
+      });
+      document.getElementById('logout-trigger-btn').addEventListener('click', function () {
+        openConfirm('خروج از حساب کاربری', 'پس از خروج، برای دسترسی مجدد به دوئل‌های فعال باید دوباره وارد شوید.');
+      });
+      document.getElementById('delete-account-trigger-btn').addEventListener('click', function () {
+        openConfirm('حذف دائمی حساب کاربری', 'این عملیات غیرقابل بازگشت است و تمام سکه‌ها و سوابق شما پاک خواهد شد.');
+      });
+
+      document.getElementById('confirm-cancel-btn').addEventListener('click', function () { confirmModal.hidden = true; });
+      document.getElementById('confirm-proceed-btn').addEventListener('click', function () { confirmModal.hidden = true; });
+    })();
+  </script>
+
+
+</body></html>
+
+<!-- ناوبری و منوی بیشتر (Navigation & Overflow) -->
+<!DOCTYPE html><html lang="fa" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ناوبری و منوی بیشتر — Quiz Core RTL</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#F59E0B',
+        'on-primary': '#1C1000',
+        'primary-container': '#D97706',
+        'on-primary-container': '#2A2A2A',
+        'secondary': '#38BDF8',
+        'on-secondary': '#001E2F',
+        'secondary-container': '#1E3A8A',
+        'on-secondary-container': '#E0F2FE',
+        'tertiary': '#A855F7',
+        'on-tertiary': '#171717',
+        'tertiary-container': '#3B0764',
+        'on-tertiary-container': '#F3E8FF',
+        'background': '#071538',
+        'on-background': '#F8FAFC',
+        'surface': '#08183F',
+        'surface-dim': '#040D24',
+        'surface-bright': '#1E3A8A',
+        'surface-container-lowest': '#0D204D',
+        'surface-container-low': '#112659',
+        'surface-container': '#162E6B',
+        'surface-container-high': '#1E3A8A',
+        'surface-container-highest': '#2647A3',
+        'on-surface': '#F8FAFC',
+        'surface-variant': '#1E3A8A',
+        'on-surface-variant': '#CBD5E1',
+        'outline': '#64748B',
+        'outline-variant': '#2B4C8C',
+        'inverse-surface': '#F8FAFC',
+        'inverse-on-surface': '#0F172A',
+        'reading-surface': '#FFFFFF',
+        'on-reading-surface': '#0F172A',
+        'royal-deep': '#071538',
+        'royal-mid': '#153B93',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#064E3B',
+        'on-success-container': '#D1FAE5',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#451A03',
+        'on-warning-container': '#FEF3C7',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#7F1D1D',
+        'on-error-container': '#FEE2E2',
+        'selected': '#38BDF8',
+        'on-selected': '#001E2F',
+        'selected-container': '#0C4A6E',
+        'on-selected-container': '#E0F2FE',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Vazirmatn"', 'sans-serif'],
+        'headline': ['"Vazirmatn"', 'sans-serif'],
+        'title': ['"Vazirmatn"', 'sans-serif'],
+        'body': ['"Vazirmatn"', 'sans-serif'],
+        'label': ['"Vazirmatn"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-royal-deep text-on-surface font-body">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-gradient-to-b from-royal-deep via-royal-mid to-royal-deep relative flex flex-col justify-end pb-24 overflow-x-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Outer Canvas Trivia Doodle Pattern (Backdrop ONLY) -->
+    <svg aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full opacity-[0.09] z-0 text-on-surface">
+      <defs>
+        <pattern id="trivia-doodles-nav" width="120" height="120" patternUnits="userSpaceOnUse">
+          <text x="16" y="34" fill="currentColor" font-size="24" font-weight="700" transform="rotate(-12 16 34)">؟</text>
+          <path d="M84 18 L76 34 L84 34 L78 48 L94 30 L85 30 Z" fill="currentColor"></path>
+          <path d="M32 82 L36 90 L45 91 L38 97 L40 106 L32 101 L24 106 L26 97 L19 91 L28 90 Z" fill="none" stroke="currentColor" stroke-width="2"></path>
+          <circle cx="92" cy="88" r="9" fill="none" stroke="currentColor" stroke-width="2"></circle>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#trivia-doodles-nav)"></rect>
+    </svg>
+
+    <!-- Dimmed Background Context -->
+    <div class="relative z-10 px-page-margin pt-gutter-xl pb-gutter-lg opacity-45 pointer-events-none flex flex-col gap-gutter-md" aria-hidden="true">
+      <div class="h-12 bg-surface-container-lowest border border-outline-variant rounded-md"></div>
+      <div class="h-24 bg-surface-container-lowest border border-outline-variant rounded-md"></div>
+    </div>
+
+    <!-- SLOT: overflow-drawer (Secondary & Future Modules Drawer) -->
+    <section data-slot="overflow-drawer" data-motion="drawer-slide" aria-label="منوی ماژول‌های فرعی و آینده" class="relative z-20 bg-surface-container-lowest border-t-2 border-secondary/50 rounded-t-xl px-page-margin pt-gutter-md pb-gutter-lg flex flex-col gap-gutter-md">
+      <div class="w-10 h-1 rounded-full bg-outline-variant mx-auto"></div>
+
+      <header class="flex items-center justify-between gap-gutter-sm">
+        <div>
+          <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">منوی بیشتر (ماژول‌ها)</h1>
+          <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">امکانات فرعی بدون شلوغی نوار اصلی</p>
+        </div>
+        <button type="button" data-slot="drawer-close" data-motion="card-press" aria-label="بستن منو" class="min-h-[48px] min-w-[48px] rounded-md bg-surface-container-low border border-outline-variant hover:bg-surface-container inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px] text-on-surface" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <!-- Replaceable Secondary Module Slots -->
+      <div data-slot="overflow-module-list" class="flex flex-col gap-gutter-xs">
+        <a href="#" data-slot="overflow-tournaments" data-motion="card-press" class="min-h-[48px] px-gutter-md py-gutter-sm rounded-md bg-surface-container-low border border-outline-variant hover:bg-surface-container flex items-center justify-between gap-gutter-sm">
+          <span class="inline-flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">workspace_premium</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">تورنمنت‌های فصلی</span>
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-selected-container text-on-selected-container border border-secondary/40">جدید</span>
+        </a>
+
+        <a href="#" data-slot="overflow-question-factory" data-motion="card-press" class="min-h-[48px] px-gutter-md py-gutter-sm rounded-md bg-surface-container-low border border-outline-variant hover:bg-surface-container flex items-center justify-between gap-gutter-sm">
+          <span class="inline-flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">edit_note</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">کارخانه سوال</span>
+          </span>
+          <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">chevron_left</span>
+        </a>
+
+        <a href="#" data-slot="overflow-shop" data-motion="card-press" class="min-h-[48px] px-gutter-md py-gutter-sm rounded-md bg-surface-container-low border border-outline-variant hover:bg-surface-container flex items-center justify-between gap-gutter-sm">
+          <span class="inline-flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">storefront</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">فروشگاه و بسته‌ها</span>
+          </span>
+          <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">chevron_left</span>
+        </a>
+
+        <a href="#" data-slot="overflow-friends" data-motion="card-press" class="min-h-[48px] px-gutter-md py-gutter-sm rounded-md bg-surface-container-low border border-outline-variant hover:bg-surface-container flex items-center justify-between gap-gutter-sm">
+          <span class="inline-flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">people</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">دوستان و کلن</span>
+          </span>
+          <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">chevron_left</span>
+        </a>
+
+        <a href="#" data-slot="overflow-leaderboard" data-motion="card-press" class="min-h-[48px] px-gutter-md py-gutter-sm rounded-md bg-surface-container-low border border-outline-variant hover:bg-surface-container flex items-center justify-between gap-gutter-sm">
+          <span class="inline-flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">جدول برترین‌ها</span>
+          </span>
+          <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">chevron_left</span>
+        </a>
+
+        <!-- Future Extensible Module Slot -->
+        <div data-slot="overflow-future-slot" class="min-h-[48px] px-gutter-md py-gutter-sm rounded-md bg-surface-container-lowest/60 border border-dashed border-outline flex items-center justify-between gap-gutter-sm text-on-surface-variant">
+          <span class="inline-flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">extension</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">اسلات ماژول آینده</span>
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">توسعه‌پذیر</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLOT: bottom-nav (Consistent Shell, active on More) -->
+    <nav data-slot="bottom-nav" aria-label="ناوبری اصلی" class="fixed bottom-0 inset-x-0 max-w-md mx-auto bg-surface-container-lowest/95 border-t border-outline-variant px-gutter-xs py-gutter-xs z-30">
+      <div class="grid grid-cols-5 gap-gutter-xs">
+        <a href="#" data-slot="nav-home" class="min-h-[48px] rounded text-on-surface-variant hover:bg-surface-container-low flex flex-col items-center justify-center gap-0.5 px-gutter-xs">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">خانه</span>
+        </a>
+        <a href="#" data-slot="nav-duels" class="min-h-[48px] rounded text-on-surface-variant hover:bg-surface-container-low flex flex-col items-center justify-center gap-0.5 px-gutter-xs">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">swords</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">دوئل‌ها</span>
+        </a>
+        <a href="#" data-slot="nav-leagues" class="min-h-[48px] rounded text-on-surface-variant hover:bg-surface-container-low flex flex-col items-center justify-center gap-0.5 px-gutter-xs">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">leaderboard</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">لیگ</span>
+        </a>
+        <a href="#" data-slot="nav-profile" class="min-h-[48px] rounded text-on-surface-variant hover:bg-surface-container-low flex flex-col items-center justify-center gap-0.5 px-gutter-xs">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">پروفایل</span>
+        </a>
+        <button type="button" data-slot="nav-more" aria-current="page" class="min-h-[48px] rounded bg-selected-container text-on-selected-container border border-secondary/40 flex flex-col items-center justify-center gap-0.5 px-gutter-xs">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">بیشتر</span>
+        </button>
+      </div>
+    </nav>
+
+  </div>
+
+
+</body></html>
+
+<!-- پروفایل و آمار (Profile & Stats) -->
+<!DOCTYPE html><html lang="fa" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>پروفایل و آمار — Quiz Core RTL</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#F59E0B',
+        'on-primary': '#1C1000',
+        'primary-container': '#D97706',
+        'on-primary-container': '#2A2A2A',
+        'secondary': '#38BDF8',
+        'on-secondary': '#001E2F',
+        'secondary-container': '#1E3A8A',
+        'on-secondary-container': '#E0F2FE',
+        'tertiary': '#A855F7',
+        'on-tertiary': '#171717',
+        'tertiary-container': '#3B0764',
+        'on-tertiary-container': '#F3E8FF',
+        'background': '#071538',
+        'on-background': '#F8FAFC',
+        'surface': '#08183F',
+        'surface-dim': '#040D24',
+        'surface-bright': '#1E3A8A',
+        'surface-container-lowest': '#0D204D',
+        'surface-container-low': '#112659',
+        'surface-container': '#162E6B',
+        'surface-container-high': '#1E3A8A',
+        'surface-container-highest': '#2647A3',
+        'on-surface': '#F8FAFC',
+        'surface-variant': '#1E3A8A',
+        'on-surface-variant': '#CBD5E1',
+        'outline': '#64748B',
+        'outline-variant': '#2B4C8C',
+        'inverse-surface': '#F8FAFC',
+        'inverse-on-surface': '#0F172A',
+        'reading-surface': '#FFFFFF',
+        'on-reading-surface': '#0F172A',
+        'royal-deep': '#071538',
+        'royal-mid': '#153B93',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#064E3B',
+        'on-success-container': '#D1FAE5',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#451A03',
+        'on-warning-container': '#FEF3C7',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#7F1D1D',
+        'on-error-container': '#FEE2E2',
+        'selected': '#38BDF8',
+        'on-selected': '#001E2F',
+        'selected-container': '#0C4A6E',
+        'on-selected-container': '#E0F2FE',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Vazirmatn"', 'sans-serif'],
+        'headline': ['"Vazirmatn"', 'sans-serif'],
+        'title': ['"Vazirmatn"', 'sans-serif'],
+        'body': ['"Vazirmatn"', 'sans-serif'],
+        'label': ['"Vazirmatn"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-royal-deep text-on-surface font-body">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-gradient-to-b from-royal-deep via-royal-mid to-royal-deep relative flex flex-col pb-24 overflow-x-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Outer Canvas Trivia Doodle Pattern (Backdrop ONLY) -->
+    <svg aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full opacity-[0.09] z-0 text-on-surface">
+      <defs>
+        <pattern id="trivia-doodles-prof" width="120" height="120" patternUnits="userSpaceOnUse">
+          <text x="16" y="34" fill="currentColor" font-size="24" font-weight="700" transform="rotate(-12 16 34)">؟</text>
+          <path d="M84 18 L76 34 L84 34 L78 48 L94 30 L85 30 Z" fill="currentColor"></path>
+          <path d="M32 82 L36 90 L45 91 L38 97 L40 106 L32 101 L24 106 L26 97 L19 91 L28 90 Z" fill="none" stroke="currentColor" stroke-width="2"></path>
+          <circle cx="92" cy="88" r="9" fill="none" stroke="currentColor" stroke-width="2"></circle>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#trivia-doodles-prof)"></rect>
+    </svg>
+
+    <header data-slot="profile-header" class="relative z-10 bg-surface-container-lowest/95 border-b border-outline-variant px-page-margin py-gutter-md flex items-center justify-between sticky top-0">
+      <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">پروفایل و آمار</h1>
+      <button type="button" data-slot="profile-edit-trigger" data-motion="card-press" aria-label="ویرایش پروفایل" class="min-h-[48px] min-w-[48px] rounded-md bg-surface-container-low border border-outline-variant hover:bg-surface-container active:scale-[0.97] inline-flex items-center justify-center">
+        <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">edit</span>
+      </button>
+    </header>
+
+    <main class="relative z-10 flex-1 px-page-margin py-gutter-lg flex flex-col gap-section">
+
+      <!-- SLOT: profile-identity & level-xp-bar -->
+      <section data-slot="profile-identity" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-16 h-16 rounded-full bg-surface-container-high border-2 border-primary flex items-center justify-center shrink-0" aria-label="نشان آواتار">
+            <svg width="36" height="36" viewBox="0 0 32 32" aria-hidden="true">
+              <defs>
+                <linearGradient id="profAvatarGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#38BDF8"></stop>
+                  <stop offset="100%" stop-color="#1D4ED8"></stop>
+                </linearGradient>
+              </defs>
+              <circle cx="16" cy="11" r="5.5" fill="url(#profAvatarGrad)"></circle>
+              <path d="M6 27c0-5 4.5-8.5 10-8.5s10 3.5 10 8.5" fill="url(#profAvatarGrad)"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">کاربر_مهمان</h2>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">شناسه مهمان: ۱۰۴۲</span>
+          </div>
+        </div>
+
+        <div data-slot="level-xp-bar" class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-outline-variant">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-primary">سطح ۱۲</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums">۱۲۴۰ / ۱۵۰۰ تجربه</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-surface-container overflow-hidden border border-outline-variant" role="progressbar" aria-valuenow="82" aria-valuemin="0" aria-valuemax="100">
+            <div class="h-full bg-primary rounded-full" style="width: 82%;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLOT: win-loss-stats -->
+      <section data-slot="win-loss-stats" aria-label="آمار برد و باخت" class="grid grid-cols-3 gap-gutter-sm">
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col items-center text-center gap-gutter-xs">
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">۴۲</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">برد</span>
+        </div>
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col items-center text-center gap-gutter-xs">
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">۱۸</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">باخت</span>
+        </div>
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col items-center text-center gap-gutter-xs">
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-secondary tabular-nums">۷۰٪</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">نرخ برد</span>
+        </div>
+      </section>
+
+      <!-- SLOT: category-accuracy -->
+      <section data-slot="category-accuracy" aria-label="دقت در دسته‌بندی‌ها" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">دقت در دسته‌بندی‌ها</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">درصد پاسخ صحیح</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">علوم و فناوری</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-secondary tabular-nums">۸۲٪</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden"><div class="h-full bg-secondary rounded-full" style="width: 82%;"></div></div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">ورزش و المپیک</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums">۷۵٪</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden"><div class="h-full bg-primary rounded-full" style="width: 75%;"></div></div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">تاریخ و تمدن</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-secondary tabular-nums">۶۸٪</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden"><div class="h-full bg-secondary rounded-full" style="width: 68%;"></div></div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">ادبیات فارسی</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums">۶۰٪</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden"><div class="h-full bg-on-surface-variant rounded-full" style="width: 60%;"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLOT: profile-menu-slots (Expandable modular menu items) -->
+      <section data-slot="profile-menu-slots" aria-label="منوی حساب کاربری" class="bg-surface-container-lowest border border-outline-variant rounded-md divide-y divide-outline-variant overflow-hidden">
+        <button type="button" data-slot="menu-history" data-motion="card-press" class="w-full min-h-[48px] px-gutter-lg py-gutter-md hover:bg-surface-container-low flex items-center justify-between gap-gutter-sm text-right">
+          <span class="inline-flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">history</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">تاریخچه بازی‌ها</span>
+          </span>
+          <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">chevron_left</span>
+        </button>
+
+        <button type="button" data-slot="menu-achievements" data-motion="card-press" class="w-full min-h-[48px] px-gutter-lg py-gutter-md hover:bg-surface-container-low flex items-center justify-between gap-gutter-sm text-right">
+          <span class="inline-flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">military_tech</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">دستاوردها</span>
+          </span>
+          <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">chevron_left</span>
+        </button>
+
+        <button type="button" data-slot="menu-settings" data-motion="card-press" class="w-full min-h-[48px] px-gutter-lg py-gutter-md hover:bg-surface-container-low flex items-center justify-between gap-gutter-sm text-right">
+          <span class="inline-flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">تنظیمات</span>
+          </span>
+          <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">chevron_left</span>
+        </button>
+
+        <button type="button" data-slot="menu-logout" data-motion="card-press" class="w-full min-h-[48px] px-gutter-lg py-gutter-md bg-error-container/60 hover:bg-error-container flex items-center justify-between gap-gutter-sm text-right">
+          <span class="inline-flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] text-on-error-container" aria-hidden="true">logout</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-error-container">خروج از حساب</span>
+          </span>
+        </button>
+      </section>
+
+    </main>
+
+    <!-- SLOT: bottom-nav (Consistent Shell, active on Profile) -->
+    <nav data-slot="bottom-nav" aria-label="ناوبری اصلی" class="fixed bottom-0 inset-x-0 max-w-md mx-auto bg-surface-container-lowest/95 border-t border-outline-variant px-gutter-xs py-gutter-xs z-30">
+      <div class="grid grid-cols-5 gap-gutter-xs">
+        <a href="#" data-slot="nav-home" class="min-h-[48px] rounded text-on-surface-variant hover:bg-surface-container-low flex flex-col items-center justify-center gap-0.5 px-gutter-xs">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">خانه</span>
+        </a>
+        <a href="#" data-slot="nav-duels" class="min-h-[48px] rounded text-on-surface-variant hover:bg-surface-container-low flex flex-col items-center justify-center gap-0.5 px-gutter-xs">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">swords</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">دوئل‌ها</span>
+        </a>
+        <a href="#" data-slot="nav-leagues" class="min-h-[48px] rounded text-on-surface-variant hover:bg-surface-container-low flex flex-col items-center justify-center gap-0.5 px-gutter-xs">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">leaderboard</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">لیگ</span>
+        </a>
+        <a href="#" data-slot="nav-profile" aria-current="page" class="min-h-[48px] rounded bg-selected-container text-on-selected-container border border-secondary/40 flex flex-col items-center justify-center gap-0.5 px-gutter-xs">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">پروفایل</span>
+        </a>
+        <button type="button" data-slot="nav-more" class="min-h-[48px] rounded text-on-surface-variant hover:bg-surface-container-low flex flex-col items-center justify-center gap-0.5 px-gutter-xs">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">بیشتر</span>
+        </button>
+      </div>
+    </nav>
+
+  </div>
+
+
+</body></html>
+
+<!-- نتیجه بازی (Match Result) -->
+<!DOCTYPE html><html lang="fa" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>نتیجه بازی — Quiz Core RTL</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#F59E0B',
+        'on-primary': '#1C1000',
+        'primary-container': '#D97706',
+        'on-primary-container': '#2A2A2A',
+        'secondary': '#38BDF8',
+        'on-secondary': '#001E2F',
+        'secondary-container': '#1E3A8A',
+        'on-secondary-container': '#E0F2FE',
+        'tertiary': '#A855F7',
+        'on-tertiary': '#171717',
+        'tertiary-container': '#3B0764',
+        'on-tertiary-container': '#F3E8FF',
+        'background': '#071538',
+        'on-background': '#F8FAFC',
+        'surface': '#08183F',
+        'surface-dim': '#040D24',
+        'surface-bright': '#1E3A8A',
+        'surface-container-lowest': '#0D204D',
+        'surface-container-low': '#112659',
+        'surface-container': '#162E6B',
+        'surface-container-high': '#1E3A8A',
+        'surface-container-highest': '#2647A3',
+        'on-surface': '#F8FAFC',
+        'surface-variant': '#1E3A8A',
+        'on-surface-variant': '#CBD5E1',
+        'outline': '#64748B',
+        'outline-variant': '#2B4C8C',
+        'inverse-surface': '#F8FAFC',
+        'inverse-on-surface': '#0F172A',
+        'reading-surface': '#FFFFFF',
+        'on-reading-surface': '#0F172A',
+        'royal-deep': '#071538',
+        'royal-mid': '#153B93',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#064E3B',
+        'on-success-container': '#D1FAE5',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#451A03',
+        'on-warning-container': '#FEF3C7',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#7F1D1D',
+        'on-error-container': '#FEE2E2',
+        'selected': '#38BDF8',
+        'on-selected': '#001E2F',
+        'selected-container': '#0C4A6E',
+        'on-selected-container': '#E0F2FE',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Vazirmatn"', 'sans-serif'],
+        'headline': ['"Vazirmatn"', 'sans-serif'],
+        'title': ['"Vazirmatn"', 'sans-serif'],
+        'body': ['"Vazirmatn"', 'sans-serif'],
+        'label': ['"Vazirmatn"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes ctaShine {
+      0% { transform: translateX(120%) skewX(-20deg); }
+      45%, 100% { transform: translateX(-180%) skewX(-20deg); }
+    }
+    .motion-cta-shine::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+      animation: ctaShine 3.6s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .motion-cta-shine::after { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-royal-deep text-on-surface font-body">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-gradient-to-b from-royal-deep via-royal-mid to-royal-deep relative flex flex-col overflow-x-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Outer Canvas Trivia Doodle Pattern (Backdrop ONLY) -->
+    <svg aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full opacity-[0.09] z-0 text-on-surface">
+      <defs>
+        <pattern id="trivia-doodles-res" width="120" height="120" patternUnits="userSpaceOnUse">
+          <text x="16" y="34" fill="currentColor" font-size="24" font-weight="700" transform="rotate(-12 16 34)">؟</text>
+          <path d="M84 18 L76 34 L84 34 L78 48 L94 30 L85 30 Z" fill="currentColor"></path>
+          <path d="M32 82 L36 90 L45 91 L38 97 L40 106 L32 101 L24 106 L26 97 L19 91 L28 90 Z" fill="none" stroke="currentColor" stroke-width="2"></path>
+          <circle cx="92" cy="88" r="9" fill="none" stroke="currentColor" stroke-width="2"></circle>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#trivia-doodles-res)"></rect>
+    </svg>
+
+    <main class="relative z-10 flex-1 px-page-margin py-gutter-xl flex flex-col gap-section">
+
+      <!-- SLOT: outcome-banner (With 3D Trophy & Confetti Burst Accents) -->
+      <section data-slot="outcome-banner" data-motion="confetti-burst" class="relative overflow-hidden bg-success-container border-2 border-success rounded-lg p-gutter-xl flex flex-col items-center text-center gap-gutter-sm">
+        <!-- Confetti Accent Dots -->
+        <svg aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full opacity-40" viewBox="0 0 360 200">
+          <circle cx="32" cy="28" r="4" fill="#F59E0B"></circle>
+          <circle cx="328" cy="36" r="5" fill="#38BDF8"></circle>
+          <rect x="64" y="140" width="8" height="4" rx="2" fill="#F59E0B" transform="rotate(25 64 140)"></rect>
+          <rect x="290" y="130" width="8" height="4" rx="2" fill="#D1FAE5" transform="rotate(-30 290 130)"></rect>
+          <path d="M300 20l3 6 6 1-4 4 1 6-6-3-6 3 1-6-4-4 6-1z" fill="#F59E0B"></path>
+        </svg>
+
+        <!-- 3D Trophy Illustration -->
+        <svg width="56" height="56" viewBox="0 0 64 64" aria-hidden="true" class="relative z-10">
+          <path d="M18 12h28v16c0 8-6 14-14 14s-14-6-14-14V12z" fill="#F59E0B" stroke="#FEF3C7" stroke-width="2"></path>
+          <path d="M18 16H10c0 8 4 12 8 12M46 16h8c0 8-4 12-8 12" fill="none" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"></path>
+          <rect x="28" y="42" width="8" height="8" fill="#D97706"></rect>
+          <rect x="20" y="50" width="24" height="6" rx="3" fill="#F59E0B"></rect>
+        </svg>
+
+        <span data-design-text-token="label-sm" class="relative z-10 font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-success text-on-success">پایان دوئل</span>
+        <h1 data-design-text-token="display-md-mobile" class="relative z-10 font-headline text-display-md-mobile text-on-success-container">شما برنده شدید!</h1>
+        <div class="relative z-10 flex items-center justify-center gap-gutter-lg pt-gutter-xs">
+          <div class="flex flex-col items-center">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-success-container">شما</span>
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-success-container tabular-nums">۱۲</span>
+          </div>
+          <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-success-container">-</span>
+          <div class="flex flex-col items-center">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-success-container">حریف_۰۱</span>
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-success-container tabular-nums">۹</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLOT: reward-deltas (XP / Coin placeholders) -->
+      <section data-slot="reward-deltas" aria-label="پاداش مسابقه" class="grid grid-cols-2 gap-gutter-sm">
+        <div data-slot="delta-xp" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex items-center justify-between">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">امتیاز تجربه</span>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-secondary tabular-nums">+۴۵ تجربه</span>
+        </div>
+        <div data-slot="delta-coins" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex items-center justify-between">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">سکه</span>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums">+۵۰ سکه</span>
+        </div>
+      </section>
+
+      <!-- SLOT: round-breakdown -->
+      <section data-slot="round-breakdown" aria-label="جزئیات امتیاز هر دور" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between pb-gutter-xs border-b border-outline-variant">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">خلاصه دورها</h2>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">۶ دور</span>
+        </div>
+
+        <div class="flex flex-col divide-y divide-outline-variant">
+          <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-secondary tabular-nums w-8">۳/۳</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant flex-1 text-center">دور ۱ • علوم</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums w-8 text-left">۲/۳</span>
+          </div>
+          <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-secondary tabular-nums w-8">۲/۳</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant flex-1 text-center">دور ۲ • تاریخ</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums w-8 text-left">۱/۳</span>
+          </div>
+          <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums w-8">۲/۳</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant flex-1 text-center">دور ۳ • ورزش</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums w-8 text-left">۲/۳</span>
+          </div>
+          <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-secondary tabular-nums w-8">۲/۳</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant flex-1 text-center">دور ۴ • سینما</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums w-8 text-left">۱/۳</span>
+          </div>
+          <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums w-8">۲/۳</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant flex-1 text-center">دور ۵ • ادبیات</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums w-8 text-left">۲/۳</span>
+          </div>
+          <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums w-8">۱/۳</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant flex-1 text-center">دور ۶ • عمومی</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums w-8 text-left">۱/۳</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLOT: result-actions -->
+      <section data-slot="result-actions" aria-label="اکشن‌های پایان بازی" class="flex flex-col gap-gutter-sm">
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" data-slot="action-rematch" data-motion="cta-shine" type="button" class="relative overflow-hidden motion-cta-shine w-full min-h-[52px] px-gutter-xl py-gutter-md rounded-md bg-primary text-on-primary border-b-4 border-primary-container hover:brightness-105 active:scale-[0.98] inline-flex items-center justify-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">replay</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">تکرار بازی</span>
+        </button>
+
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" data-slot="action-return-lobby" data-motion="card-press" type="button" class="w-full min-h-[48px] px-gutter-xl py-gutter-md rounded-md bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low active:scale-[0.98] inline-flex items-center justify-center gap-gutter-sm">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">بازگشت به لابی</span>
+        </button>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button type="button" data-slot="action-share" data-motion="card-press" class="min-h-[48px] px-gutter-md rounded-md bg-surface-container-lowest border border-outline-variant hover:bg-surface-container-low active:scale-[0.98] inline-flex items-center justify-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">share</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">اشتراک‌گذاری</span>
+          </button>
+          <button type="button" data-slot="action-report" data-motion="card-press" class="min-h-[48px] px-gutter-md rounded-md bg-surface-container-lowest border border-outline-variant hover:bg-surface-container-low active:scale-[0.98] inline-flex items-center justify-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">flag</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">گزارش سوال</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+
+</body></html>
+
+<!-- سوال و دوئل (Question & Duel) -->
+<!DOCTYPE html><html lang="fa" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سوال و دوئل — Quiz Core RTL</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#F59E0B',
+        'on-primary': '#1C1000',
+        'primary-container': '#D97706',
+        'on-primary-container': '#2A2A2A',
+        'secondary': '#38BDF8',
+        'on-secondary': '#001E2F',
+        'secondary-container': '#1E3A8A',
+        'on-secondary-container': '#E0F2FE',
+        'tertiary': '#A855F7',
+        'on-tertiary': '#171717',
+        'tertiary-container': '#3B0764',
+        'on-tertiary-container': '#F3E8FF',
+        'background': '#071538',
+        'on-background': '#F8FAFC',
+        'surface': '#08183F',
+        'surface-dim': '#040D24',
+        'surface-bright': '#1E3A8A',
+        'surface-container-lowest': '#0D204D',
+        'surface-container-low': '#112659',
+        'surface-container': '#162E6B',
+        'surface-container-high': '#1E3A8A',
+        'surface-container-highest': '#2647A3',
+        'on-surface': '#F8FAFC',
+        'surface-variant': '#1E3A8A',
+        'on-surface-variant': '#CBD5E1',
+        'outline': '#64748B',
+        'outline-variant': '#2B4C8C',
+        'inverse-surface': '#F8FAFC',
+        'inverse-on-surface': '#0F172A',
+        'reading-surface': '#FFFFFF',
+        'on-reading-surface': '#0F172A',
+        'royal-deep': '#071538',
+        'royal-mid': '#153B93',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#064E3B',
+        'on-success-container': '#D1FAE5',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#451A03',
+        'on-warning-container': '#FEF3C7',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#7F1D1D',
+        'on-error-container': '#FEE2E2',
+        'selected': '#38BDF8',
+        'on-selected': '#001E2F',
+        'selected-container': '#0C4A6E',
+        'on-selected-container': '#E0F2FE',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Vazirmatn"', 'sans-serif'],
+        'headline': ['"Vazirmatn"', 'sans-serif'],
+        'title': ['"Vazirmatn"', 'sans-serif'],
+        'body': ['"Vazirmatn"', 'sans-serif'],
+        'label': ['"Vazirmatn"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes timerPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.92; transform: scale(1.03); }
+    }
+    .motion-timer-pulse { animation: timerPulse 1.4s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .motion-timer-pulse { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-royal-deep text-on-surface font-body">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-gradient-to-b from-royal-deep via-royal-mid to-royal-deep relative flex flex-col justify-between overflow-x-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Outer Canvas Trivia Doodle Pattern (Backdrop ONLY) -->
+    <svg aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full opacity-[0.09] z-0 text-on-surface">
+      <defs>
+        <pattern id="trivia-doodles-duel" width="120" height="120" patternUnits="userSpaceOnUse">
+          <text x="16" y="34" fill="currentColor" font-size="24" font-weight="700" transform="rotate(-12 16 34)">؟</text>
+          <path d="M84 18 L76 34 L84 34 L78 48 L94 30 L85 30 Z" fill="currentColor"></path>
+          <path d="M32 82 L36 90 L45 91 L38 97 L40 106 L32 101 L24 106 L26 97 L19 91 L28 90 Z" fill="none" stroke="currentColor" stroke-width="2"></path>
+          <circle cx="92" cy="88" r="9" fill="none" stroke="currentColor" stroke-width="2"></circle>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#trivia-doodles-duel)"></rect>
+    </svg>
+
+    <!-- SLOT: duel-top-bar -->
+    <header data-slot="duel-top-bar" class="relative z-10 bg-surface-container-lowest/95 border-b border-outline-variant px-page-margin py-gutter-md flex flex-col gap-gutter-sm sticky top-0">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <!-- Player 1 -->
+        <div data-slot="duel-player-self" class="flex items-center gap-gutter-xs">
+          <div class="w-10 h-10 rounded-full bg-secondary-container border-2 border-secondary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">person</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">شما</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums">۴ امتیاز</span>
+          </div>
+        </div>
+
+        <!-- Round & Timer Counter -->
+        <div data-slot="duel-round-indicator" class="flex flex-col items-center">
+          <span data-design-text-token="label-md" class="font-label text-label-md px-gutter-sm py-gutter-xs rounded-full bg-surface-container text-on-surface border border-outline-variant tabular-nums">دور ۱ از ۶</span>
+          <span data-design-text-token="mono-md" data-motion="timer-pulse" class="motion-timer-pulse font-mono text-mono-md text-primary tabular-nums mt-0.5">۰۰:۱۴</span>
+        </div>
+
+        <!-- Player 2 -->
+        <div data-slot="duel-player-opponent" class="flex items-center gap-gutter-xs">
+          <div class="flex flex-col items-end">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">حریف_۰۱</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums">۳ امتیاز</span>
+          </div>
+          <div class="w-10 h-10 rounded-full bg-tertiary-container border-2 border-tertiary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px] text-on-tertiary-container" aria-hidden="true">person</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Timer Bar -->
+      <div data-slot="duel-timer-bar" data-motion="timer-pulse" class="w-full h-2.5 rounded-full bg-surface-container overflow-hidden border border-outline-variant" role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" aria-label="زمان باقی‌مانده">
+        <div class="motion-timer-pulse h-full bg-primary rounded-full" style="width: 70%;"></div>
+      </div>
+    </header>
+
+    <main class="relative z-10 flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- SLOT: question-box (High-contrast Reading Surface) -->
+      <section data-slot="question-box" aria-label="متن سوال">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-reading-surface text-on-reading-surface border-2 border-secondary/60 rounded-lg p-gutter-xl flex flex-col gap-gutter-md min-h-[156px] justify-center">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container">علوم و فناوری</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-reading-surface tabular-nums">سوال ۲ از ۳</span>
+          </div>
+          <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-on-reading-surface text-balance leading-relaxed">
+            کدام سیاره در منظومه شمسی بیشترین تعداد قمر شناخته شده را دارد؟
+          </h1>
+        </article>
+      </section>
+
+      <!-- SLOT: answer-options (Clear states: default, selected, correct, wrong, disabled) -->
+      <section data-slot="answer-options" aria-label="گزینه‌های پاسخ" class="flex flex-col gap-gutter-sm">
+
+        <!-- State: correct -->
+        <button type="button" data-slot="answer-option-1" data-state="correct" data-motion="card-press" class="min-h-14 w-full px-gutter-lg py-gutter-md rounded-md bg-success-container border-2 border-success text-on-success-container flex items-center justify-between gap-gutter-sm text-right">
+          <span class="flex items-center gap-gutter-sm">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md w-7 h-7 rounded bg-success text-on-success inline-flex items-center justify-center shrink-0">۱</span>
+            <span data-design-text-token="body-lg" class="font-body text-body-lg">زحل</span>
+          </span>
+          <span class="inline-flex items-center gap-gutter-xs shrink-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">صحیح</span>
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+          </span>
+        </button>
+
+        <!-- State: wrong -->
+        <button type="button" data-slot="answer-option-2" data-state="wrong" data-motion="card-press" class="min-h-14 w-full px-gutter-lg py-gutter-md rounded-md bg-error-container border-2 border-error text-on-error-container flex items-center justify-between gap-gutter-sm text-right">
+          <span class="flex items-center gap-gutter-sm">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md w-7 h-7 rounded bg-error text-on-error inline-flex items-center justify-center shrink-0">۲</span>
+            <span data-design-text-token="body-lg" class="font-body text-body-lg">مشتری</span>
+          </span>
+          <span class="inline-flex items-center gap-gutter-xs shrink-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">اشتباه</span>
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">cancel</span>
+          </span>
+        </button>
+
+        <!-- State: selected -->
+        <button type="button" data-slot="answer-option-3" data-state="selected" data-motion="card-press" class="min-h-14 w-full px-gutter-lg py-gutter-md rounded-md bg-selected-container border-2 border-secondary text-on-selected-container flex items-center justify-between gap-gutter-sm text-right">
+          <span class="flex items-center gap-gutter-sm">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md w-7 h-7 rounded bg-secondary text-on-secondary inline-flex items-center justify-center shrink-0">۳</span>
+            <span data-design-text-token="body-lg" class="font-body text-body-lg">نپتون</span>
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">انتخاب‌شده</span>
+        </button>
+
+        <!-- State: disabled (eliminated by 50/50 lifeline) -->
+        <button type="button" disabled data-slot="answer-option-4" data-state="disabled" class="min-h-14 w-full px-gutter-lg py-gutter-md rounded-md bg-surface-container-low/80 border border-outline-variant text-on-surface-variant opacity-50 cursor-not-allowed flex items-center justify-between gap-gutter-sm text-right">
+          <span class="flex items-center gap-gutter-sm">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md w-7 h-7 rounded bg-surface-container text-on-surface-variant inline-flex items-center justify-center shrink-0">۴</span>
+            <span data-design-text-token="body-lg" class="font-body text-body-lg line-through">اورانوس</span>
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">حذف‌شده</span>
+        </button>
+
+        <!-- State: default reference note -->
+        <div data-slot="answer-state-legend" class="pt-gutter-xs flex items-center justify-between text-on-surface-variant">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">حالت عادی: کارت سرمه‌ای با حاشیه ۱ پیکسل</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">۵ وضعیت</span>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- SLOT: lifeline-bar (3 extensible power-up slots + reaction trigger) -->
+    <footer data-slot="lifeline-bar" class="relative z-10 bg-surface-container-lowest/95 border-t border-outline-variant px-page-margin py-gutter-md sticky bottom-0">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="grid grid-cols-3 gap-gutter-sm flex-1">
+          <button type="button" data-slot="lifeline-slot-1" data-motion="card-press" class="min-h-[48px] px-gutter-sm rounded-md bg-surface-container-low border border-outline-variant border-b-2 hover:bg-surface-container active:scale-[0.97] flex flex-col items-center justify-center">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-primary tabular-nums">۵۰/۵۰</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">حذف دو گزینه</span>
+          </button>
+          <button type="button" data-slot="lifeline-slot-2" data-motion="card-press" class="min-h-[48px] px-gutter-sm rounded-md bg-surface-container-low border border-outline-variant border-b-2 hover:bg-surface-container active:scale-[0.97] flex flex-col items-center justify-center">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-secondary tabular-nums">+۱۰ ثانیه</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">زمان اضافه</span>
+          </button>
+          <button type="button" data-slot="lifeline-slot-3" data-motion="card-press" class="min-h-[48px] px-gutter-sm rounded-md bg-surface-container-low border border-outline-variant border-b-2 hover:bg-surface-container active:scale-[0.97] flex flex-col items-center justify-center">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">رد کردن</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">تعویض سوال</span>
+          </button>
+        </div>
+
+        <!-- Optional Reaction / Chat Trigger -->
+        <button type="button" data-slot="duel-reaction-trigger" data-motion="card-press" aria-label="واکنش سریع" class="min-h-[48px] min-w-[48px] rounded-md bg-surface-container-low border border-outline-variant hover:bg-surface-container active:scale-[0.97] inline-flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">chat_bubble_outline</span>
+        </button>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>
+
+<!-- انتخاب دسته‌بندی (Category Selection) -->
+<!DOCTYPE html><html lang="fa" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>انتخاب دسته‌بندی — Quiz Core RTL</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#F59E0B',
+        'on-primary': '#1C1000',
+        'primary-container': '#D97706',
+        'on-primary-container': '#2A2A2A',
+        'secondary': '#38BDF8',
+        'on-secondary': '#001E2F',
+        'secondary-container': '#1E3A8A',
+        'on-secondary-container': '#E0F2FE',
+        'tertiary': '#A855F7',
+        'on-tertiary': '#171717',
+        'tertiary-container': '#3B0764',
+        'on-tertiary-container': '#F3E8FF',
+        'background': '#071538',
+        'on-background': '#F8FAFC',
+        'surface': '#08183F',
+        'surface-dim': '#040D24',
+        'surface-bright': '#1E3A8A',
+        'surface-container-lowest': '#0D204D',
+        'surface-container-low': '#112659',
+        'surface-container': '#162E6B',
+        'surface-container-high': '#1E3A8A',
+        'surface-container-highest': '#2647A3',
+        'on-surface': '#F8FAFC',
+        'surface-variant': '#1E3A8A',
+        'on-surface-variant': '#CBD5E1',
+        'outline': '#64748B',
+        'outline-variant': '#2B4C8C',
+        'inverse-surface': '#F8FAFC',
+        'inverse-on-surface': '#0F172A',
+        'reading-surface': '#FFFFFF',
+        'on-reading-surface': '#0F172A',
+        'royal-deep': '#071538',
+        'royal-mid': '#153B93',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#064E3B',
+        'on-success-container': '#D1FAE5',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#451A03',
+        'on-warning-container': '#FEF3C7',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#7F1D1D',
+        'on-error-container': '#FEE2E2',
+        'selected': '#38BDF8',
+        'on-selected': '#001E2F',
+        'selected-container': '#0C4A6E',
+        'on-selected-container': '#E0F2FE',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Vazirmatn"', 'sans-serif'],
+        'headline': ['"Vazirmatn"', 'sans-serif'],
+        'title': ['"Vazirmatn"', 'sans-serif'],
+        'body': ['"Vazirmatn"', 'sans-serif'],
+        'label': ['"Vazirmatn"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-royal-deep text-on-surface font-body">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-gradient-to-b from-royal-deep via-royal-mid to-royal-deep relative flex flex-col overflow-x-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Outer Canvas Trivia Doodle Pattern (Backdrop ONLY) -->
+    <svg aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full opacity-[0.09] z-0 text-on-surface">
+      <defs>
+        <pattern id="trivia-doodles-cat" width="120" height="120" patternUnits="userSpaceOnUse">
+          <text x="16" y="34" fill="currentColor" font-size="24" font-weight="700" transform="rotate(-12 16 34)">؟</text>
+          <path d="M84 18 L76 34 L84 34 L78 48 L94 30 L85 30 Z" fill="currentColor"></path>
+          <path d="M32 82 L36 90 L45 91 L38 97 L40 106 L32 101 L24 106 L26 97 L19 91 L28 90 Z" fill="none" stroke="currentColor" stroke-width="2"></path>
+          <circle cx="92" cy="88" r="9" fill="none" stroke="currentColor" stroke-width="2"></circle>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#trivia-doodles-cat)"></rect>
+    </svg>
+
+    <!-- SLOT: task-header -->
+    <header data-slot="task-header" class="relative z-10 bg-surface-container-lowest/95 border-b border-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm sticky top-0">
+      <div class="flex items-center gap-gutter-sm">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" data-slot="header-back-btn" data-motion="card-press" type="button" aria-label="بازگشت به لابی" class="min-h-[48px] min-w-[48px] rounded-md bg-surface-container-low text-on-surface border border-outline-variant hover:bg-surface-container active:scale-[0.97] inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+        </button>
+        <div>
+          <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">انتخاب دسته‌بندی</h1>
+          <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant tabular-nums">دور ۳ از ۶ • در برابر حریف_۰۱</p>
+        </div>
+      </div>
+      <div class="min-h-[40px] px-gutter-sm rounded-md bg-surface-container-low border border-outline-variant flex items-center gap-gutter-xs">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" fill="#F59E0B" stroke="#FEF3C7" stroke-width="1.5"></circle>
+          <circle cx="12" cy="12" r="6" fill="#D97706"></circle>
+        </svg>
+        <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">۱۲۴۰</span>
+      </div>
+    </header>
+
+    <main class="relative z-10 flex-1 px-page-margin py-gutter-lg flex flex-col gap-section">
+
+      <!-- SLOT: category-instructions -->
+      <section data-slot="category-instructions" class="flex items-center justify-between">
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">یک موضوع برای سوال‌های این دور انتخاب کنید:</p>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">چیدمان شبکه‌ای</span>
+      </section>
+
+      <!-- SLOT: category-grid (6 modular category cards with 3D-style game emblems) -->
+      <section data-slot="category-grid" aria-label="لیست دسته‌بندی‌ها" class="grid grid-cols-2 gap-gutter-md items-stretch">
+
+        <!-- Category 1: Selected -->
+        <button type="button" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" data-slot="category-slot-1" data-motion="card-flip-lift" aria-pressed="true" class="min-h-[128px] h-full bg-selected-container border-2 border-secondary rounded-md p-gutter-md flex flex-col justify-between gap-gutter-sm text-right active:scale-[0.98] transition-transform duration-state-change">
+          <div class="flex items-center justify-between gap-gutter-xs w-full">
+            <div class="w-11 h-11 rounded-md bg-secondary/20 border border-secondary flex items-center justify-center shrink-0">
+              <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 3h6v2l-1 1v4.5l4.2 6.8A2 2 0 0 1 16.5 20h-9a2 2 0 0 1-1.7-2.7L10 10.5V6L9 5V3z" fill="#38BDF8" stroke="#E0F2FE" stroke-width="1.3"></path>
+              </svg>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-secondary text-on-secondary">انتخاب‌شده</span>
+          </div>
+          <div>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-selected-container">علوم و فناوری</h2>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-on-selected-container">۳ سوال • آزاد</p>
+          </div>
+        </button>
+
+        <!-- Category 2: Available -->
+        <button type="button" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" data-slot="category-slot-2" data-motion="card-press" aria-pressed="false" class="min-h-[128px] h-full bg-surface-container-lowest border border-outline-variant hover:bg-surface-container-low active:scale-[0.98] rounded-md p-gutter-md flex flex-col justify-between gap-gutter-sm text-right transition-transform duration-state-change">
+          <div class="flex items-center justify-between gap-gutter-xs w-full">
+            <div class="w-11 h-11 rounded-md bg-tertiary-container border border-tertiary/50 flex items-center justify-center shrink-0">
+              <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 19h16v2H4v-2zm2-2V8h2v9H6zm5 0V8h2v9h-2zm5 0V8h2v9h-2zM12 2L3 6v2h18V6l-9-4z" fill="#A855F7"></path>
+              </svg>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-surface-container text-on-surface-variant">آزاد</span>
+          </div>
+          <div>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">تاریخ و تمدن</h2>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">۳ سوال • سطح پایه</p>
+          </div>
+        </button>
+
+        <!-- Category 3: Cost Badge -->
+        <button type="button" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" data-slot="category-slot-3" data-motion="card-press" aria-pressed="false" class="min-h-[128px] h-full bg-surface-container-lowest border border-outline-variant hover:bg-surface-container-low active:scale-[0.98] rounded-md p-gutter-md flex flex-col justify-between gap-gutter-sm text-right transition-transform duration-state-change">
+          <div class="flex items-center justify-between gap-gutter-xs w-full">
+            <div class="w-11 h-11 rounded-md bg-warning-container border border-primary/50 flex items-center justify-center shrink-0">
+              <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" fill="#F59E0B" stroke="#FEF3C7" stroke-width="1.3"></circle>
+                <path d="M12 7l2.5 3.5L12 14l-2.5-3.5L12 7z" fill="#FEF3C7"></path>
+              </svg>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container border border-primary/40 tabular-nums">۲۰ سکه</span>
+          </div>
+          <div>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">ورزش و المپیک</h2>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">ویژه • ۲ برابر امتیاز</p>
+          </div>
+        </button>
+
+        <!-- Category 4: Available -->
+        <button type="button" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" data-slot="category-slot-4" data-motion="card-press" aria-pressed="false" class="min-h-[128px] h-full bg-surface-container-lowest border border-outline-variant hover:bg-surface-container-low active:scale-[0.98] rounded-md p-gutter-md flex flex-col justify-between gap-gutter-sm text-right transition-transform duration-state-change">
+          <div class="flex items-center justify-between gap-gutter-xs w-full">
+            <div class="w-11 h-11 rounded-md bg-secondary-container border border-secondary/40 flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[24px] text-secondary" aria-hidden="true">movie</span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-surface-container text-on-surface-variant">آزاد</span>
+          </div>
+          <div>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">سینما و هنر</h2>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">۳ سوال • آزاد</p>
+          </div>
+        </button>
+
+        <!-- Category 5: Locked -->
+        <button type="button" disabled aria-disabled="true" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" data-slot="category-slot-5" class="min-h-[128px] h-full bg-surface-container-low/80 border border-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-sm text-right opacity-65 cursor-not-allowed">
+          <div class="flex items-center justify-between gap-gutter-xs w-full">
+            <div class="w-11 h-11 rounded-md bg-surface-container border border-outline-variant flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px] text-on-surface-variant" aria-hidden="true">lock</span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant tabular-nums">سطح ۱۵</span>
+          </div>
+          <div>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-variant">ادبیات کلاسیک</h2>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">قفل شده</p>
+          </div>
+        </button>
+
+        <!-- Category 6: Available -->
+        <button type="button" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" data-slot="category-slot-6" data-motion="card-press" aria-pressed="false" class="min-h-[128px] h-full bg-surface-container-lowest border border-outline-variant hover:bg-surface-container-low active:scale-[0.98] rounded-md p-gutter-md flex flex-col justify-between gap-gutter-sm text-right transition-transform duration-state-change">
+          <div class="flex items-center justify-between gap-gutter-xs w-full">
+            <div class="w-11 h-11 rounded-md bg-secondary-container border border-secondary/40 flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[24px] text-secondary" aria-hidden="true">public</span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-surface-container text-on-surface-variant">آزاد</span>
+          </div>
+          <div>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">اطلاعات عمومی</h2>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">۳ سوال • آزاد</p>
+          </div>
+        </button>
+
+      </section>
+
+      <!-- SLOT: category-fallback (Custom / Random) -->
+      <section data-slot="category-fallback" class="flex flex-col gap-gutter-sm">
+        <button type="button" data-motion="card-press" class="w-full min-h-[48px] px-gutter-lg py-gutter-md rounded-md bg-surface-container-lowest/95 border border-dashed border-secondary/60 hover:bg-surface-container-low active:scale-[0.98] flex items-center justify-between gap-gutter-sm">
+          <span class="inline-flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">shuffle</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">انتخاب تصادفی / سفارشی</span>
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">رایگان</span>
+        </button>
+      </section>
+
+    </main>
+
+    <!-- SLOT: category-confirm -->
+    <footer data-slot="category-confirm" class="relative z-10 bg-surface-container-lowest/95 border-t border-outline-variant p-page-margin sticky bottom-0">
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" data-motion="cta-shine" type="button" class="w-full min-h-[52px] px-gutter-xl py-gutter-md rounded-md bg-primary text-on-primary border-b-4 border-primary-container hover:brightness-105 active:scale-[0.98] inline-flex items-center justify-center gap-gutter-sm">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">تایید و شروع دور ۳</span>
+      </button>
+    </footer>
+
+  </div>
+
+
+</body></html>
+
+<!-- خانه و لابی (Home / Lobby) -->
+<!DOCTYPE html><html lang="fa" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>خانه و لابی — Quiz Core RTL</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#F59E0B',
+        'on-primary': '#1C1000',
+        'primary-container': '#D97706',
+        'on-primary-container': '#2A2A2A',
+        'secondary': '#38BDF8',
+        'on-secondary': '#001E2F',
+        'secondary-container': '#1E3A8A',
+        'on-secondary-container': '#E0F2FE',
+        'tertiary': '#A855F7',
+        'on-tertiary': '#171717',
+        'tertiary-container': '#3B0764',
+        'on-tertiary-container': '#F3E8FF',
+        'background': '#071538',
+        'on-background': '#F8FAFC',
+        'surface': '#08183F',
+        'surface-dim': '#040D24',
+        'surface-bright': '#1E3A8A',
+        'surface-container-lowest': '#0D204D',
+        'surface-container-low': '#112659',
+        'surface-container': '#162E6B',
+        'surface-container-high': '#1E3A8A',
+        'surface-container-highest': '#2647A3',
+        'on-surface': '#F8FAFC',
+        'surface-variant': '#1E3A8A',
+        'on-surface-variant': '#CBD5E1',
+        'outline': '#64748B',
+        'outline-variant': '#2B4C8C',
+        'inverse-surface': '#F8FAFC',
+        'inverse-on-surface': '#0F172A',
+        'reading-surface': '#FFFFFF',
+        'on-reading-surface': '#0F172A',
+        'royal-deep': '#071538',
+        'royal-mid': '#153B93',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#064E3B',
+        'on-success-container': '#D1FAE5',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#451A03',
+        'on-warning-container': '#FEF3C7',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#7F1D1D',
+        'on-error-container': '#FEE2E2',
+        'selected': '#38BDF8',
+        'on-selected': '#001E2F',
+        'selected-container': '#0C4A6E',
+        'on-selected-container': '#E0F2FE',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Vazirmatn"', 'sans-serif'],
+        'headline': ['"Vazirmatn"', 'sans-serif'],
+        'title': ['"Vazirmatn"', 'sans-serif'],
+        'body': ['"Vazirmatn"', 'sans-serif'],
+        'label': ['"Vazirmatn"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes ctaShine {
+      0% { transform: translateX(120%) skewX(-20deg); }
+      45%, 100% { transform: translateX(-180%) skewX(-20deg); }
+    }
+    .motion-cta-shine::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+      animation: ctaShine 3.6s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .motion-cta-shine::after { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-royal-deep text-on-surface font-body">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-gradient-to-b from-royal-deep via-royal-mid to-royal-deep relative flex flex-col pb-24 overflow-x-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Outer Canvas Trivia Doodle Pattern (Backdrop ONLY) -->
+    <svg aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full opacity-[0.09] z-0 text-on-surface">
+      <defs>
+        <pattern id="trivia-doodles-lobby" width="120" height="120" patternUnits="userSpaceOnUse">
+          <text x="16" y="34" fill="currentColor" font-size="24" font-weight="700" transform="rotate(-12 16 34)">؟</text>
+          <path d="M84 18 L76 34 L84 34 L78 48 L94 30 L85 30 Z" fill="currentColor"></path>
+          <path d="M32 82 L36 90 L45 91 L38 97 L40 106 L32 101 L24 106 L26 97 L19 91 L28 90 Z" fill="none" stroke="currentColor" stroke-width="2"></path>
+          <circle cx="92" cy="88" r="9" fill="none" stroke="currentColor" stroke-width="2"></circle>
+          <path d="M88 99 H96 M90 103 H94" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#trivia-doodles-lobby)"></rect>
+    </svg>
+
+    <!-- SLOT: lobby-header -->
+    <header data-slot="lobby-header" class="relative z-10 bg-surface-container-lowest/95 border-b border-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm sticky top-0">
+      <!-- SLOT: header-profile-summary -->
+      <div data-slot="header-profile-summary" class="flex items-center gap-gutter-sm min-w-0">
+        <!-- 3D Player Avatar Crest -->
+        <div class="w-12 h-12 rounded-full bg-surface-container-high border-2 border-secondary flex items-center justify-center shrink-0 relative" aria-label="نشان پروفایل">
+          <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+            <defs>
+              <linearGradient id="avatarGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#38BDF8"></stop>
+                <stop offset="100%" stop-color="#1D4ED8"></stop>
+              </linearGradient>
+            </defs>
+            <circle cx="16" cy="11" r="5.5" fill="url(#avatarGrad)"></circle>
+            <path d="M6 27c0-5 4.5-8.5 10-8.5s10 3.5 10 8.5" fill="url(#avatarGrad)"></path>
+          </svg>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-1.5 rounded-full bg-surface-container-lowest text-primary absolute -bottom-1 border border-primary/50 tabular-nums">۱۲</span>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">کاربر_مهمان</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant tabular-nums">سطح ۱۲ • لیگ نقره‌ای</span>
+        </div>
+      </div>
+
+      <!-- SLOT: header-counters-and-settings -->
+      <div class="flex items-center gap-gutter-xs shrink-0">
+        <!-- 3D Coin Counter -->
+        <div data-slot="counter-coins" class="min-h-[48px] px-gutter-sm rounded-md bg-surface-container-low border border-outline-variant flex items-center gap-gutter-xs">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" fill="#F59E0B" stroke="#FEF3C7" stroke-width="1.5"></circle>
+            <circle cx="12" cy="12" r="6.5" fill="#D97706"></circle>
+            <text x="12" y="15.5" text-anchor="middle" fill="#FEF3C7" font-size="9" font-weight="700">$</text>
+          </svg>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">۱۲۴۰</span>
+        </div>
+        <!-- 3D Energy Counter -->
+        <div data-slot="counter-energy" class="min-h-[48px] px-gutter-sm rounded-md bg-surface-container-low border border-outline-variant flex items-center gap-gutter-xs">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M13 2L4 14h7l-1 8 10-12h-7l0-8z" fill="#38BDF8" stroke="#E0F2FE" stroke-width="1.2" stroke-linejoin="round"></path>
+          </svg>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">۵/۵</span>
+        </div>
+        <!-- COMPONENT: button-icon -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" data-slot="header-settings-trigger" data-motion="card-press" type="button" aria-label="تنظیمات" class="min-h-[48px] min-w-[48px] rounded-md bg-surface-container-low text-on-surface border border-outline-variant hover:bg-surface-container active:scale-[0.97] inline-flex items-center justify-center transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="relative z-10 flex-1 px-page-margin py-gutter-lg flex flex-col gap-section">
+
+      <!-- SLOT: primary-actions -->
+      <section data-slot="primary-actions" aria-label="شروع بازی" class="flex flex-col gap-gutter-sm">
+        <!-- COMPONENT: button-primary (3D Arcade CTA with shine sweep) -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" data-slot="action-start-duel" data-motion="cta-shine" type="button" class="relative overflow-hidden motion-cta-shine w-full min-h-[56px] px-gutter-xl py-gutter-md rounded-md bg-primary text-on-primary border-b-4 border-primary-container hover:brightness-105 active:scale-[0.98] transition-transform duration-state-change ease-state-change inline-flex items-center justify-between gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+          <span class="inline-flex items-center gap-gutter-sm">
+            <span class="w-8 h-8 rounded bg-on-primary/15 inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">swords</span>
+            </span>
+            <span data-design-text-token="title-md" class="font-title text-title-md">شروع دوئل (تصادفی / ربات)</span>
+          </span>
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">chevron_left</span>
+        </button>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <!-- COMPONENT: button-secondary -->
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" data-slot="action-play-friend" data-motion="card-press" type="button" class="min-h-[48px] px-gutter-md py-gutter-sm rounded-md bg-surface-container-lowest text-on-surface border border-outline-variant border-b-2 hover:bg-surface-container-low active:scale-[0.98] transition-transform duration-state-change ease-state-change inline-flex items-center justify-center gap-gutter-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">group</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">بازی با دوست</span>
+          </button>
+
+          <!-- COMPONENT: button-with-icon -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" data-slot="action-quick-practice" data-motion="card-press" type="button" class="min-h-[48px] px-gutter-md py-gutter-sm rounded-md bg-surface-container-lowest/95 text-on-surface border border-outline-variant border-b-2 hover:bg-surface-container-low active:scale-[0.98] transition-transform duration-state-change ease-state-change inline-flex items-center justify-center gap-gutter-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">school</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">تمرین سریع</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- SLOT: secondary-menu-strip (Replaceable Modular Modules) -->
+      <section data-slot="secondary-menu-strip" aria-label="ماژول‌های فرعی قابل جایگزینی" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">بخش‌های جانبی</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">نوار قابل جایگزینی</span>
+        </div>
+        <div class="flex items-center gap-gutter-sm overflow-x-auto pb-gutter-xs" role="list">
+          <button type="button" role="listitem" data-slot="module-leagues" data-motion="card-press" class="min-h-[48px] px-gutter-md rounded-md bg-surface-container-lowest/95 border border-outline-variant hover:bg-surface-container-low active:scale-[0.97] whitespace-nowrap inline-flex items-center gap-gutter-xs shrink-0">
+            <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">emoji_events</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">لیگ‌ها</span>
+          </button>
+          <button type="button" role="listitem" data-slot="module-tournaments" data-motion="card-press" class="min-h-[48px] px-gutter-md rounded-md bg-surface-container-lowest/95 border border-outline-variant hover:bg-surface-container-low active:scale-[0.97] whitespace-nowrap inline-flex items-center gap-gutter-xs shrink-0">
+            <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">workspace_premium</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">تورنمنت‌ها</span>
+          </button>
+          <button type="button" role="listitem" data-slot="module-question-factory" data-motion="card-press" class="min-h-[48px] px-gutter-md rounded-md bg-surface-container-lowest/95 border border-outline-variant hover:bg-surface-container-low active:scale-[0.97] whitespace-nowrap inline-flex items-center gap-gutter-xs shrink-0">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">edit_note</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">کارخانه سوال</span>
+          </button>
+          <button type="button" role="listitem" data-slot="module-shop" data-motion="card-press" class="min-h-[48px] px-gutter-md rounded-md bg-surface-container-lowest/95 border border-outline-variant hover:bg-surface-container-low active:scale-[0.97] whitespace-nowrap inline-flex items-center gap-gutter-xs shrink-0">
+            <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">storefront</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">فروشگاه</span>
+          </button>
+          <button type="button" role="listitem" data-slot="module-friends" data-motion="card-press" class="min-h-[48px] px-gutter-md rounded-md bg-surface-container-lowest/95 border border-outline-variant hover:bg-surface-container-low active:scale-[0.97] whitespace-nowrap inline-flex items-center gap-gutter-xs shrink-0">
+            <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">people</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">دوستان</span>
+          </button>
+          <div role="listitem" data-slot="module-extensible-placeholder" class="min-h-[48px] px-gutter-md rounded-md bg-surface-container-lowest/60 border border-dashed border-outline text-on-surface-variant whitespace-nowrap inline-flex items-center gap-gutter-xs shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">اسلات قابل افزودن</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLOT: active-matches-list (Clean Slate-Navy Cards without background doodles) -->
+      <section data-slot="active-matches-list" aria-label="مسابقات فعال" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">مسابقات فعال</h2>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant tabular-nums">۳ بازی در جریان</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-slot="match-card-1" data-motion="card-press" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <div class="w-11 h-11 rounded-full bg-secondary-container border-2 border-secondary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">person</span>
+                </div>
+                <div>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">حریف_۰۱</h3>
+                  <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant tabular-nums">دور ۳ از ۶ • علوم</p>
+                </div>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-selected-container text-on-selected-container border border-secondary/40 inline-flex items-center gap-1">
+                <span class="w-2 h-2 rounded-full bg-secondary"></span>
+                نوبت شما
+              </span>
+            </header>
+            <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">نتیجه: ۷ - ۵</span>
+              <button type="button" class="min-h-[48px] px-gutter-lg rounded bg-primary text-on-primary border-b-2 border-primary-container hover:brightness-105 active:scale-[0.98] font-label text-label-lg inline-flex items-center gap-gutter-xs">
+                <span data-design-text-token="label-lg">ادامه بازی</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-slot="match-card-2" data-motion="card-press" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <div class="w-11 h-11 rounded-full bg-tertiary-container border-2 border-tertiary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px] text-on-tertiary-container" aria-hidden="true">person</span>
+                </div>
+                <div>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">حریف_۰۲</h3>
+                  <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant tabular-nums">دور ۵ از ۶ • تاریخ</p>
+                </div>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-selected-container text-on-selected-container border border-secondary/40 inline-flex items-center gap-1">
+                <span class="w-2 h-2 rounded-full bg-secondary"></span>
+                نوبت شما
+              </span>
+            </header>
+            <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">نتیجه: ۱۰ - ۹</span>
+              <button type="button" class="min-h-[48px] px-gutter-lg rounded bg-primary text-on-primary border-b-2 border-primary-container hover:brightness-105 active:scale-[0.98] font-label text-label-lg inline-flex items-center gap-gutter-xs">
+                <span data-design-text-token="label-lg">ادامه بازی</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-slot="match-card-3" class="bg-surface-container-low/95 border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <div class="w-11 h-11 rounded-full bg-surface-container border border-outline-variant flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">smart_toy</span>
+                </div>
+                <div>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">حریف_۰۳ (ربات)</h3>
+                  <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant tabular-nums">دور ۲ از ۶ • ورزش</p>
+                </div>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-surface-container text-on-surface-variant">نوبت حریف</span>
+            </header>
+            <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums">نتیجه: ۴ - ۲</span>
+              <button type="button" class="min-h-[48px] px-gutter-lg rounded bg-surface-container text-on-surface border border-outline-variant hover:bg-surface-container-high font-label text-label-lg inline-flex items-center gap-gutter-xs">
+                <span data-design-text-token="label-lg">مشاهده</span>
+              </button>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- SLOT: bottom-nav (4 core slots + More trigger) -->
+    <nav data-slot="bottom-nav" aria-label="ناوبری اصلی" class="fixed bottom-0 inset-x-0 max-w-md mx-auto bg-surface-container-lowest/95 border-t border-outline-variant px-gutter-xs py-gutter-xs z-30">
+      <div class="grid grid-cols-5 gap-gutter-xs">
+        <a href="#" data-slot="nav-home" aria-current="page" class="min-h-[48px] rounded bg-selected-container text-on-selected-container border border-secondary/40 flex flex-col items-center justify-center gap-0.5 px-gutter-xs">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">خانه</span>
+        </a>
+        <a href="#" data-slot="nav-duels" class="min-h-[48px] rounded text-on-surface-variant hover:bg-surface-container-low flex flex-col items-center justify-center gap-0.5 px-gutter-xs">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">swords</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">دوئل‌ها</span>
+        </a>
+        <a href="#" data-slot="nav-leagues" class="min-h-[48px] rounded text-on-surface-variant hover:bg-surface-container-low flex flex-col items-center justify-center gap-0.5 px-gutter-xs">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">leaderboard</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">لیگ</span>
+        </a>
+        <a href="#" data-slot="nav-profile" class="min-h-[48px] rounded text-on-surface-variant hover:bg-surface-container-low flex flex-col items-center justify-center gap-0.5 px-gutter-xs">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">پروفایل</span>
+        </a>
+        <button type="button" data-slot="nav-more" class="min-h-[48px] rounded text-on-surface-variant hover:bg-surface-container-low flex flex-col items-center justify-center gap-0.5 px-gutter-xs">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">بیشتر</span>
+        </button>
+      </div>
+    </nav>
+
+  </div>
+
+
+</body></html>

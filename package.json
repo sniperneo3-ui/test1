@@ -1,0 +1,13 @@
+{
+  "name": "trivia-duel",
+  "private": true,
+  "version": "1.0.0",
+  "packageManager": "pnpm@10.12.1",
+  "scripts": {
+    "dev": "pnpm --filter @trivia-duel/web dev",
+    "build": "pnpm --filter @trivia-duel/shared build && pnpm --filter @trivia-duel/web build",
+    "test": "pnpm --filter @trivia-duel/shared test && pnpm --filter @trivia-duel/api test && pnpm --filter @trivia-duel/web test",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "pnpm -r lint"
+  }
+}

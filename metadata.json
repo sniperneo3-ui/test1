@@ -1,0 +1,6 @@
+{
+  "name": "Trivia Duel Architecture Audit & QA Suite",
+  "description": "Pre-flight specification audit, hardened VS Code implementation prompt, runnable mock test suite, and interactive flow simulator for a multiplayer trivia duel game.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
