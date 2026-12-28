@@ -1,0 +1,3293 @@
+<!-- خوش‌آمدگویی و ورود -->
+<!DOCTYPE html><html lang="fa" dir="rtl" data-theme="classic"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>خوش‌آمدگویی و ورود — XO ARENA</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'mark-x': '#398BFF',
+        'mark-o': '#FF704F',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'gold-accent': '#D6B66C',
+        'gold-bright': '#E8CB85',
+        'gold-surface': '#0B0B0D',
+        'gold-surface-container': '#111111',
+        'gold-surface-high': '#1C1C20',
+        'gold-on-surface': '#FAF6EC',
+        'gold-on-surface-variant': '#C9BE9C',
+        'gold-primary': '#D6B66C',
+        'gold-on-primary': '#141000',
+        'gold-outline': '#6B5720',
+        'light-primary': '#111111',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D6B66C',
+        'light-on-primary-container': '#141000',
+        'light-secondary': '#704F00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F5E6B8',
+        'light-on-secondary-container': '#2B1E00',
+        'light-error': '#B91C1C',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#7F1D1D',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-low': '#F7F7F8',
+        'light-surface-container': '#EFEFF1',
+        'light-surface-container-high': '#EAEAEA',
+        'light-surface-container-highest': '#DCDCE0',
+        'light-on-surface': '#111111',
+        'light-on-surface-variant': '#555555',
+        'light-outline': '#777777',
+        'light-outline-variant': '#EAEAEA',
+        'dark-primary': '#D6B66C',
+        'dark-on-primary': '#141000',
+        'dark-primary-container': '#D6B66C',
+        'dark-on-primary-container': '#141000',
+        'dark-secondary': '#EAEAEA',
+        'dark-on-secondary': '#171717',
+        'dark-secondary-container': '#262626',
+        'dark-on-secondary-container': '#FFFFFF',
+        'dark-error': '#FCA5A5',
+        'dark-on-error': '#7F1D1D',
+        'dark-error-container': '#7F1D1D',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-surface': '#171717',
+        'dark-surface-container-low': '#1F1F1F',
+        'dark-surface-container': '#262626',
+        'dark-surface-container-high': '#303030',
+        'dark-surface-container-highest': '#3B3B3B',
+        'dark-on-surface': '#FFFFFF',
+        'dark-on-surface-variant': '#BDBDBD',
+        'dark-outline': '#777777',
+        'dark-outline-variant': '#2E2E2E',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Vazirmatn"', 'sans-serif'],
+        'headline': ['"Vazirmatn"', 'sans-serif'],
+        'title': ['"Vazirmatn"', 'sans-serif'],
+        'body': ['"Vazirmatn"', 'sans-serif'],
+        'label': ['"Vazirmatn"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '800' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'cell-place': '180ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'cell-place': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'cell-place': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes crestPop { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
+    .animate-crest { animation: crestPop 350ms cubic-bezier(0.2, 0, 0, 1) both; }
+    .gold-cta {
+      background: linear-gradient(135deg, #E8CB85 0%, #D6B66C 55%, #B8933F 100%);
+      color: #141000;
+      box-shadow: 0 8px 20px -6px rgba(214, 182, 108, 0.45);
+    }
+    .theme-surface { background-color: #FFFFFF; color: #111111; }
+    .theme-card { background-color: #F7F7F8; border-color: #EAEAEA; color: #111111; box-shadow: 0 4px 16px -4px rgba(17, 17, 17, 0.05); }
+    .theme-input { background-color: #FFFFFF; border-color: #DCDCE0; color: #111111; }
+    .theme-muted { color: #555555; }
+    .theme-accent { color: #704F00; }
+
+    html[data-theme="dark"] body, html[data-theme="dark"] .theme-surface { background-color: #171717; color: #FFFFFF; }
+    html[data-theme="dark"] .theme-card { background-color: #1F1F1F; border-color: #2E2E2E; color: #FFFFFF; }
+    html[data-theme="dark"] .theme-input { background-color: #262626; border-color: #3B3B3B; color: #FFFFFF; }
+    html[data-theme="dark"] .theme-muted { color: #BDBDBD; }
+    html[data-theme="dark"] .theme-accent { color: #D6B66C; }
+
+    html[data-theme="blackgold"] body, html[data-theme="blackgold"] .theme-surface { background-color: #0B0B0D; color: #FAF6EC; }
+    html[data-theme="blackgold"] .theme-card { background-color: #111111; border-color: #6B5720; color: #FAF6EC; }
+    html[data-theme="blackgold"] .theme-input { background-color: #1C1C20; border-color: #6B5720; color: #FAF6EC; }
+    html[data-theme="blackgold"] .theme-muted { color: #C9BE9C; }
+    html[data-theme="blackgold"] .theme-accent { color: #D6B66C; }
+  </style>
+</head>
+<body class="theme-surface font-body min-h-[884px] w-full overflow-x-hidden flex flex-col justify-between p-page-margin" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <main class="w-full max-w-md mx-auto flex-1 flex flex-col justify-center gap-5 py-4">
+    <!-- XO ARENA Logo & Crest (Electric Blue X + Hollow Coral O) -->
+    <header class="text-center flex flex-col items-center gap-3 animate-crest">
+      <svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true">
+        <rect x="3" y="3" width="66" height="66" rx="18" fill="#111111" stroke="#D6B66C" stroke-width="2.5"></rect>
+        <path d="M19 21L33 35M33 21L19 35" stroke="#398BFF" stroke-width="4.5" stroke-linecap="round"></path>
+        <circle cx="46" cy="44" r="9.5" stroke="#FF704F" stroke-width="4.2"></circle>
+      </svg>
+      <div class="flex flex-col gap-1">
+        <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile tracking-wider">XO ARENA</h1>
+        <p data-design-text-token="body-md" class="text-body-md theme-muted text-pretty">
+          نبرد رقابتی دوز در جدول‌های ۳ تا ۱۲ تایی • نسخه پروتوتایپ
+        </p>
+      </div>
+    </header>
+
+    <!-- Primary Auth View -->
+    <section id="view-auth-main" class="flex flex-col gap-3">
+      <article class="theme-card p-5 rounded-md border flex flex-col gap-3">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md">ورود به آرنا</h2>
+        <p data-design-text-token="body-md" class="text-body-md theme-muted">
+          برای رقابت آنلاین و ذخیره امتیاز ثبت‌نام یا ورود کنید، یا به‌عنوان مهمان آفلاین بازی کنید.
+        </p>
+
+        <a href="../main-menu/MainMenu.html" onclick="enterAsGuest()" class="gold-cta w-full inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded font-label active:scale-[0.98] transition-transform">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person_outline</span>
+          <span data-design-text-token="label-lg" class="text-label-lg">ورود به‌عنوان مهمان</span>
+        </a>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" onclick="openAuthMode(&#39;register&#39;)" class="theme-input py-3 px-3 rounded border font-label flex items-center justify-center gap-1.5">
+            <span class="material-symbols-outlined text-[18px] theme-accent" aria-hidden="true">person_add</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">ثبت‌نام</span>
+          </button>
+          <button type="button" onclick="openAuthMode(&#39;login&#39;)" class="theme-input py-3 px-3 rounded border font-label flex items-center justify-center gap-1.5">
+            <span class="material-symbols-outlined text-[18px] theme-accent" aria-hidden="true">login</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">ورود به حساب</span>
+          </button>
+        </div>
+
+        <button type="button" onclick="showView(&#39;view-google&#39;)" class="theme-input w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded border font-label">
+          <span class="material-symbols-outlined text-[20px] theme-accent" aria-hidden="true">account_circle</span>
+          <span data-design-text-token="label-lg" class="text-label-lg">ورود سریع با حساب گوگل</span>
+        </button>
+      </article>
+
+      <div class="flex items-center justify-between px-1">
+        <button type="button" onclick="showView(&#39;view-recovery&#39;)" class="inline-flex items-center gap-1 theme-accent font-label">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">lock_reset</span>
+          <span data-design-text-token="label-sm" class="text-label-sm">بازیابی دسترسی حساب</span>
+        </button>
+        <span data-design-text-token="label-sm" class="text-label-sm theme-muted">شبیه‌سازی آزمایشی</span>
+      </div>
+    </section>
+
+    <!-- Google Sign-In Simulation (Loading / Success / Error / Cancelled) -->
+    <section id="view-google" hidden class="theme-card p-5 rounded-md border flex flex-col gap-4">
+      <div class="flex items-center justify-between">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md">ورود با حساب گوگل</h2>
+        <button type="button" onclick="showView(&#39;view-auth-main&#39;)" aria-label="بازگشت" class="theme-input w-9 h-9 rounded border flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+        </button>
+      </div>
+      <p id="google-status" data-design-text-token="body-md" class="text-body-md theme-muted">یک حساب آزمایشی گوگل را انتخاب کنید یا وضعیت خطا/لغو را آزمایش کنید.</p>
+      <button type="button" onclick="simGoogle(&#39;loading&#39;)" class="gold-cta w-full py-3 rounded font-label">
+        <span data-design-text-token="label-lg" class="text-label-lg">انتخاب حساب آرش کریمی (موفق)</span>
+      </button>
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" onclick="simGoogle(&#39;error&#39;)" class="theme-input py-2.5 rounded border border-light-error text-light-error text-label-sm">شبیه‌سازی خطا</button>
+        <button type="button" onclick="simGoogle(&#39;cancel&#39;)" class="theme-input py-2.5 rounded border text-label-sm">لغو کاربر</button>
+      </div>
+      <a id="google-continue" hidden href="../main-menu/MainMenu.html" onclick="loginWithGoogle()" class="gold-cta w-full py-3 rounded font-label text-center block">
+        <span data-design-text-token="label-lg" class="text-label-lg">ادامه به منوی اصلی</span>
+      </a>
+    </section>
+
+    <!-- Phone Input -->
+    <section id="view-phone" hidden class="theme-card p-5 rounded-md border flex flex-col gap-4">
+      <div class="flex items-center justify-between">
+        <h2 id="phone-title" data-design-text-token="headline-md" class="font-headline text-headline-md">ورود با شماره موبایل</h2>
+        <button type="button" onclick="showView(&#39;view-auth-main&#39;)" aria-label="بازگشت" class="theme-input w-9 h-9 rounded border flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+        </button>
+      </div>
+      <label class="flex flex-col gap-1.5">
+        <span data-design-text-token="label-lg" class="text-label-lg">شماره موبایل</span>
+        <input id="phone-input" type="tel" dir="ltr" value="09123456789" class="theme-input w-full px-3 py-2.5 rounded border text-left font-body text-body-md tabular-nums">
+      </label>
+      <p data-design-text-token="label-sm" class="text-label-sm theme-muted">کد تایید آزمایشی (۱۲۳۴) پیامک می‌شود.</p>
+      <button type="button" onclick="startOtpFlow()" class="gold-cta w-full py-3 rounded font-label">
+        <span data-design-text-token="label-lg" class="text-label-lg">ارسال کد تایید پیامکی</span>
+      </button>
+    </section>
+
+    <!-- SMS Verification (Countdown, Resend, Invalid & Expired states) -->
+    <section id="view-sms" hidden class="theme-card p-5 rounded-md border flex flex-col gap-4">
+      <div class="flex items-center justify-between">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md">تایید کد پیامکی</h2>
+        <button type="button" onclick="showView(&#39;view-phone&#39;)" aria-label="ویرایش شماره" class="theme-input w-9 h-9 rounded border flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+        </button>
+      </div>
+      <p data-design-text-token="body-md" class="text-body-md theme-muted">
+        کد ۴ رقمی ارسال‌شده به <span id="phone-display" dir="ltr" class="tabular-nums font-semibold">09123456789</span>:
+      </p>
+      <div dir="ltr" class="grid grid-cols-4 gap-2">
+        <input id="otp-1" type="text" maxlength="1" value="1" class="theme-input text-center py-3 rounded border font-headline text-headline-md tabular-nums">
+        <input id="otp-2" type="text" maxlength="1" value="2" class="theme-input text-center py-3 rounded border font-headline text-headline-md tabular-nums">
+        <input id="otp-3" type="text" maxlength="1" value="3" class="theme-input text-center py-3 rounded border font-headline text-headline-md tabular-nums">
+        <input id="otp-4" type="text" maxlength="1" value="4" class="theme-input text-center py-3 rounded border font-headline text-headline-md tabular-nums">
+      </div>
+      <div class="flex items-center justify-between text-label-sm">
+        <span id="otp-timer" class="theme-muted tabular-nums">اعتبار کد: ۶۰ ثانیه</span>
+        <button type="button" id="otp-resend" onclick="startOtpFlow()" class="theme-accent font-label">ارسال مجدد کد</button>
+      </div>
+      <p id="otp-error" hidden data-design-text-token="label-sm" class="text-label-sm text-light-error"></p>
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" onclick="testOtpState(&#39;invalid&#39;)" class="theme-input py-2 rounded border text-label-sm">تست کد نامعتبر</button>
+        <button type="button" onclick="testOtpState(&#39;expired&#39;)" class="theme-input py-2 rounded border text-label-sm">تست کد منقضی</button>
+      </div>
+      <a href="../main-menu/MainMenu.html" onclick="verifySmsLogin()" class="gold-cta w-full py-3 rounded font-label text-center block">
+        <span data-design-text-token="label-lg" class="text-label-lg">تایید و ورود به بازی</span>
+      </a>
+    </section>
+
+    <!-- Account-Type-Aware Recovery -->
+    <section id="view-recovery" hidden class="theme-card p-5 rounded-md border flex flex-col gap-4">
+      <div class="flex items-center justify-between">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md">بازیابی حساب کاربری</h2>
+        <button type="button" onclick="showView(&#39;view-auth-main&#39;)" aria-label="بازگشت" class="theme-input w-9 h-9 rounded border flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+        </button>
+      </div>
+      <div class="grid grid-cols-3 gap-1 p-1 rounded border theme-input">
+        <button type="button" onclick="setRecoveryType(&#39;phone&#39;)" id="rec-tab-phone" class="py-2 rounded bg-light-primary-container text-light-on-primary-container text-center">
+          <span data-design-text-token="label-sm" class="text-label-sm">موبایل</span>
+        </button>
+        <button type="button" onclick="setRecoveryType(&#39;google&#39;)" id="rec-tab-google" class="py-2 rounded text-center">
+          <span data-design-text-token="label-sm" class="text-label-sm">گوگل</span>
+        </button>
+        <button type="button" onclick="setRecoveryType(&#39;password&#39;)" id="rec-tab-password" class="py-2 rounded text-center">
+          <span data-design-text-token="label-sm" class="text-label-sm">ایمیل و رمز</span>
+        </button>
+      </div>
+      <div class="p-3 rounded border theme-input flex flex-col gap-3">
+        <p id="rec-text" data-design-text-token="body-md" class="text-body-md">برای حساب‌های موبایلی، بازیابی فقط از طریق تایید پیامکی انجام می‌شود.</p>
+        <button type="button" id="rec-action" onclick="showView(&#39;view-phone&#39;)" class="gold-cta w-full py-2.5 rounded font-label">
+          <span data-design-text-token="label-lg" class="text-label-lg">ارسال کد تایید پیامکی</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="text-center py-2">
+    <p data-design-text-token="label-sm" class="text-label-sm theme-muted">XO ARENA • پروتوتایپ آفلاین و شبیه‌سازی آنلاین</p>
+  </footer>
+
+  <script>
+    var otpIv = null;
+    (function initTheme() {
+      try {
+        var t = localStorage.getItem('xo_theme') || 'classic';
+        if (t === 'gold') t = 'blackgold';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+
+    function showView(id) {
+      ['view-auth-main', 'view-google', 'view-phone', 'view-sms', 'view-recovery'].forEach(function(v) {
+        document.getElementById(v).hidden = (v !== id);
+      });
+    }
+
+    function openAuthMode(mode) {
+      document.getElementById('phone-title').textContent = mode === 'register' ? 'ثبت‌نام با شماره موبایل' : 'ورود به حساب کاربری';
+      showView('view-phone');
+    }
+
+    function simGoogle(state) {
+      var st = document.getElementById('google-status');
+      var btn = document.getElementById('google-continue');
+      btn.hidden = true;
+      if (state === 'loading') {
+        st.textContent = 'در حال احراز هویت با گوگل (شبیه‌سازی)...';
+        setTimeout(function() {
+          st.textContent = 'حساب آرش کریمی با موفقیت تایید شد.';
+          btn.hidden = false;
+        }, 700);
+      } else if (state === 'error') {
+        st.textContent = 'خطا در اتصال به سرویس گوگل (شبیه‌سازی). دوباره تلاش کنید.';
+      } else {
+        st.textContent = 'ورود با حساب گوگل توسط کاربر لغو شد.';
+      }
+    }
+
+    function startOtpFlow() {
+      showView('view-sms');
+      document.getElementById('phone-display').textContent = document.getElementById('phone-input').value || '09123456789';
+      document.getElementById('otp-error').hidden = true;
+      var left = 60;
+      document.getElementById('otp-timer').textContent = 'اعتبار کد: ۶۰ ثانیه';
+      if (otpIv) clearInterval(otpIv);
+      otpIv = setInterval(function() {
+        left--;
+        if (left <= 0) {
+          clearInterval(otpIv);
+          document.getElementById('otp-timer').textContent = 'کد منقضی شد';
+        } else {
+          document.getElementById('otp-timer').textContent = 'اعتبار کد: ' + left + ' ثانیه';
+        }
+      }, 1000);
+    }
+
+    function testOtpState(kind) {
+      var err = document.getElementById('otp-error');
+      err.hidden = false;
+      err.textContent = kind === 'invalid' ? 'کد وارد شده نامعتبر است (شبیه‌سازی).' : 'کد تایید منقضی شده است؛ لطفاً ارسال مجدد را بزنید.';
+    }
+
+    function setRecoveryType(type) {
+      ['phone', 'google', 'password'].forEach(function(t) {
+        document.getElementById('rec-tab-' + t).className = (t === type) ? 'py-2 rounded bg-light-primary-container text-light-on-primary-container text-center' : 'py-2 rounded text-center';
+      });
+      var text = document.getElementById('rec-text');
+      var action = document.getElementById('rec-action');
+      if (type === 'phone') {
+        text.textContent = 'برای حساب‌های موبایلی، بازیابی فقط از طریق تایید پیامکی انجام می‌شود.';
+        action.querySelector('span').textContent = 'ارسال کد تایید پیامکی';
+        action.onclick = function() { showView('view-phone'); };
+      } else if (type === 'google') {
+        text.textContent = 'حساب‌های گوگل از طریق صفحه بازیابی رسمی حساب گوگل مدیریت می‌شوند.';
+        action.querySelector('span').textContent = 'بازیابی با حساب گوگل (شبیه‌سازی)';
+        action.onclick = function() { showView('view-google'); };
+      } else {
+        text.textContent = 'برای حساب‌های مبتنی بر رمز عبور، لینک بازیابی به ایمیل ثبت‌شده ارسال می‌شود.';
+        action.querySelector('span').textContent = 'ارسال ایمیل بازیابی (آزمایشی)';
+        action.onclick = function() { text.textContent = 'لینک بازیابی آزمایشی به ایمیل شما ارسال شد.'; };
+      }
+    }
+
+    function saveUser(user) {
+      try { localStorage.setItem('xo_user', JSON.stringify(user)); } catch (e) {}
+    }
+    function enterAsGuest() { saveUser({ name: 'بازیکن مهمان', type: 'guest', isGuest: true, id: '#XO-0000' }); }
+    function loginWithGoogle() { saveUser({ name: 'آرش کریمی', type: 'google', isGuest: false, id: '#XO-8492' }); }
+    function verifySmsLogin() { saveUser({ name: 'سارا محمدی', type: 'phone', isGuest: false, id: '#XO-7341' }); }
+  </script>
+
+
+</body></html>
+
+<!-- منوی اصلی -->
+<!DOCTYPE html><html lang="fa" dir="rtl" data-theme="classic"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>منوی اصلی — XO ARENA</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'mark-x': '#398BFF',
+        'mark-o': '#FF704F',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'gold-accent': '#D6B66C',
+        'gold-bright': '#E8CB85',
+        'gold-surface': '#0B0B0D',
+        'gold-surface-container': '#111111',
+        'gold-surface-high': '#1C1C20',
+        'gold-on-surface': '#FAF6EC',
+        'gold-on-surface-variant': '#C9BE9C',
+        'gold-primary': '#D6B66C',
+        'gold-on-primary': '#141000',
+        'gold-outline': '#6B5720',
+        'light-primary': '#111111',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D6B66C',
+        'light-on-primary-container': '#141000',
+        'light-secondary': '#704F00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F5E6B8',
+        'light-on-secondary-container': '#2B1E00',
+        'light-error': '#B91C1C',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#7F1D1D',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-low': '#F7F7F8',
+        'light-surface-container': '#EFEFF1',
+        'light-surface-container-high': '#EAEAEA',
+        'light-surface-container-highest': '#DCDCE0',
+        'light-on-surface': '#111111',
+        'light-on-surface-variant': '#555555',
+        'light-outline': '#777777',
+        'light-outline-variant': '#EAEAEA',
+        'dark-primary': '#D6B66C',
+        'dark-on-primary': '#141000',
+        'dark-primary-container': '#D6B66C',
+        'dark-on-primary-container': '#141000',
+        'dark-secondary': '#EAEAEA',
+        'dark-on-secondary': '#171717',
+        'dark-secondary-container': '#262626',
+        'dark-on-secondary-container': '#FFFFFF',
+        'dark-error': '#FCA5A5',
+        'dark-on-error': '#7F1D1D',
+        'dark-error-container': '#7F1D1D',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-surface': '#171717',
+        'dark-surface-container-low': '#1F1F1F',
+        'dark-surface-container': '#262626',
+        'dark-surface-container-high': '#303030',
+        'dark-surface-container-highest': '#3B3B3B',
+        'dark-on-surface': '#FFFFFF',
+        'dark-on-surface-variant': '#BDBDBD',
+        'dark-outline': '#777777',
+        'dark-outline-variant': '#2E2E2E',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Vazirmatn"', 'sans-serif'],
+        'headline': ['"Vazirmatn"', 'sans-serif'],
+        'title': ['"Vazirmatn"', 'sans-serif'],
+        'body': ['"Vazirmatn"', 'sans-serif'],
+        'label': ['"Vazirmatn"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '800' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'cell-place': '180ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'cell-place': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'cell-place': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes crestEnter { from { opacity: 0; transform: translateY(-6px) scale(0.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .animate-crest { animation: crestEnter 350ms cubic-bezier(0.2, 0, 0, 1) both; }
+    .gold-cta {
+      background: linear-gradient(135deg, #E8CB85 0%, #D6B66C 55%, #B8933F 100%);
+      color: #141000;
+      box-shadow: 0 8px 20px -6px rgba(214, 182, 108, 0.45);
+    }
+    .theme-surface { background-color: #FFFFFF; color: #111111; }
+    .theme-card { background-color: #F7F7F8; border-color: #EAEAEA; color: #111111; box-shadow: 0 4px 16px -4px rgba(17, 17, 17, 0.05); }
+    .theme-card-elevated { background-color: #FFFFFF; border-color: #D6B66C; color: #111111; box-shadow: 0 8px 22px -6px rgba(17, 17, 17, 0.07); }
+    .theme-nav { background-color: rgba(255,255,255,0.96); border-color: #EAEAEA; }
+    .theme-muted { color: #555555; }
+    .theme-accent { color: #704F00; }
+
+    html[data-theme="dark"] body, html[data-theme="dark"] .theme-surface { background-color: #171717; color: #FFFFFF; }
+    html[data-theme="dark"] .theme-card { background-color: #1F1F1F; border-color: #2E2E2E; color: #FFFFFF; box-shadow: 0 6px 20px -4px rgba(0,0,0,0.35); }
+    html[data-theme="dark"] .theme-card-elevated { background-color: #262626; border-color: #D6B66C; color: #FFFFFF; box-shadow: 0 10px 26px -6px rgba(0,0,0,0.45); }
+    html[data-theme="dark"] .theme-nav { background-color: rgba(23,23,23,0.96); border-color: #2E2E2E; }
+    html[data-theme="dark"] .theme-muted { color: #BDBDBD; }
+    html[data-theme="dark"] .theme-accent { color: #D6B66C; }
+
+    html[data-theme="blackgold"] body, html[data-theme="blackgold"] .theme-surface { background-color: #0B0B0D; color: #FAF6EC; }
+    html[data-theme="blackgold"] .theme-card { background-color: #111111; border-color: #6B5720; color: #FAF6EC; box-shadow: 0 8px 24px -4px rgba(214, 182, 108, 0.12); }
+    html[data-theme="blackgold"] .theme-card-elevated { background-color: #1C1C20; border-color: #D6B66C; color: #FAF6EC; box-shadow: 0 10px 28px -6px rgba(214, 182, 108, 0.22); }
+    html[data-theme="blackgold"] .theme-nav { background-color: rgba(11,11,13,0.96); border-color: #6B5720; }
+    html[data-theme="blackgold"] .theme-muted { color: #C9BE9C; }
+    html[data-theme="blackgold"] .theme-accent { color: #D6B66C; }
+  </style>
+</head>
+<body class="theme-surface font-body min-h-[884px] w-full overflow-x-hidden flex flex-col gap-3 pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Brand & Profile Header -->
+  <header class="w-full max-w-md mx-auto px-page-margin pt-4 flex flex-col gap-3 animate-crest">
+    <div class="flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <svg width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true" class="shrink-0">
+          <rect x="2" y="2" width="36" height="36" rx="10" fill="#111111" stroke="#D6B66C" stroke-width="2"></rect>
+          <path d="M10 12L18 20M18 12L10 20" stroke="#398BFF" stroke-width="2.8" stroke-linecap="round"></path>
+          <circle cx="26" cy="24" r="5" stroke="#FF704F" stroke-width="2.6"></circle>
+        </svg>
+        <div class="flex flex-col">
+          <span class="font-display text-headline-md tracking-wide leading-tight">XO ARENA</span>
+          <span data-design-text-token="label-sm" class="text-label-sm theme-accent">آرنای رقابتی دوز</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <a href="../profile-history/ProfileHistory.html?tab=leaderboard" aria-label="جدول رده‌بندی" class="theme-card w-10 h-10 rounded border flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px] theme-accent" aria-hidden="true">emoji_events</span>
+        </a>
+        <a href="../settings/Settings.html" aria-label="تنظیمات و تم" class="theme-card w-10 h-10 rounded border flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">tune</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Player Identity Card with 2D Avatar -->
+    <a href="../profile-history/ProfileHistory.html" class="theme-card p-3.5 rounded-md border flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="relative">
+          <div id="user-avatar-box" class="w-12 h-12 rounded-full bg-gold-surface-container border-2 border-gold-accent flex items-center justify-center overflow-hidden"></div>
+          <span id="online-dot" class="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-success border-2 border-white"></span>
+        </div>
+        <div class="flex flex-col">
+          <div class="flex items-center gap-2">
+            <span id="user-name" data-design-text-token="title-md" class="font-title text-title-md">آرش کریمی</span>
+            <span id="user-id" data-design-text-token="label-sm" dir="ltr" class="px-1.5 py-0.5 rounded bg-light-secondary-container text-light-on-secondary-container text-label-sm tabular-nums">#XO-8492</span>
+          </div>
+          <span id="user-status" data-design-text-token="label-sm" class="text-label-sm theme-muted">آنلاین • امتیاز ۱۲۴۰ • ۶۲٪ برد</span>
+        </div>
+      </div>
+      <span id="guest-upgrade-pill" hidden class="px-2.5 py-1 rounded bg-light-primary-container text-light-on-primary-container text-label-sm shrink-0">اتصال حساب</span>
+      <span id="profile-chevron" class="material-symbols-outlined text-[20px] theme-muted" aria-hidden="true">chevron_left</span>
+    </a>
+  </header>
+
+  <main class="w-full max-w-md mx-auto px-page-margin flex flex-col gap-4">
+    <!-- Hero Play CTA + Offline/Online Entry -->
+    <section class="theme-card-elevated p-4 rounded-md border flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <div class="flex flex-col gap-0.5">
+          <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile">نبرد را آغاز کنید</h1>
+          <p data-design-text-token="body-md" class="text-body-md theme-muted">انتخاب حالت بازی، حریف و شروع فوری مسابقه</p>
+        </div>
+        <span class="material-symbols-outlined text-[28px] theme-accent" aria-hidden="true">swords</span>
+      </div>
+
+      <a href="../match-setup/MatchSetup.html" class="gold-cta w-full py-3.5 px-4 rounded flex items-center justify-center gap-2 active:scale-[0.98] transition-transform">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">play_arrow</span>
+        <span data-design-text-token="title-md" class="font-title text-title-md">شروع مسابقه</span>
+      </a>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <a href="../match-setup/MatchSetup.html?conn=offline" class="theme-card py-2.5 px-3 rounded border flex items-center justify-center gap-2">
+          <span class="material-symbols-outlined text-[18px] theme-accent" aria-hidden="true">wifi_off</span>
+          <span data-design-text-token="label-lg" class="text-label-lg">بازی آفلاین</span>
+        </a>
+        <a id="online-entry" href="../online-lobby/OnlineLobby.html" class="theme-card py-2.5 px-3 rounded border flex items-center justify-center gap-2">
+          <span class="material-symbols-outlined text-[18px] theme-accent" aria-hidden="true">public</span>
+          <span data-design-text-token="label-lg" class="text-label-lg">بازی آنلاین</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Exact 4 Game Modes with Custom Miniature Board Illustrations (#398BFF X & Hollow #FF704F O) -->
+    <section class="flex flex-col gap-2.5">
+      <div class="flex items-center justify-between">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md">حالت‌های بازی</h2>
+        <span data-design-text-token="label-sm" class="text-label-sm theme-muted">۴ جدول استاندارد</span>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <a href="../match-setup/MatchSetup.html?mode=3" class="theme-card p-3 rounded border flex items-center gap-3 active:scale-[0.98] transition-transform">
+          <svg width="38" height="38" viewBox="0 0 36 36" fill="none" aria-hidden="true" class="shrink-0">
+            <rect x="1" y="1" width="34" height="34" rx="6" stroke="#D6B66C" stroke-width="1.5"></rect>
+            <path d="M12 3V33M24 3V33M3 12H33M3 24H33" stroke="#D6B66C" stroke-opacity="0.45" stroke-width="1.2"></path>
+            <path d="M5.5 5.5L9.5 9.5M9.5 5.5L5.5 9.5" stroke="#398BFF" stroke-width="1.8" stroke-linecap="round"></path>
+            <circle cx="18" cy="18" r="2.4" stroke="#FF704F" stroke-width="1.8"></circle>
+          </svg>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-lg" class="text-label-lg">دوز ۳ تایی</span>
+            <span data-design-text-token="label-sm" class="text-label-sm theme-muted tabular-nums">۳×۳ کلاسیک</span>
+          </div>
+        </a>
+
+        <a href="../match-setup/MatchSetup.html?mode=6" class="theme-card p-3 rounded border flex items-center gap-3 active:scale-[0.98] transition-transform">
+          <svg width="38" height="38" viewBox="0 0 36 36" fill="none" aria-hidden="true" class="shrink-0">
+            <rect x="1" y="1" width="34" height="34" rx="6" stroke="#D6B66C" stroke-width="1.5"></rect>
+            <path d="M7 3V33M12.5 3V33M18 3V33M23.5 3V33M29 3V33M3 7H33M3 12.5H33M3 18H33M3 23.5H33M3 29H33" stroke="#D6B66C" stroke-opacity="0.35" stroke-width="0.9"></path>
+            <path d="M8.5 8.5L11 11M11 8.5L8.5 11" stroke="#398BFF" stroke-width="1.4" stroke-linecap="round"></path>
+            <circle cx="20.7" cy="20.7" r="1.7" stroke="#FF704F" stroke-width="1.4"></circle>
+          </svg>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-lg" class="text-label-lg">دوز ۶ تایی</span>
+            <span data-design-text-token="label-sm" class="text-label-sm theme-muted tabular-nums">۶×۶ تاکتیکی</span>
+          </div>
+        </a>
+
+        <a href="../match-setup/MatchSetup.html?mode=9" class="theme-card p-3 rounded border flex items-center gap-3 active:scale-[0.98] transition-transform">
+          <svg width="38" height="38" viewBox="0 0 36 36" fill="none" aria-hidden="true" class="shrink-0">
+            <rect x="1" y="1" width="34" height="34" rx="6" stroke="#D6B66C" stroke-width="1.5"></rect>
+            <path d="M6 3V33M10 3V33M14 3V33M18 3V33M22 3V33M26 3V33M30 3V33M3 6H33M3 10H33M3 14H33M3 18H33M3 22H33M3 26H33M3 30H33" stroke="#D6B66C" stroke-opacity="0.3" stroke-width="0.7"></path>
+          </svg>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-lg" class="text-label-lg">دوز ۹ تایی</span>
+            <span data-design-text-token="label-sm" class="text-label-sm theme-muted tabular-nums">۹×۹ پیشرفته</span>
+          </div>
+        </a>
+
+        <a href="../match-setup/MatchSetup.html?mode=12" class="theme-card p-3 rounded border flex items-center gap-3 active:scale-[0.98] transition-transform">
+          <svg width="38" height="38" viewBox="0 0 36 36" fill="none" aria-hidden="true" class="shrink-0">
+            <rect x="1" y="1" width="34" height="34" rx="6" stroke="#D6B66C" stroke-width="1.5"></rect>
+            <path d="M5 3V33M8 3V33M11 3V33M14 3V33M17 3V33M20 3V33M23 3V33M26 3V33M29 3V33M32 3V33M3 5H33M3 8H33M3 11H33M3 14H33M3 17H33M3 20H33M3 23H33M3 26H33M3 29H33M3 32H33" stroke="#D6B66C" stroke-opacity="0.26" stroke-width="0.6"></path>
+          </svg>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-lg" class="text-label-lg">دوز ۱۲ تایی</span>
+            <span data-design-text-token="label-sm" class="text-label-sm theme-muted tabular-nums">۱۲×۱۲ استادان</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Friends Online, Leaderboard & History Shortcuts -->
+    <section class="grid grid-cols-1 gap-2.5">
+      <a href="../online-lobby/OnlineLobby.html?tab=friends" class="theme-card p-3.5 rounded border flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-success shrink-0"></span>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-lg" class="text-label-lg">دوستان آنلاین (۲ نفر آماده)</span>
+            <span data-design-text-token="label-sm" class="text-label-sm theme-muted">نیلوفر رضایی، امیرحسین مرادی • شبیه‌سازی</span>
+          </div>
+        </div>
+        <span class="material-symbols-outlined text-[20px] theme-accent" aria-hidden="true">chevron_left</span>
+      </a>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <a href="../profile-history/ProfileHistory.html?tab=history" class="theme-card p-3 rounded border flex items-center gap-2.5">
+          <span class="material-symbols-outlined text-[20px] theme-accent" aria-hidden="true">history</span>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-lg" class="text-label-lg">تاریخچه</span>
+            <span data-design-text-token="label-sm" class="text-label-sm theme-muted">آخرین: برد ۳×۳</span>
+          </div>
+        </a>
+        <a href="../profile-history/ProfileHistory.html?tab=avatars" class="theme-card p-3 rounded border flex items-center gap-2.5">
+          <span class="material-symbols-outlined text-[20px] theme-accent" aria-hidden="true">military_tech</span>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-lg" class="text-label-lg">آواتار و مدال</span>
+            <span data-design-text-token="label-sm" class="text-label-sm theme-muted">۲۰ آواتار ۲بعدی</span>
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared 4-Tab Bottom Navigation -->
+  <nav aria-label="ناوبری اصلی" class="theme-nav fixed bottom-0 inset-x-0 border-t z-40">
+    <div class="max-w-md mx-auto grid grid-cols-4 h-16">
+      <a href="../main-menu/MainMenu.html" class="flex flex-col items-center justify-center gap-0.5 theme-accent font-label">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm" class="text-label-sm">خانه</span>
+      </a>
+      <a href="../online-lobby/OnlineLobby.html" class="flex flex-col items-center justify-center gap-0.5 theme-muted">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">public</span>
+        <span data-design-text-token="label-sm" class="text-label-sm">آنلاین</span>
+      </a>
+      <a href="../profile-history/ProfileHistory.html" class="flex flex-col items-center justify-center gap-0.5 theme-muted">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">leaderboard</span>
+        <span data-design-text-token="label-sm" class="text-label-sm">پروفایل</span>
+      </a>
+      <a href="../settings/Settings.html" class="flex flex-col items-center justify-center gap-0.5 theme-muted">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">settings</span>
+        <span data-design-text-token="label-sm" class="text-label-sm">تنظیمات</span>
+      </a>
+    </div>
+  </nav>
+
+  <script>
+    var AVATAR_PATHS = [
+      '<polygon points="20,5 33,12 31,28 20,35 9,28 7,12" stroke="#D6B66C" stroke-width="2" fill="#1F2937"/><circle cx="20" cy="20" r="5" fill="#D6B66C"/>',
+      '<path d="M8 28L12 12L20 19L28 12L32 28Z" stroke="#D6B66C" stroke-width="2" fill="#398BFF" fill-opacity="0.25"/>',
+      '<polygon points="20,6 24,15 34,15 26,21 29,31 20,25 11,31 14,21 6,15 16,15" stroke="#D6B66C" stroke-width="1.8" fill="#D6B66C" fill-opacity="0.25"/>',
+      '<circle cx="20" cy="20" r="12" stroke="#398BFF" stroke-width="2"/><path d="M20 8V32M8 20H32" stroke="#D6B66C" stroke-width="1.6"/>',
+      '<polygon points="20,6 33,20 20,34 7,20" stroke="#FF704F" stroke-width="2" fill="#FF704F" fill-opacity="0.2"/>',
+      '<path d="M20 7C13 7 9 13 9 20C9 27 13 33 20 33C16 30 15 25 15 20C15 15 16 10 20 7Z" fill="#D6B66C"/>'
+    ];
+    function renderAvatarSvg(idx) {
+      var p = AVATAR_PATHS[idx % AVATAR_PATHS.length] || AVATAR_PATHS[0];
+      return '<svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">' + p + '</svg>';
+    }
+
+    (function init() {
+      try {
+        var t = localStorage.getItem('xo_theme') || 'classic';
+        if (t === 'gold') t = 'blackgold';
+        document.documentElement.setAttribute('data-theme', t);
+        var av = Number(localStorage.getItem('xo_avatar') || '0');
+        document.getElementById('user-avatar-box').innerHTML = renderAvatarSvg(av);
+        var raw = localStorage.getItem('xo_user');
+        if (raw) {
+          var u = JSON.parse(raw);
+          document.getElementById('user-name').textContent = u.name || 'بازیکن مهمان';
+          if (u.id) document.getElementById('user-id').textContent = u.id;
+          if (u.isGuest) {
+            document.getElementById('user-status').textContent = 'حالت مهمان • فقط آفلاین';
+            document.getElementById('online-dot').className = 'absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-warning border-2 border-white';
+            document.getElementById('guest-upgrade-pill').hidden = false;
+            document.getElementById('profile-chevron').hidden = true;
+            document.getElementById('online-entry').href = '../welcome-auth/WelcomeAuth.html';
+          }
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+
+</body></html>
+
+<!-- تنظیمات و خلاصه مسابقه -->
+<!DOCTYPE html><html lang="fa" dir="rtl" data-theme="classic"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تنظیمات و خلاصه مسابقه — XO ARENA</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'mark-x': '#398BFF',
+        'mark-o': '#FF704F',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'gold-accent': '#D6B66C',
+        'gold-bright': '#E8CB85',
+        'gold-surface': '#0B0B0D',
+        'gold-surface-container': '#111111',
+        'gold-surface-high': '#1C1C20',
+        'gold-on-surface': '#FAF6EC',
+        'gold-on-surface-variant': '#C9BE9C',
+        'gold-primary': '#D6B66C',
+        'gold-on-primary': '#141000',
+        'gold-outline': '#6B5720',
+        'light-primary': '#111111',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D6B66C',
+        'light-on-primary-container': '#141000',
+        'light-secondary': '#704F00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F5E6B8',
+        'light-on-secondary-container': '#2B1E00',
+        'light-error': '#B91C1C',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#7F1D1D',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-low': '#F7F7F8',
+        'light-surface-container': '#EFEFF1',
+        'light-surface-container-high': '#EAEAEA',
+        'light-surface-container-highest': '#DCDCE0',
+        'light-on-surface': '#111111',
+        'light-on-surface-variant': '#555555',
+        'light-outline': '#777777',
+        'light-outline-variant': '#EAEAEA',
+        'dark-primary': '#D6B66C',
+        'dark-on-primary': '#141000',
+        'dark-primary-container': '#D6B66C',
+        'dark-on-primary-container': '#141000',
+        'dark-secondary': '#EAEAEA',
+        'dark-on-secondary': '#171717',
+        'dark-secondary-container': '#262626',
+        'dark-on-secondary-container': '#FFFFFF',
+        'dark-error': '#FCA5A5',
+        'dark-on-error': '#7F1D1D',
+        'dark-error-container': '#7F1D1D',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-surface': '#171717',
+        'dark-surface-container-low': '#1F1F1F',
+        'dark-surface-container': '#262626',
+        'dark-surface-container-high': '#303030',
+        'dark-surface-container-highest': '#3B3B3B',
+        'dark-on-surface': '#FFFFFF',
+        'dark-on-surface-variant': '#BDBDBD',
+        'dark-outline': '#777777',
+        'dark-outline-variant': '#2E2E2E',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Vazirmatn"', 'sans-serif'],
+        'headline': ['"Vazirmatn"', 'sans-serif'],
+        'title': ['"Vazirmatn"', 'sans-serif'],
+        'body': ['"Vazirmatn"', 'sans-serif'],
+        'label': ['"Vazirmatn"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '800' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'cell-place': '180ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'cell-place': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'cell-place': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .gold-cta {
+      background: linear-gradient(135deg, #E8CB85 0%, #D6B66C 55%, #B8933F 100%);
+      color: #141000;
+      box-shadow: 0 8px 20px -6px rgba(214, 182, 108, 0.45);
+    }
+    .theme-surface { background-color: #FFFFFF; color: #111111; }
+    .theme-card { background-color: #F7F7F8; border-color: #EAEAEA; color: #111111; box-shadow: 0 4px 16px -4px rgba(17, 17, 17, 0.05); }
+    .theme-card-elevated { background-color: #FFFFFF; border-color: #D6B66C; color: #111111; box-shadow: 0 8px 22px -6px rgba(214, 182, 108, 0.18); }
+    .theme-muted { color: #555555; }
+    .theme-accent { color: #704F00; }
+
+    html[data-theme="dark"] body, html[data-theme="dark"] .theme-surface { background-color: #171717; color: #FFFFFF; }
+    html[data-theme="dark"] .theme-card { background-color: #1F1F1F; border-color: #2E2E2E; color: #FFFFFF; box-shadow: 0 6px 20px -4px rgba(0,0,0,0.35); }
+    html[data-theme="dark"] .theme-card-elevated { background-color: #262626; border-color: #D6B66C; color: #FFFFFF; box-shadow: 0 10px 26px -6px rgba(214, 182, 108, 0.18); }
+    html[data-theme="dark"] .theme-muted { color: #BDBDBD; }
+    html[data-theme="dark"] .theme-accent { color: #D6B66C; }
+
+    html[data-theme="blackgold"] body, html[data-theme="blackgold"] .theme-surface { background-color: #0B0B0D; color: #FAF6EC; }
+    html[data-theme="blackgold"] .theme-card { background-color: #111111; border-color: #6B5720; color: #FAF6EC; box-shadow: 0 8px 24px -4px rgba(214, 182, 108, 0.12); }
+    html[data-theme="blackgold"] .theme-card-elevated { background-color: #1C1C20; border-color: #D6B66C; color: #FAF6EC; box-shadow: 0 10px 28px -6px rgba(214, 182, 108, 0.25); }
+    html[data-theme="blackgold"] .theme-muted { color: #C9BE9C; }
+    html[data-theme="blackgold"] .theme-accent { color: #D6B66C; }
+  </style>
+</head>
+<body class="theme-surface font-body min-h-[884px] w-full overflow-x-hidden flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Focused Task Header -->
+  <header class="w-full max-w-md mx-auto px-page-margin pt-4 pb-3 flex items-center justify-between border-b border-light-outline-variant/40">
+    <a href="../main-menu/MainMenu.html" aria-label="بازگشت به منو" class="theme-card w-10 h-10 rounded border flex items-center justify-center active:scale-95 transition-transform">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+    </a>
+    <div class="flex flex-col items-center">
+      <h1 data-design-text-token="headline-md" class="font-headline text-headline-md">آماده‌سازی مسابقه</h1>
+      <span data-design-text-token="label-sm" class="text-label-sm theme-accent">XO ARENA</span>
+    </div>
+    <div class="w-10"></div>
+  </header>
+
+  <main class="w-full max-w-md mx-auto px-page-margin py-4 flex-1 flex flex-col gap-4">
+    <!-- Step 1: Offline vs Online -->
+    <section class="flex flex-col gap-2">
+      <h2 data-design-text-token="title-md" class="font-title text-title-md">۱. نوع اتصال</h2>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button type="button" id="conn-offline" onclick="setConn(&#39;offline&#39;)" class="theme-card-elevated p-3.5 rounded border-2 flex items-center justify-center gap-2 transition-all">
+          <span class="material-symbols-outlined text-[20px] theme-accent" aria-hidden="true">wifi_off</span>
+          <span data-design-text-token="label-lg" class="text-label-lg">بازی آفلاین</span>
+        </button>
+        <button type="button" id="conn-online" onclick="setConn(&#39;online&#39;)" class="theme-card p-3.5 rounded border flex items-center justify-center gap-2 transition-all">
+          <span class="material-symbols-outlined text-[20px] theme-muted" aria-hidden="true">public</span>
+          <span data-design-text-token="label-lg" class="text-label-lg">بازی آنلاین</span>
+        </button>
+      </div>
+      <div id="guest-online-prompt" hidden class="p-3 rounded border border-warning bg-warning/10 flex items-center justify-between gap-2">
+        <span data-design-text-token="label-sm" class="text-label-sm">برای بازی آنلاین ابتدا باید وارد حساب کاربری شوید.</span>
+        <a href="../welcome-auth/WelcomeAuth.html" class="px-3 py-1 rounded bg-light-primary-container text-light-on-primary-container text-label-sm shrink-0">ورود</a>
+      </div>
+    </section>
+
+    <!-- Step 2: Exact 4 Game Modes -->
+    <section class="flex flex-col gap-2">
+      <div class="flex items-center justify-between">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md">۲. انتخاب ابعاد جدول</h2>
+        <span data-design-text-token="label-sm" class="text-label-sm theme-muted">۴ حالت استاندارد</span>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button type="button" id="mode-3" onclick="setMode(3)" class="theme-card-elevated p-3 rounded border-2 flex items-center gap-3 text-right transition-all">
+          <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true" class="shrink-0">
+            <rect x="1" y="1" width="34" height="34" rx="6" stroke="#D6B66C" stroke-width="1.5"></rect>
+            <path d="M12 3V33M24 3V33M3 12H33M3 24H33" stroke="#D6B66C" stroke-opacity="0.45" stroke-width="1.2"></path>
+            <path d="M5.5 5.5L9.5 9.5M9.5 5.5L5.5 9.5" stroke="#398BFF" stroke-width="1.8" stroke-linecap="round"></path>
+            <circle cx="18" cy="18" r="2.4" stroke="#FF704F" stroke-width="1.8"></circle>
+          </svg>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-lg" class="text-label-lg">دوز ۳ تایی</span>
+            <span data-design-text-token="label-sm" class="text-label-sm theme-muted tabular-nums">۳×۳ کلاسیک</span>
+          </div>
+        </button>
+
+        <button type="button" id="mode-6" onclick="setMode(6)" class="theme-card p-3 rounded border flex items-center gap-3 text-right transition-all">
+          <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true" class="shrink-0">
+            <rect x="1" y="1" width="34" height="34" rx="6" stroke="#D6B66C" stroke-width="1.5"></rect>
+            <path d="M7 3V33M12.5 3V33M18 3V33M23.5 3V33M29 3V33M3 7H33M3 12.5H33M3 18H33M3 23.5H33M3 29H33" stroke="#D6B66C" stroke-opacity="0.35" stroke-width="0.9"></path>
+            <path d="M8.5 8.5L11 11M11 8.5L8.5 11" stroke="#398BFF" stroke-width="1.4" stroke-linecap="round"></path>
+            <circle cx="20.7" cy="20.7" r="1.7" stroke="#FF704F" stroke-width="1.4"></circle>
+          </svg>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-lg" class="text-label-lg">دوز ۶ تایی</span>
+            <span data-design-text-token="label-sm" class="text-label-sm theme-muted tabular-nums">۶×۶ تاکتیکی</span>
+          </div>
+        </button>
+
+        <button type="button" id="mode-9" onclick="setMode(9)" class="theme-card p-3 rounded border flex items-center gap-3 text-right transition-all">
+          <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true" class="shrink-0">
+            <rect x="1" y="1" width="34" height="34" rx="6" stroke="#D6B66C" stroke-width="1.5"></rect>
+            <path d="M6 3V33M10 3V33M14 3V33M18 3V33M22 3V33M26 3V33M30 3V33M3 6H33M3 10H33M3 14H33M3 18H33M3 22H33M3 26H33M3 30H33" stroke="#D6B66C" stroke-opacity="0.3" stroke-width="0.7"></path>
+          </svg>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-lg" class="text-label-lg">دوز ۹ تایی</span>
+            <span data-design-text-token="label-sm" class="text-label-sm theme-muted tabular-nums">۹×۹ پیشرفته</span>
+          </div>
+        </button>
+
+        <button type="button" id="mode-12" onclick="setMode(12)" class="theme-card p-3 rounded border flex items-center gap-3 text-right transition-all">
+          <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true" class="shrink-0">
+            <rect x="1" y="1" width="34" height="34" rx="6" stroke="#D6B66C" stroke-width="1.5"></rect>
+            <path d="M5 3V33M8 3V33M11 3V33M14 3V33M17 3V33M20 3V33M23 3V33M26 3V33M29 3V33M32 3V33M3 5H33M3 8H33M3 11H33M3 14H33M3 17H33M3 20H33M3 23H33M3 26H33M3 29H33M3 32H33" stroke="#D6B66C" stroke-opacity="0.26" stroke-width="0.6"></path>
+          </svg>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-lg" class="text-label-lg">دوز ۱۲ تایی</span>
+            <span data-design-text-token="label-sm" class="text-label-sm theme-muted tabular-nums">۱۲×۱۲ استادان</span>
+          </div>
+        </button>
+      </div>
+      <p id="mode-rule" data-design-text-token="label-sm" class="text-label-sm theme-muted">
+        شرط برد: تکمیل ۳ خانه متوالی افقی، عمودی یا مورب کامل.
+      </p>
+    </section>
+
+    <!-- Step 3A: Offline Setup -->
+    <section id="setup-offline" class="flex flex-col gap-3">
+      <h2 data-design-text-token="title-md" class="font-title text-title-md">۳. تنظیمات حریف آفلاین</h2>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button type="button" id="opp-ai" onclick="setOfflineOpp(&#39;ai&#39;)" class="theme-card-elevated p-3 rounded border-2 flex items-center justify-center gap-2 transition-all">
+          <span class="material-symbols-outlined text-[20px] theme-accent" aria-hidden="true">smart_toy</span>
+          <span data-design-text-token="label-lg" class="text-label-lg">بازی با هوش مصنوعی</span>
+        </button>
+        <button type="button" id="opp-2p" onclick="setOfflineOpp(&#39;2p&#39;)" class="theme-card p-3 rounded border flex items-center justify-center gap-2 transition-all">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">people</span>
+          <span data-design-text-token="label-lg" class="text-label-lg">دونفره روی یک گوشی</span>
+        </button>
+      </div>
+
+      <div id="ai-diff-box" class="flex flex-col gap-2">
+        <span data-design-text-token="label-lg" class="text-label-lg">سطح دشواری هوش مصنوعی</span>
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" id="diff-easy" onclick="setDiff(&#39;easy&#39;)" class="theme-card py-2.5 rounded border text-center transition-all">
+            <span data-design-text-token="label-lg" class="text-label-lg">آسان</span>
+          </button>
+          <button type="button" id="diff-medium" onclick="setDiff(&#39;medium&#39;)" class="theme-card-elevated py-2.5 rounded border-2 text-center transition-all">
+            <span data-design-text-token="label-lg" class="text-label-lg">متوسط</span>
+          </button>
+          <button type="button" id="diff-hard" onclick="setDiff(&#39;hard&#39;)" class="theme-card py-2.5 rounded border text-center transition-all">
+            <span data-design-text-token="label-lg" class="text-label-lg">سخت</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 3B: Online Setup -->
+    <section id="setup-online" hidden class="flex flex-col gap-3">
+      <h2 data-design-text-token="title-md" class="font-title text-title-md">۳. روش مسابقه آنلاین (شبیه‌سازی)</h2>
+      <div class="grid grid-cols-3 gap-2">
+        <button type="button" id="onl-quick" onclick="setOnlineMethod(&#39;quick&#39;)" class="theme-card-elevated py-2.5 rounded border-2 text-center transition-all">
+          <span data-design-text-token="label-sm" class="text-label-sm">مسابقه سریع</span>
+        </button>
+        <button type="button" id="onl-friends" onclick="setOnlineMethod(&#39;friends&#39;)" class="theme-card py-2.5 rounded border text-center transition-all">
+          <span data-design-text-token="label-sm" class="text-label-sm">بازی با دوستان</span>
+        </button>
+        <button type="button" id="onl-room" onclick="setOnlineMethod(&#39;room&#39;)" class="theme-card py-2.5 rounded border text-center transition-all">
+          <span data-design-text-token="label-sm" class="text-label-sm">اتاق خصوصی</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Step 4: Match Summary with Randomized Marks & Starting Player -->
+    <section class="theme-card p-4 rounded-md border flex flex-col gap-2.5">
+      <div class="flex items-center justify-between">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md">۴. خلاصه مسابقه</h2>
+        <button type="button" onclick="rerollDraw()" class="inline-flex items-center gap-1 theme-accent text-label-sm">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">casino</span>
+          <span>قرعه‌کشی مجدد</span>
+        </button>
+      </div>
+      <div class="grid grid-cols-2 gap-y-2 text-body-md">
+        <span class="theme-muted">نوع بازی:</span>
+        <span id="sum-conn" class="font-semibold text-left">آفلاین</span>
+        <span class="theme-muted">حالت جدول:</span>
+        <span id="sum-mode" class="font-semibold text-left tabular-nums">دوز ۳ تایی (۳×۳)</span>
+        <span class="theme-muted">حریف:</span>
+        <span id="sum-opp" class="font-semibold text-left">هوش مصنوعی (متوسط)</span>
+        <span class="theme-muted">تخصیص تصادفی مهره‌ها:</span>
+        <span id="sum-marks" class="font-semibold text-left">شما (X آبی) • حریف (O نارنجی)</span>
+        <span class="theme-muted">شروع‌کننده تصادفی:</span>
+        <span id="sum-starter" class="font-semibold text-left theme-accent">بازیکن X (شما)</span>
+      </div>
+    </section>
+
+    <!-- Confirm & Start -->
+    <a id="start-match-link" href="../game-arena/GameArena.html" onclick="saveMatchCfg()" class="gold-cta w-full py-3.5 px-4 rounded font-label mt-auto flex items-center justify-center gap-2 active:scale-[0.98] transition-transform">
+      <span class="material-symbols-outlined text-[22px]" aria-hidden="true">play_arrow</span>
+      <span data-design-text-token="title-md" class="font-title text-title-md">تأیید و شروع مسابقه</span>
+    </a>
+  </main>
+
+  <script>
+    var cfg = {
+      conn: 'offline',
+      mode: 3,
+      opp: 'ai',
+      diff: 'medium',
+      onlineMethod: 'quick',
+      p1Mark: Math.random() < 0.5 ? 'X' : 'O',
+      starter: Math.random() < 0.5 ? 'X' : 'O'
+    };
+    var isGuest = false;
+
+    (function init() {
+      try {
+        var t = localStorage.getItem('xo_theme') || 'classic';
+        if (t === 'gold') t = 'blackgold';
+        document.documentElement.setAttribute('data-theme', t);
+        var raw = localStorage.getItem('xo_user');
+        if (raw) isGuest = Boolean(JSON.parse(raw).isGuest);
+      } catch (e) {}
+      var p = new URLSearchParams(window.location.search);
+      if (p.get('conn') === 'online') setConn('online');
+      if (p.get('mode') && [3,6,9,12].indexOf(Number(p.get('mode'))) !== -1) setMode(Number(p.get('mode')));
+      updateSummary();
+    })();
+
+    function rerollDraw() {
+      cfg.p1Mark = Math.random() < 0.5 ? 'X' : 'O';
+      cfg.starter = Math.random() < 0.5 ? 'X' : 'O';
+      updateSummary();
+    }
+
+    function setConn(c) {
+      cfg.conn = c;
+      document.getElementById('conn-offline').className = (c === 'offline' ? 'theme-card-elevated border-2' : 'theme-card border') + ' p-3.5 rounded flex items-center justify-center gap-2 transition-all';
+      document.getElementById('conn-online').className = (c === 'online' ? 'theme-card-elevated border-2' : 'theme-card border') + ' p-3.5 rounded flex items-center justify-center gap-2 transition-all';
+      document.getElementById('setup-offline').hidden = (c !== 'offline');
+      document.getElementById('setup-online').hidden = (c !== 'online');
+      document.getElementById('guest-online-prompt').hidden = !(c === 'online' && isGuest);
+      updateSummary();
+    }
+
+    function setMode(m) {
+      cfg.mode = m;
+      [3,6,9,12].forEach(function(n) {
+        document.getElementById('mode-' + n).className = (n === m ? 'theme-card-elevated border-2' : 'theme-card border') + ' p-3 rounded flex items-center gap-3 text-right transition-all';
+      });
+      var fa = {3:'۳', 6:'۶', 9:'۹', 12:'۱۲'}[m];
+      document.getElementById('mode-rule').textContent = 'شرط برد: تکمیل ' + fa + ' خانه متوالی افقی، عمودی یا مورب کامل.';
+      updateSummary();
+    }
+
+    function setOfflineOpp(o) {
+      cfg.opp = o;
+      document.getElementById('opp-ai').className = (o === 'ai' ? 'theme-card-elevated border-2' : 'theme-card border') + ' p-3 rounded flex items-center justify-center gap-2 transition-all';
+      document.getElementById('opp-2p').className = (o === '2p' ? 'theme-card-elevated border-2' : 'theme-card border') + ' p-3 rounded flex items-center justify-center gap-2 transition-all';
+      document.getElementById('ai-diff-box').hidden = (o !== 'ai');
+      updateSummary();
+    }
+
+    function setDiff(d) {
+      cfg.diff = d;
+      ['easy','medium','hard'].forEach(function(x) {
+        document.getElementById('diff-' + x).className = (x === d ? 'theme-card-elevated border-2' : 'theme-card border') + ' py-2.5 rounded text-center transition-all';
+      });
+      updateSummary();
+    }
+
+    function setOnlineMethod(m) {
+      cfg.onlineMethod = m;
+      ['quick','friends','room'].forEach(function(x) {
+        document.getElementById('onl-' + x).className = (x === m ? 'theme-card-elevated border-2' : 'theme-card border') + ' py-2.5 rounded text-center transition-all';
+      });
+      updateSummary();
+    }
+
+    function updateSummary() {
+      var faMode = {3:'دوز ۳ تایی (۳×۳)', 6:'دوز ۶ تایی (۶×۶)', 9:'دوز ۹ تایی (۹×۹)', 12:'دوز ۱۲ تایی (۱۲×۱۲)'}[cfg.mode];
+      var faDiff = {easy:'آسان', medium:'متوسط', hard:'سخت'}[cfg.diff];
+      var faOnl = {quick:'مسابقه سریع', friends:'بازی با دوستان', room:'اتاق خصوصی'}[cfg.onlineMethod];
+      var p2Mark = cfg.p1Mark === 'X' ? 'O' : 'X';
+      var starterOwner = (cfg.starter === cfg.p1Mark) ? 'شما' : 'حریف';
+
+      document.getElementById('sum-conn').textContent = cfg.conn === 'offline' ? 'آفلاین' : 'آنلاین (شبیه‌سازی)';
+      document.getElementById('sum-mode').textContent = faMode;
+      document.getElementById('sum-opp').textContent = cfg.conn === 'offline' ? (cfg.opp === 'ai' ? 'هوش مصنوعی (' + faDiff + ')' : 'دونفره روی یک گوشی') : faOnl;
+      document.getElementById('sum-marks').textContent = 'شما (' + cfg.p1Mark + ') • حریف (' + p2Mark + ')';
+      document.getElementById('sum-starter').textContent = 'بازیکن ' + cfg.starter + ' (' + starterOwner + ')';
+
+      var link = document.getElementById('start-match-link');
+      if (link) {
+        if (cfg.conn === 'online' && isGuest) {
+          link.href = '../welcome-auth/WelcomeAuth.html';
+        } else {
+          link.href = cfg.conn === 'online' ? ('../online-lobby/OnlineLobby.html?tab=' + cfg.onlineMethod + '&mode=' + cfg.mode) : '../game-arena/GameArena.html';
+        }
+      }
+    }
+
+    function saveMatchCfg() {
+      try { localStorage.setItem('xo_match_cfg', JSON.stringify(cfg)); } catch (e) {}
+    }
+  </script>
+
+
+</body></html>
+
+<!-- زمین بازی XO ARENA -->
+<!DOCTYPE html><html lang="fa" dir="rtl" data-theme="classic"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>زمین بازی XO ARENA</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'mark-x': '#398BFF',
+        'mark-o': '#FF704F',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'gold-accent': '#D6B66C',
+        'gold-bright': '#E8CB85',
+        'gold-surface': '#0B0B0D',
+        'gold-surface-container': '#111111',
+        'gold-surface-high': '#1C1C20',
+        'gold-on-surface': '#FAF6EC',
+        'gold-on-surface-variant': '#C9BE9C',
+        'gold-primary': '#D6B66C',
+        'gold-on-primary': '#141000',
+        'gold-outline': '#6B5720',
+        'light-primary': '#111111',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D6B66C',
+        'light-on-primary-container': '#141000',
+        'light-secondary': '#704F00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F5E6B8',
+        'light-on-secondary-container': '#2B1E00',
+        'light-error': '#B91C1C',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#7F1D1D',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-low': '#F7F7F8',
+        'light-surface-container': '#EFEFF1',
+        'light-surface-container-high': '#EAEAEA',
+        'light-surface-container-highest': '#DCDCE0',
+        'light-on-surface': '#111111',
+        'light-on-surface-variant': '#555555',
+        'light-outline': '#777777',
+        'light-outline-variant': '#EAEAEA',
+        'dark-primary': '#D6B66C',
+        'dark-on-primary': '#141000',
+        'dark-primary-container': '#D6B66C',
+        'dark-on-primary-container': '#141000',
+        'dark-secondary': '#EAEAEA',
+        'dark-on-secondary': '#171717',
+        'dark-secondary-container': '#262626',
+        'dark-on-secondary-container': '#FFFFFF',
+        'dark-error': '#FCA5A5',
+        'dark-on-error': '#7F1D1D',
+        'dark-error-container': '#7F1D1D',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-surface': '#171717',
+        'dark-surface-container-low': '#1F1F1F',
+        'dark-surface-container': '#262626',
+        'dark-surface-container-high': '#303030',
+        'dark-surface-container-highest': '#3B3B3B',
+        'dark-on-surface': '#FFFFFF',
+        'dark-on-surface-variant': '#BDBDBD',
+        'dark-outline': '#777777',
+        'dark-outline-variant': '#2E2E2E',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Vazirmatn"', 'sans-serif'],
+        'headline': ['"Vazirmatn"', 'sans-serif'],
+        'title': ['"Vazirmatn"', 'sans-serif'],
+        'body': ['"Vazirmatn"', 'sans-serif'],
+        'label': ['"Vazirmatn"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '800' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'cell-place': '180ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'cell-place': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'cell-place': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes popMark { from { transform: scale(0.55); opacity: 0.2; } to { transform: scale(1); opacity: 1; } }
+    @keyframes winPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(21, 128, 61, 0.45); } 50% { box-shadow: 0 0 18px 2px rgba(21, 128, 61, 0.7); } }
+    .animate-mark { animation: popMark 180ms cubic-bezier(0.2, 0, 0, 1) both; }
+    .gold-cta {
+      background: linear-gradient(135deg, #E8CB85 0%, #D6B66C 55%, #B8933F 100%);
+      color: #141000;
+      box-shadow: 0 8px 20px -6px rgba(214, 182, 108, 0.45);
+    }
+    .theme-surface { background-color: #FFFFFF; color: #111111; }
+    .theme-card { background-color: #F7F7F8; border-color: #EAEAEA; color: #111111; box-shadow: 0 4px 16px -4px rgba(17, 17, 17, 0.05); }
+    .theme-card-elevated { background-color: #FFFFFF; border-color: #D6B66C; color: #111111; box-shadow: 0 8px 22px -6px rgba(214, 182, 108, 0.2); }
+    .theme-cell { background-color: #FFFFFF; border-color: #EAEAEA; }
+    .theme-muted { color: #555555; }
+    .theme-accent { color: #704F00; }
+
+    html[data-theme="dark"] body, html[data-theme="dark"] .theme-surface { background-color: #171717; color: #FFFFFF; }
+    html[data-theme="dark"] .theme-card { background-color: #1F1F1F; border-color: #2E2E2E; color: #FFFFFF; box-shadow: 0 6px 20px -4px rgba(0,0,0,0.35); }
+    html[data-theme="dark"] .theme-card-elevated { background-color: #262626; border-color: #D6B66C; color: #FFFFFF; box-shadow: 0 10px 26px -6px rgba(214, 182, 108, 0.2); }
+    html[data-theme="dark"] .theme-cell { background-color: #1F1F1F; border-color: #2E2E2E; }
+    html[data-theme="dark"] .theme-muted { color: #BDBDBD; }
+    html[data-theme="dark"] .theme-accent { color: #D6B66C; }
+
+    html[data-theme="blackgold"] body, html[data-theme="blackgold"] .theme-surface { background-color: #0B0B0D; color: #FAF6EC; }
+    html[data-theme="blackgold"] .theme-card { background-color: #111111; border-color: #6B5720; color: #FAF6EC; box-shadow: 0 8px 24px -4px rgba(214, 182, 108, 0.12); }
+    html[data-theme="blackgold"] .theme-card-elevated { background-color: #1C1C20; border-color: #D6B66C; color: #FAF6EC; box-shadow: 0 10px 28px -6px rgba(214, 182, 108, 0.25); }
+    html[data-theme="blackgold"] .theme-cell { background-color: #141418; border-color: #4D3E18; }
+    html[data-theme="blackgold"] .theme-muted { color: #C9BE9C; }
+    html[data-theme="blackgold"] .theme-accent { color: #D6B66C; }
+
+    .cell-win { background-color: #15803D !important; border-color: #22C55E !important; animation: winPulse 1.4s ease-in-out infinite; }
+    .cell-win svg * { stroke: #FFFFFF !important; }
+    .cell-last { box-shadow: inset 0 0 0 2px #D6B66C; }
+  </style>
+</head>
+<body class="theme-surface font-body min-h-[884px] w-full overflow-x-hidden flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Top Bar (Never overlaps board) -->
+  <header class="w-full max-w-md mx-auto px-page-margin pt-3 pb-2.5 flex items-center justify-between gap-2 border-b border-light-outline-variant/40">
+    <button type="button" onclick="openLeaveDialog()" aria-label="خروج از مسابقه" class="theme-card w-10 h-10 rounded border flex items-center justify-center active:scale-95 transition-transform">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+    </button>
+    <div class="flex flex-col items-center">
+      <span id="header-mode" data-design-text-token="title-md" class="font-title text-title-md tabular-nums">دوز ۳ تایی (۳×۳)</span>
+      <span id="header-sub" data-design-text-token="label-sm" class="text-label-sm theme-muted">آفلاین • هوش مصنوعی (متوسط)</span>
+    </div>
+    <button type="button" onclick="openConnSimDialog()" aria-label="گزینه‌ها و شبیه‌ساز اتصال" class="theme-card w-10 h-10 rounded border flex items-center justify-center">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">more_vert</span>
+    </button>
+  </header>
+
+  <!-- Main Arena -->
+  <main class="w-full max-w-md mx-auto px-page-margin py-3 flex-1 flex flex-col gap-3">
+    <!-- Player Cards & Turn Indicator -->
+    <section class="grid grid-cols-2 gap-2.5">
+      <div id="card-p1" class="theme-card-elevated p-2.5 rounded border-2 flex items-center justify-between transition-all">
+        <div class="flex items-center gap-2">
+          <div id="badge-p1" class="w-9 h-9 rounded bg-light-surface border border-light-outline-variant flex items-center justify-center shrink-0"></div>
+          <div class="flex flex-col">
+            <span id="name-p1" data-design-text-token="label-lg" class="text-label-lg">شما</span>
+            <span id="turn-p1" data-design-text-token="label-sm" class="text-label-sm theme-accent">نوبت شما</span>
+          </div>
+        </div>
+        <span id="score-p1" data-design-text-token="headline-md" class="font-headline text-headline-md tabular-nums">0</span>
+      </div>
+
+      <div id="card-p2" class="theme-card p-2.5 rounded border flex items-center justify-between transition-all">
+        <div class="flex items-center gap-2">
+          <div id="badge-p2" class="w-9 h-9 rounded bg-light-surface border border-light-outline-variant flex items-center justify-center shrink-0"></div>
+          <div class="flex flex-col">
+            <span id="name-p2" data-design-text-token="label-lg" class="text-label-lg">حریف</span>
+            <span id="turn-p2" data-design-text-token="label-sm" class="text-label-sm theme-muted">در انتظار</span>
+          </div>
+        </div>
+        <span id="score-p2" data-design-text-token="headline-md" class="font-headline text-headline-md tabular-nums">0</span>
+      </div>
+    </section>
+
+    <!-- Status Banner + 15s Reconnect Banner / Queued Invitation Pill -->
+    <div id="status-banner" class="theme-card px-3.5 py-2.5 rounded border flex items-center justify-between gap-2">
+      <span id="status-text" data-design-text-token="label-lg" class="text-label-lg">نوبت بازیکن X • برای انتخاب لمس کنید</span>
+      <span id="timer-text" data-design-text-token="label-sm" class="text-label-sm theme-accent tabular-nums shrink-0">00:00</span>
+    </div>
+
+    <div id="reconnect-bar" hidden class="p-3 rounded border border-warning bg-warning/10 flex items-center justify-between gap-2">
+      <span id="reconnect-text" data-design-text-token="label-sm" class="text-label-sm tabular-nums">مهلت اتصال مجدد: ۱۵ ثانیه</span>
+      <button type="button" onclick="reconnectNow()" class="px-3 py-1 rounded bg-success text-on-success text-label-sm shrink-0">اتصال مجدد</button>
+    </div>
+
+    <div id="queued-invite-pill" hidden class="theme-card px-3 py-1.5 rounded border border-gold-accent flex items-center justify-between">
+      <span class="text-label-sm theme-accent">۱ دعوت بازی در صف (پس از پایان مسابقه نمایش داده می‌شود)</span>
+      <span class="material-symbols-outlined text-[16px] theme-accent" aria-hidden="true">schedule</span>
+    </div>
+
+    <!-- Board Viewport (3x3 fits without scroll; 6x6/9x9/12x12 support pan & zoom) -->
+    <section class="relative flex-1 min-h-[330px] rounded-md border theme-card overflow-hidden flex items-center justify-center">
+      <div id="board-viewport" class="w-full h-full overflow-auto flex items-center justify-center p-3 touch-pan-x touch-pan-y">
+        <div id="board-grid" class="grid gap-1.5 transition-transform duration-cell-place origin-center"></div>
+      </div>
+
+      <!-- Zoom Controls (shown for 6x6, 9x9, 12x12) -->
+      <div id="zoom-controls" hidden class="absolute bottom-2.5 left-2.5 flex items-center gap-1 p-1 rounded border theme-card shadow-lg">
+        <button type="button" onclick="adjustZoom(0.2)" aria-label="بزرگ‌نمایی" class="w-8 h-8 rounded flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+        </button>
+        <button type="button" onclick="resetZoom()" class="px-2 h-8 rounded flex items-center justify-center">
+          <span id="zoom-label" data-design-text-token="label-sm" class="text-label-sm tabular-nums">۱۰۰٪</span>
+        </button>
+        <button type="button" onclick="adjustZoom(-0.2)" aria-label="کوچک‌نمایی" class="w-8 h-8 rounded flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Bottom Action Row -->
+    <section class="grid grid-cols-2 gap-2.5">
+      <button type="button" onclick="openRestartDialog()" class="theme-card py-2.5 rounded border inline-flex items-center justify-center gap-1.5 active:scale-[0.98] transition-transform">
+        <span class="material-symbols-outlined text-[18px] theme-accent" aria-hidden="true">refresh</span>
+        <span data-design-text-token="label-lg" class="text-label-lg">شروع مجدد</span>
+      </button>
+      <button type="button" onclick="openLeaveDialog()" class="theme-card py-2.5 rounded border border-light-error text-light-error inline-flex items-center justify-center gap-1.5 active:scale-[0.98] transition-transform">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+        <span data-design-text-token="label-lg" class="text-label-lg">خروج از مسابقه</span>
+      </button>
+    </section>
+  </main>
+
+  <!-- Result & Rematch Modal -->
+  <dialog id="result-modal" class="w-full max-w-sm rounded-md border-2 border-gold-accent theme-card p-5 shadow-2xl backdrop:bg-black/60">
+    <header class="flex items-center justify-between mb-3">
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-[26px] theme-accent" aria-hidden="true">emoji_events</span>
+        <h2 id="res-title" data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile">پیروزی!</h2>
+      </div>
+      <span id="res-mode" data-design-text-token="label-sm" class="px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container text-label-sm tabular-nums">۳×۳</span>
+    </header>
+    <div class="flex flex-col gap-2 mb-4 text-body-md">
+      <div class="flex justify-between">
+        <span class="theme-muted">بازیکنان:</span>
+        <span id="res-players" class="font-semibold">شما مقابل حریف</span>
+      </div>
+      <div class="flex justify-between">
+        <span class="theme-muted">نتیجه نهایی:</span>
+        <span id="res-outcome" class="font-semibold theme-accent">برد</span>
+      </div>
+      <div class="flex justify-between">
+        <span class="theme-muted">مدت زمان:</span>
+        <span id="res-duration" class="font-semibold tabular-nums">00:24</span>
+      </div>
+      <p id="res-rematch-status" hidden data-design-text-token="label-sm" class="text-label-sm theme-accent mt-1"></p>
+      <div id="post-match-invite" hidden class="mt-2 p-3 rounded border border-gold-accent flex flex-col gap-2">
+        <span class="text-label-sm font-semibold">دعوت در صف از نیلوفر رضایی (دوز ۶ تایی):</span>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="document.getElementById(&#39;post-match-invite&#39;).hidden=true" class="theme-card py-1.5 rounded border text-label-sm">رد دعوت</button>
+          <a href="../online-lobby/OnlineLobby.html?tab=friends" class="gold-cta py-1.5 rounded text-center text-label-sm">پذیرش</a>
+        </div>
+      </div>
+    </div>
+    <footer class="grid grid-cols-2 gap-2">
+      <a href="../main-menu/MainMenu.html" class="theme-card py-2.5 rounded border text-center">
+        <span data-design-text-token="label-lg" class="text-label-lg">منوی اصلی</span>
+      </a>
+      <button type="button" id="rematch-btn" onclick="handleRematch()" class="gold-cta py-2.5 rounded font-label">
+        <span data-design-text-token="label-lg" class="text-label-lg">بازی مجدد</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <!-- Restart Confirmation Dialog -->
+  <dialog id="restart-dialog" role="alertdialog" class="w-full max-w-sm rounded-md border theme-card p-5 shadow-2xl backdrop:bg-black/60">
+    <h2 data-design-text-token="headline-md" class="font-headline text-headline-md mb-2">شروع مجدد مسابقه؟</h2>
+    <p data-design-text-token="body-md" class="text-body-md theme-muted mb-5">
+      با شروع مجدد، جدول فعلی پاک می‌شود و قرعه‌کشی جدید برای مهره و شروع‌کننده انجام خواهد شد.
+    </p>
+    <footer class="grid grid-cols-2 gap-2">
+      <button type="button" onclick="document.getElementById(&#39;restart-dialog&#39;).close()" class="theme-card py-2.5 rounded border">
+        <span data-design-text-token="label-lg" class="text-label-lg">ادامه بازی</span>
+      </button>
+      <button type="button" onclick="confirmRestart()" class="gold-cta py-2.5 rounded font-label">
+        <span data-design-text-token="label-lg" class="text-label-lg">تایید شروع مجدد</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <!-- Leave Match Confirmation Dialog -->
+  <dialog id="leave-dialog" role="alertdialog" class="w-full max-w-sm rounded-md border-2 border-light-error theme-card p-5 shadow-2xl backdrop:bg-black/60">
+    <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-error mb-2">خروج از مسابقه؟</h2>
+    <p id="leave-warning" data-design-text-token="body-md" class="text-body-md theme-muted mb-5">
+      آیا مطمئن هستید که می‌خواهید مسابقه را ترک کنید؟
+    </p>
+    <footer class="grid grid-cols-2 gap-2">
+      <button type="button" onclick="document.getElementById(&#39;leave-dialog&#39;).close()" class="theme-card py-2.5 rounded border">
+        <span data-design-text-token="label-lg" class="text-label-lg">ادامه بازی</span>
+      </button>
+      <a href="../main-menu/MainMenu.html" class="py-2.5 rounded bg-light-error text-light-on-error text-center">
+        <span data-design-text-token="label-lg" class="text-label-lg">تایید خروج</span>
+      </a>
+    </footer>
+  </dialog>
+
+  <!-- Disconnection (15s Rule) & Active-Match Invitation Queue Simulator Dialog -->
+  <dialog id="conn-dialog" class="w-full max-w-sm rounded-md border theme-card p-5 shadow-2xl backdrop:bg-black/60">
+    <header class="flex items-center justify-between mb-3">
+      <h2 data-design-text-token="title-md" class="font-title text-title-md">شبیه‌ساز وضعیت‌ها</h2>
+      <button type="button" onclick="document.getElementById(&#39;conn-dialog&#39;).close()" aria-label="بستن" class="w-8 h-8 rounded flex items-center justify-center">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <div class="flex flex-col gap-2">
+      <button type="button" onclick="start15sDisconnect(&#39;single&#39;)" class="theme-card p-2.5 rounded border text-right text-label-sm">۱. قطع اتصال حریف (شروع مهلت ۱۵ ثانیه‌ای)</button>
+      <button type="button" onclick="start15sDisconnect(&#39;both&#39;)" class="theme-card p-2.5 rounded border border-warning text-right text-label-sm">۲. قطع هم‌زمان هر دو بازیکن (۱۵ ثانیه / پایان بدون امتیاز)</button>
+      <button type="button" onclick="queueInviteDuringMatch()" class="theme-card p-2.5 rounded border border-gold-accent text-right text-label-sm">۳. دریافت دعوت حین بازی (صف بدون وقفه)</button>
+      <button type="button" onclick="simState(&#39;مسابقه لغو شد (Match cancelled)&#39;)" class="theme-card p-2.5 rounded border text-right text-label-sm">۴. مسابقه لغو شد (Cancelled)</button>
+    </div>
+  </dialog>
+
+  <script>
+    var cfg = { conn: 'offline', mode: 3, opp: 'ai', diff: 'medium', p1Mark: 'X', starter: 'X' };
+    var board = [], N = 3, p1Mark = 'X', p2Mark = 'O', starter = 'X', turn = 'X';
+    var finished = false, lastMove = -1, winLine = [], scores = { p1: 0, p2: 0 };
+    var zoom = 1, seconds = 0, timerIv = null, discIv = null, discSec = 15, discMode = 'single';
+    var queuedInvite = false, pointerDownPos = null;
+
+    /* Strict 2D Flat Marks: Electric Blue #398BFF X, Hollow Coral Orange #FF704F O */
+    var SVG_X = '<svg class="w-[58%] h-[58%]" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19" stroke="#398BFF" stroke-width="3.2" stroke-linecap="round"/></svg>';
+    var SVG_O = '<svg class="w-[58%] h-[58%]" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="7" stroke="#FF704F" stroke-width="3.2"/></svg>';
+
+    (function init() {
+      try {
+        var t = localStorage.getItem('xo_theme') || 'classic';
+        if (t === 'gold') t = 'blackgold';
+        document.documentElement.setAttribute('data-theme', t);
+        var raw = localStorage.getItem('xo_match_cfg');
+        if (raw) cfg = JSON.parse(raw);
+      } catch (e) {}
+      N = [3,6,9,12].indexOf(Number(cfg.mode)) !== -1 ? Number(cfg.mode) : 3;
+      p1Mark = (cfg.p1Mark === 'O') ? 'O' : 'X';
+      p2Mark = (p1Mark === 'X') ? 'O' : 'X';
+      starter = (cfg.starter === 'O') ? 'O' : 'X';
+
+      var faMode = {3:'دوز ۳ تایی (۳×۳)', 6:'دوز ۶ تایی (۶×۶)', 9:'دوز ۹ تایی (۹×۹)', 12:'دوز ۱۲ تایی (۱۲×۱۲)'}[N];
+      var faDiff = {easy:'آسان', medium:'متوسط', hard:'سخت'}[cfg.diff || 'medium'];
+      document.getElementById('header-mode').textContent = faMode;
+      document.getElementById('header-sub').textContent = cfg.conn === 'online' ? 'آنلاین (شبیه‌سازی)' : (cfg.opp === '2p' ? 'آفلاین • دونفره محلی' : ('آفلاین • هوش مصنوعی (' + faDiff + ')'));
+      if (cfg.conn === 'online') {
+        document.getElementById('leave-warning').textContent = 'ترک مسابقه آنلاین پیش از پایان، باخت فنی محسوب می‌شود.';
+      }
+      if (N > 3) document.getElementById('zoom-controls').hidden = false;
+      startMatch();
+    })();
+
+    function updateMarkBadges() {
+      document.getElementById('badge-p1').innerHTML = (p1Mark === 'X') ? SVG_X : SVG_O;
+      document.getElementById('badge-p2').innerHTML = (p2Mark === 'X') ? SVG_X : SVG_O;
+    }
+
+    function startMatch() {
+      board = new Array(N * N).fill('');
+      turn = starter;
+      finished = false;
+      lastMove = -1;
+      winLine = [];
+      seconds = 0;
+      document.getElementById('timer-text').textContent = '00:00';
+      document.getElementById('reconnect-bar').hidden = true;
+      if (discIv) clearInterval(discIv);
+      if (timerIv) clearInterval(timerIv);
+      timerIv = setInterval(function() {
+        if (finished) return;
+        seconds++;
+        var m = String(Math.floor(seconds / 60)).padStart(2, '0');
+        var s = String(seconds % 60).padStart(2, '0');
+        document.getElementById('timer-text').textContent = m + ':' + s;
+      }, 1000);
+      updateMarkBadges();
+      renderBoard();
+      updateTurnUI();
+      if (isOpponentTurn()) setTimeout(makeAIMove, 400);
+    }
+
+    function isOpponentTurn() {
+      return !finished && turn === p2Mark && ((cfg.conn === 'offline' && cfg.opp === 'ai') || cfg.conn === 'online');
+    }
+
+    function renderBoard() {
+      var grid = document.getElementById('board-grid');
+      grid.innerHTML = '';
+      grid.style.gridTemplateColumns = 'repeat(' + N + ', minmax(0, 1fr))';
+      var cellSize = N === 3 ? 'w-20 h-20' : (N === 6 ? 'w-12 h-12' : 'w-10 h-10');
+
+      for (var i = 0; i < N * N; i++) {
+        (function(idx) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('aria-label', 'خانه ' + (idx + 1));
+          btn.className = 'theme-cell rounded-sm border flex items-center justify-center select-none transition-all duration-cell-place ' + cellSize;
+          if (idx === lastMove) btn.classList.add('cell-last');
+          if (winLine.indexOf(idx) !== -1) btn.classList.add('cell-win');
+          if (board[idx] === 'X') {
+            btn.innerHTML = SVG_X;
+            if (idx === lastMove && btn.firstChild) btn.firstChild.classList.add('animate-mark');
+          } else if (board[idx] === 'O') {
+            btn.innerHTML = SVG_O;
+            if (idx === lastMove && btn.firstChild) btn.firstChild.classList.add('animate-mark');
+          }
+
+          btn.addEventListener('pointerdown', function(e) { pointerDownPos = { x: e.clientX, y: e.clientY }; });
+          btn.addEventListener('click', function(e) {
+            if (pointerDownPos) {
+              if (Math.abs(e.clientX - pointerDownPos.x) > 8 || Math.abs(e.clientY - pointerDownPos.y) > 8) return;
+            }
+            handleCellTap(idx);
+          });
+          grid.appendChild(btn);
+        })(i);
+      }
+      grid.style.transform = 'scale(' + zoom + ')';
+    }
+
+    function handleCellTap(idx) {
+      if (finished || board[idx] !== '') return;
+      if (isOpponentTurn()) return;
+      placeMark(idx, turn);
+    }
+
+    function placeMark(idx, player) {
+      board[idx] = player;
+      lastMove = idx;
+      var line = checkWin(board, N, player);
+      if (line) {
+        winLine = line;
+        finished = true;
+        if (player === p1Mark) scores.p1++; else scores.p2++;
+        document.getElementById('score-p1').textContent = scores.p1;
+        document.getElementById('score-p2').textContent = scores.p2;
+        renderBoard();
+        setTimeout(function() { showResult(player); }, 350);
+        return;
+      }
+      if (board.indexOf('') === -1) {
+        finished = true;
+        renderBoard();
+        setTimeout(function() { showResult('DRAW'); }, 250);
+        return;
+      }
+      turn = (player === 'X') ? 'O' : 'X';
+      renderBoard();
+      updateTurnUI();
+      if (isOpponentTurn()) setTimeout(makeAIMove, 380);
+    }
+
+    function checkWin(b, n, p) {
+      for (var r = 0; r < n; r++) {
+        var rowLine = [];
+        for (var c = 0; c < n; c++) if (b[r * n + c] === p) rowLine.push(r * n + c);
+        if (rowLine.length === n) return rowLine;
+      }
+      for (var c = 0; c < n; c++) {
+        var colLine = [];
+        for (var r = 0; r < n; r++) if (b[r * n + c] === p) colLine.push(r * n + c);
+        if (colLine.length === n) return colLine;
+      }
+      var d1 = [];
+      for (var i = 0; i < n; i++) if (b[i * n + i] === p) d1.push(i * n + i);
+      if (d1.length === n) return d1;
+      var d2 = [];
+      for (var i = 0; i < n; i++) if (b[i * n + (n - 1 - i)] === p) d2.push(i * n + (n - 1 - i));
+      if (d2.length === n) return d2;
+      return null;
+    }
+
+    function minimax(b, isMax, depth) {
+      if (checkWin(b, 3, p2Mark)) return 10 - depth;
+      if (checkWin(b, 3, p1Mark)) return depth - 10;
+      if (b.indexOf('') === -1) return 0;
+      var best = isMax ? -100 : 100;
+      for (var i = 0; i < 9; i++) {
+        if (b[i] === '') {
+          b[i] = isMax ? p2Mark : p1Mark;
+          var val = minimax(b, !isMax, depth + 1);
+          b[i] = '';
+          best = isMax ? Math.max(best, val) : Math.min(best, val);
+        }
+      }
+      return best;
+    }
+
+    function makeAIMove() {
+      if (finished) return;
+      var empty = [];
+      for (var i = 0; i < board.length; i++) if (board[i] === '') empty.push(i);
+      if (empty.length === 0) return;
+
+      var move = empty[Math.floor(Math.random() * empty.length)];
+      if (cfg.diff === 'hard' && N === 3) {
+        var bestVal = -1000;
+        for (var i = 0; i < empty.length; i++) {
+          var idx = empty[i];
+          board[idx] = p2Mark;
+          var v = minimax(board, false, 0);
+          board[idx] = '';
+          if (v > bestVal) { bestVal = v; move = idx; }
+        }
+      } else if (cfg.diff !== 'easy') {
+        var found = false;
+        for (var i = 0; i < empty.length; i++) {
+          board[empty[i]] = p2Mark;
+          if (checkWin(board, N, p2Mark)) { board[empty[i]] = ''; move = empty[i]; found = true; break; }
+          board[empty[i]] = '';
+        }
+        if (!found) {
+          for (var i = 0; i < empty.length; i++) {
+            board[empty[i]] = p1Mark;
+            if (checkWin(board, N, p1Mark)) { board[empty[i]] = ''; move = empty[i]; found = true; break; }
+            board[empty[i]] = '';
+          }
+        }
+        if (!found && cfg.diff === 'hard') {
+          var center = Math.floor(N / 2) * N + Math.floor(N / 2);
+          if (board[center] === '') move = center;
+        }
+      }
+      placeMark(move, p2Mark);
+    }
+
+    function updateTurnUI() {
+      var p1Turn = (turn === p1Mark);
+      document.getElementById('status-text').textContent = 'نوبت ' + (p1Turn ? 'شما' : 'حریف') + ' (' + turn + ') • برای انتخاب لمس کنید';
+      document.getElementById('card-p1').className = (p1Turn ? 'theme-card-elevated border-2' : 'theme-card border') + ' p-2.5 rounded flex items-center justify-between transition-all';
+      document.getElementById('card-p2').className = (!p1Turn ? 'theme-card-elevated border-2' : 'theme-card border') + ' p-2.5 rounded flex items-center justify-between transition-all';
+      document.getElementById('turn-p1').textContent = p1Turn ? 'نوبت شما' : 'در انتظار';
+      document.getElementById('turn-p2').textContent = !p1Turn ? 'نوبت حریف' : 'در انتظار';
+    }
+
+    function showResult(outcome) {
+      var title = 'تساوی!';
+      var outText = 'مساوی بدون برنده';
+      if (outcome === 'NO_POINTS') {
+        title = 'پایان بدون امتیاز';
+        outText = 'قطع هم‌زمان • بدون تغییر امتیاز';
+      } else if (outcome !== 'DRAW') {
+        var won = (outcome === p1Mark);
+        title = won ? 'پیروزی!' : 'شکست!';
+        outText = won ? ('برد شما (' + outcome + ')') : ('برد حریف (' + outcome + ')');
+      }
+      document.getElementById('res-title').textContent = title;
+      document.getElementById('res-outcome').textContent = outText;
+      document.getElementById('res-duration').textContent = document.getElementById('timer-text').textContent;
+      document.getElementById('res-mode').textContent = {3:'۳×۳', 6:'۶×۶', 9:'۹×۹', 12:'۱۲×۱۲'}[N];
+      document.getElementById('res-rematch-status').hidden = true;
+      document.getElementById('post-match-invite').hidden = !queuedInvite;
+      queuedInvite = false;
+      document.getElementById('queued-invite-pill').hidden = true;
+      document.getElementById('result-modal').showModal();
+    }
+
+    function handleRematch() {
+      var nextP1 = Math.random() < 0.5 ? 'X' : 'O';
+      var nextStarter = Math.random() < 0.5 ? 'X' : 'O';
+      if (cfg.conn === 'online') {
+        var st = document.getElementById('res-rematch-status');
+        st.hidden = false;
+        st.textContent = 'درخواست بازی مجدد ارسال شد • در انتظار تایید هر دو بازیکن (شبیه‌سازی)...';
+        setTimeout(function() {
+          st.textContent = 'هر دو بازیکن تایید کردند • قرعه‌کشی جدید انجام شد!';
+          setTimeout(function() {
+            document.getElementById('result-modal').close();
+            p1Mark = nextP1; p2Mark = (p1Mark === 'X') ? 'O' : 'X'; starter = nextStarter;
+            startMatch();
+          }, 700);
+        }, 1000);
+      } else {
+        document.getElementById('result-modal').close();
+        p1Mark = nextP1; p2Mark = (p1Mark === 'X') ? 'O' : 'X'; starter = nextStarter;
+        startMatch();
+      }
+    }
+
+    function start15sDisconnect(mode) {
+      document.getElementById('conn-dialog').close();
+      discMode = mode;
+      discSec = 15;
+      document.getElementById('reconnect-bar').hidden = false;
+      document.getElementById('reconnect-text').textContent = (mode === 'both' ? 'قطع هم‌زمان • مهلت ۱۵ ثانیه‌ای: ' : 'حریف قطع شد • مهلت اتصال مجدد: ') + discSec + ' ثانیه';
+      if (discIv) clearInterval(discIv);
+      discIv = setInterval(function() {
+        discSec--;
+        if (discSec <= 0) {
+          clearInterval(discIv);
+          document.getElementById('reconnect-bar').hidden = true;
+          finished = true;
+          showResult(discMode === 'both' ? 'NO_POINTS' : p1Mark);
+        } else {
+          document.getElementById('reconnect-text').textContent = (mode === 'both' ? 'قطع هم‌زمان • مهلت ۱۵ ثانیه‌ای: ' : 'حریف قطع شد • مهلت اتصال مجدد: ') + discSec + ' ثانیه';
+        }
+      }, 1000);
+    }
+
+    function reconnectNow() {
+      if (discIv) clearInterval(discIv);
+      document.getElementById('reconnect-bar').hidden = true;
+      document.getElementById('status-text').textContent = 'اتصال برقرار شد • بازی دقیقاً از وضعیت قبلی ادامه دارد.';
+    }
+
+    function queueInviteDuringMatch() {
+      document.getElementById('conn-dialog').close();
+      queuedInvite = true;
+      document.getElementById('queued-invite-pill').hidden = false;
+    }
+
+    function adjustZoom(delta) {
+      zoom = Math.min(1.8, Math.max(0.6, zoom + delta));
+      document.getElementById('board-grid').style.transform = 'scale(' + zoom + ')';
+      document.getElementById('zoom-label').textContent = Math.round(zoom * 100) + '٪';
+    }
+    function resetZoom() {
+      zoom = 1;
+      document.getElementById('board-grid').style.transform = 'scale(1)';
+      document.getElementById('zoom-label').textContent = '۱۰۰٪';
+    }
+
+    function openLeaveDialog() { document.getElementById('leave-dialog').showModal(); }
+    function openRestartDialog() { document.getElementById('restart-dialog').showModal(); }
+    function confirmRestart() {
+      document.getElementById('restart-dialog').close();
+      p1Mark = Math.random() < 0.5 ? 'X' : 'O';
+      p2Mark = (p1Mark === 'X') ? 'O' : 'X';
+      starter = Math.random() < 0.5 ? 'X' : 'O';
+      startMatch();
+    }
+    function openConnSimDialog() { document.getElementById('conn-dialog').showModal(); }
+    function simState(msg) {
+      document.getElementById('status-text').textContent = msg;
+      document.getElementById('conn-dialog').close();
+    }
+  </script>
+
+
+</body></html>
+
+<!-- لابی آنلاین (شبیه‌سازی) -->
+<!DOCTYPE html><html lang="fa" dir="rtl" data-theme="classic"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لابی آنلاین (شبیه‌سازی) — XO ARENA</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'mark-x': '#398BFF',
+        'mark-o': '#FF704F',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'gold-accent': '#D6B66C',
+        'gold-bright': '#E8CB85',
+        'gold-surface': '#0B0B0D',
+        'gold-surface-container': '#111111',
+        'gold-surface-high': '#1C1C20',
+        'gold-on-surface': '#FAF6EC',
+        'gold-on-surface-variant': '#C9BE9C',
+        'gold-primary': '#D6B66C',
+        'gold-on-primary': '#141000',
+        'gold-outline': '#6B5720',
+        'light-primary': '#111111',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D6B66C',
+        'light-on-primary-container': '#141000',
+        'light-secondary': '#704F00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F5E6B8',
+        'light-on-secondary-container': '#2B1E00',
+        'light-error': '#B91C1C',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#7F1D1D',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-low': '#F7F7F8',
+        'light-surface-container': '#EFEFF1',
+        'light-surface-container-high': '#EAEAEA',
+        'light-surface-container-highest': '#DCDCE0',
+        'light-on-surface': '#111111',
+        'light-on-surface-variant': '#555555',
+        'light-outline': '#777777',
+        'light-outline-variant': '#EAEAEA',
+        'dark-primary': '#D6B66C',
+        'dark-on-primary': '#141000',
+        'dark-primary-container': '#D6B66C',
+        'dark-on-primary-container': '#141000',
+        'dark-secondary': '#EAEAEA',
+        'dark-on-secondary': '#171717',
+        'dark-secondary-container': '#262626',
+        'dark-on-secondary-container': '#FFFFFF',
+        'dark-error': '#FCA5A5',
+        'dark-on-error': '#7F1D1D',
+        'dark-error-container': '#7F1D1D',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-surface': '#171717',
+        'dark-surface-container-low': '#1F1F1F',
+        'dark-surface-container': '#262626',
+        'dark-surface-container-high': '#303030',
+        'dark-surface-container-highest': '#3B3B3B',
+        'dark-on-surface': '#FFFFFF',
+        'dark-on-surface-variant': '#BDBDBD',
+        'dark-outline': '#777777',
+        'dark-outline-variant': '#2E2E2E',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Vazirmatn"', 'sans-serif'],
+        'headline': ['"Vazirmatn"', 'sans-serif'],
+        'title': ['"Vazirmatn"', 'sans-serif'],
+        'body': ['"Vazirmatn"', 'sans-serif'],
+        'label': ['"Vazirmatn"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '800' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'cell-place': '180ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'cell-place': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'cell-place': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes radarPulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.1); opacity: 0.72; } }
+    .animate-radar { animation: radarPulse 1.4s ease-in-out infinite; }
+    .gold-cta {
+      background: linear-gradient(135deg, #E8CB85 0%, #D6B66C 55%, #B8933F 100%);
+      color: #141000;
+      box-shadow: 0 8px 20px -6px rgba(214, 182, 108, 0.45);
+    }
+    .theme-surface { background-color: #FFFFFF; color: #111111; }
+    .theme-card { background-color: #F7F7F8; border-color: #EAEAEA; color: #111111; box-shadow: 0 4px 16px -4px rgba(17, 17, 17, 0.05); }
+    .theme-card-elevated { background-color: #FFFFFF; border-color: #D6B66C; color: #111111; box-shadow: 0 8px 22px -6px rgba(214, 182, 108, 0.18); }
+    .theme-nav { background-color: rgba(255,255,255,0.96); border-color: #EAEAEA; }
+    .theme-muted { color: #555555; }
+    .theme-accent { color: #704F00; }
+
+    html[data-theme="dark"] body, html[data-theme="dark"] .theme-surface { background-color: #171717; color: #FFFFFF; }
+    html[data-theme="dark"] .theme-card { background-color: #1F1F1F; border-color: #2E2E2E; color: #FFFFFF; box-shadow: 0 6px 20px -4px rgba(0,0,0,0.35); }
+    html[data-theme="dark"] .theme-card-elevated { background-color: #262626; border-color: #D6B66C; color: #FFFFFF; box-shadow: 0 10px 26px -6px rgba(214, 182, 108, 0.18); }
+    html[data-theme="dark"] .theme-nav { background-color: rgba(23,23,23,0.96); border-color: #2E2E2E; }
+    html[data-theme="dark"] .theme-muted { color: #BDBDBD; }
+    html[data-theme="dark"] .theme-accent { color: #D6B66C; }
+
+    html[data-theme="blackgold"] body, html[data-theme="blackgold"] .theme-surface { background-color: #0B0B0D; color: #FAF6EC; }
+    html[data-theme="blackgold"] .theme-card { background-color: #111111; border-color: #6B5720; color: #FAF6EC; box-shadow: 0 8px 24px -4px rgba(214, 182, 108, 0.12); }
+    html[data-theme="blackgold"] .theme-card-elevated { background-color: #1C1C20; border-color: #D6B66C; color: #FAF6EC; box-shadow: 0 10px 28px -6px rgba(214, 182, 108, 0.25); }
+    html[data-theme="blackgold"] .theme-nav { background-color: rgba(11,11,13,0.96); border-color: #6B5720; }
+    html[data-theme="blackgold"] .theme-muted { color: #C9BE9C; }
+    html[data-theme="blackgold"] .theme-accent { color: #D6B66C; }
+  </style>
+</head>
+<body class="theme-surface font-body min-h-[884px] w-full overflow-x-hidden flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <header class="w-full max-w-md mx-auto px-page-margin pt-4 pb-3 flex items-center justify-between">
+    <div class="flex flex-col">
+      <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile">آرنا آنلاین</h1>
+      <span data-design-text-token="label-sm" class="text-label-sm theme-accent">XO ARENA</span>
+    </div>
+    <span data-design-text-token="label-sm" class="px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container text-label-sm">شبیه‌سازی آنلاین</span>
+  </header>
+
+  <main class="w-full max-w-md mx-auto px-page-margin flex flex-col gap-4">
+    <!-- Honest Prototype Notice -->
+    <div class="theme-card p-3 rounded border flex items-center gap-2.5">
+      <span class="material-symbols-outlined text-[20px] theme-accent shrink-0" aria-hidden="true">info</span>
+      <p data-design-text-token="label-sm" class="text-label-sm theme-muted">
+        تمام وضعیت‌های حریف، دعوت‌ها و اتاق‌های خصوصی در این پروتوتایپ به صورت آزمایشی شبیه‌سازی شده‌اند.
+      </p>
+    </div>
+
+    <!-- 3 Tabs -->
+    <div role="tablist" aria-label="بخش‌های آنلاین" class="theme-card grid grid-cols-3 gap-1 p-1 rounded border">
+      <button role="tab" id="tab-quick" onclick="switchTab(&#39;quick&#39;)" class="gold-cta py-2 px-2 rounded text-center font-label">
+        <span data-design-text-token="label-lg" class="text-label-lg">مسابقه سریع</span>
+      </button>
+      <button role="tab" id="tab-friends" onclick="switchTab(&#39;friends&#39;)" class="py-2 px-2 rounded text-center theme-muted">
+        <span data-design-text-token="label-lg" class="text-label-lg">دوستان</span>
+      </button>
+      <button role="tab" id="tab-room" onclick="switchTab(&#39;room&#39;)" class="py-2 px-2 rounded text-center theme-muted">
+        <span data-design-text-token="label-lg" class="text-label-lg">اتاق خصوصی</span>
+      </button>
+    </div>
+
+    <!-- Panel 1: Quick Match -->
+    <section id="panel-quick" class="theme-card-elevated p-4 rounded-md border flex flex-col gap-4">
+      <div class="flex items-center justify-between">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md">جستجوی هم‌حالت</h2>
+        <select id="qm-mode" aria-label="انتخاب ابعاد جدول" class="theme-card px-3 py-1.5 rounded border text-label-lg tabular-nums">
+          <option value="3">۳×۳</option>
+          <option value="6">۶×۶</option>
+          <option value="9" selected>۹×۹</option>
+          <option value="12">۱۲×۱۲</option>
+        </select>
+      </div>
+      <div id="qm-idle" class="flex flex-col gap-3">
+        <p data-design-text-token="body-md" class="text-body-md theme-muted">
+          فقط با بازیکنانی که همین ابعاد جدول را انتخاب کرده‌اند جفت می‌شوید.
+        </p>
+        <button type="button" onclick="startQuickSearch()" class="gold-cta w-full py-3.5 rounded font-label active:scale-[0.98] transition-transform">
+          <span data-design-text-token="label-lg" class="text-label-lg">شروع جستجوی حریف</span>
+        </button>
+      </div>
+      <div id="qm-searching" hidden class="flex flex-col items-center gap-3 py-4 text-center">
+        <div class="w-14 h-14 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center animate-radar">
+          <span class="material-symbols-outlined text-[30px]" aria-hidden="true">radar</span>
+        </div>
+        <p id="qm-status" data-design-text-token="title-md" class="font-title text-title-md">در حال جستجوی حریف آزمایشی...</p>
+        <span id="qm-wait" data-design-text-token="label-sm" class="text-label-sm theme-muted tabular-nums">مدت انتظار: 00:00</span>
+        <button type="button" onclick="cancelQuickSearch()" class="px-4 py-2 rounded border border-light-error text-light-error">
+          <span data-design-text-token="label-lg" class="text-label-lg">لغو جستجو</span>
+        </button>
+      </div>
+      <div id="qm-found" hidden class="flex flex-col items-center gap-3 py-3 text-center">
+        <div class="w-14 h-14 rounded-full bg-success/15 text-success flex items-center justify-center">
+          <span class="material-symbols-outlined text-[30px]" aria-hidden="true">check_circle</span>
+        </div>
+        <p data-design-text-token="title-md" class="font-title text-title-md">حریف پیدا شد: کیوان نادری</p>
+        <p id="qm-countdown" data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile theme-accent tabular-nums">شروع تا ۳ ثانیه...</p>
+      </div>
+    </section>
+
+    <!-- Panel 2: Friends (Search by ID, Requests, Availability, Invite, Block) -->
+    <section id="panel-friends" hidden class="flex flex-col gap-3">
+      <!-- Search by Unique Player ID -->
+      <div class="theme-card p-3 rounded border flex flex-col gap-2">
+        <div class="flex gap-2">
+          <input id="friend-search-id" type="text" dir="ltr" placeholder="#XO-9012" class="theme-card flex-1 px-3 py-2 rounded border text-left text-body-md tabular-nums">
+          <button type="button" onclick="searchPlayerById()" class="gold-cta px-3.5 py-2 rounded font-label text-label-sm">جستجو با شناسه</button>
+        </div>
+        <div id="friend-search-res" hidden class="flex items-center justify-between pt-1">
+          <span class="text-label-lg">سهراب افشار (<span dir="ltr" class="tabular-nums">#XO-9012</span>)</span>
+          <button type="button" id="send-req-btn" onclick="sendFriendReq()" class="px-3 py-1.5 rounded bg-light-primary-container text-light-on-primary-container text-label-sm">ارسال درخواست دوستی</button>
+        </div>
+      </div>
+
+      <!-- Incoming Friend Request -->
+      <div id="incoming-req-card" class="theme-card p-3 rounded border flex items-center justify-between gap-2">
+        <div class="flex flex-col">
+          <span class="text-label-lg">درخواست دوستی: پرهام شریفی</span>
+          <span dir="ltr" class="text-label-sm theme-muted text-right tabular-nums">#XO-6140</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="handleIncomingReq(true)" class="px-2.5 py-1.5 rounded bg-success text-on-success text-label-sm">قبول</button>
+          <button type="button" onclick="handleIncomingReq(false)" class="px-2.5 py-1.5 rounded border border-light-error text-light-error text-label-sm">رد</button>
+        </div>
+      </div>
+
+      <!-- Friends List with Availability & Block -->
+      <article id="friend-card-1" class="theme-card p-3.5 rounded border flex items-center justify-between gap-2">
+        <div class="flex items-center gap-3">
+          <div class="relative">
+            <div class="w-10 h-10 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center font-title">ن</div>
+            <span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-success border-2 border-white"></span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md">نیلوفر رضایی</span>
+            <span id="fr-status-1" data-design-text-token="label-sm" class="text-label-sm text-success">آنلاین • آماده بازی</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button type="button" id="fr-btn-1" onclick="inviteFriend(1)" class="gold-cta px-3 py-2 rounded font-label text-label-sm">دعوت</button>
+          <button type="button" onclick="blockFriend(1)" aria-label="مسدود کردن" class="theme-card w-8 h-8 rounded border border-light-error text-light-error flex items-center justify-center">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">block</span>
+          </button>
+        </div>
+      </article>
+
+      <article id="friend-card-2" class="theme-card p-3.5 rounded border flex items-center justify-between gap-2">
+        <div class="flex items-center gap-3">
+          <div class="relative">
+            <div class="w-10 h-10 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center font-title">ا</div>
+            <span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-warning border-2 border-white"></span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md">امیرحسین مرادی</span>
+            <span id="fr-status-2" data-design-text-token="label-sm" class="text-label-sm theme-muted">در حال بازی</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button type="button" id="fr-btn-2" onclick="inviteFriend(2)" class="gold-cta px-3 py-2 rounded font-label text-label-sm">دعوت</button>
+          <button type="button" onclick="blockFriend(2)" aria-label="مسدود کردن" class="theme-card w-8 h-8 rounded border border-light-error text-light-error flex items-center justify-center">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">block</span>
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- Panel 3: Private Room (Create, Copy, Share, Join, Invalid/Expired/Full states, Readiness, Cancel) -->
+    <section id="panel-room" hidden class="theme-card-elevated p-4 rounded-md border flex flex-col gap-3.5">
+      <div class="flex items-center justify-between">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md">اتاق خصوصی (شبیه‌سازی)</h2>
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="copyRoomCode()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-gold-accent theme-accent">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">content_copy</span>
+            <span id="copy-label" data-design-text-token="label-sm" class="text-label-sm tabular-nums">XO-4829</span>
+          </button>
+          <button type="button" onclick="shareRoomCode()" aria-label="اشتراک‌گذاری کد اتاق" class="theme-card w-8 h-8 rounded border flex items-center justify-center">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">share</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Player Slots -->
+      <div class="grid grid-cols-2 gap-2.5">
+        <div class="p-3 rounded border-2 border-gold-accent theme-card flex flex-col items-center gap-1">
+          <span data-design-text-token="label-lg" class="text-label-lg">شما (میزبان)</span>
+          <span id="slot-1-state" data-design-text-token="label-sm" class="text-label-sm text-success">آماده</span>
+        </div>
+        <div id="slot-2" class="p-3 rounded border theme-card flex flex-col items-center gap-1">
+          <span id="slot-2-name" data-design-text-token="label-lg" class="text-label-lg">در انتظار حریف...</span>
+          <span id="slot-2-state" data-design-text-token="label-sm" class="text-label-sm theme-muted">خالی</span>
+        </div>
+      </div>
+
+      <!-- Join by Code + Error State Simulation -->
+      <div class="flex gap-2">
+        <input id="join-code" type="text" dir="ltr" placeholder="XO-4829" class="theme-card flex-1 px-3 py-2 rounded border text-left font-body text-body-md">
+        <button type="button" onclick="simulateJoinRoom()" class="theme-card px-3.5 py-2 rounded border font-label text-label-lg">ورود با کد</button>
+      </div>
+      <div class="grid grid-cols-3 gap-1.5 text-label-sm">
+        <button type="button" onclick="roomError(&#39;کد اتاق نامعتبر است.&#39;)" class="theme-card py-1.5 rounded border">تست نامعتبر</button>
+        <button type="button" onclick="roomError(&#39;کد اتاق منقضی شده است.&#39;)" class="theme-card py-1.5 rounded border">تست منقضی</button>
+        <button type="button" onclick="roomError(&#39;اتاق تکمیل است (۲ از ۲ بازیکن).&#39;)" class="theme-card py-1.5 rounded border">تست اتاق پر</button>
+      </div>
+      <p id="room-msg" hidden data-design-text-token="label-sm" class="text-label-sm text-light-error"></p>
+
+      <div class="grid grid-cols-3 gap-2">
+        <button type="button" onclick="cancelRoom()" class="theme-card py-3 rounded border border-light-error text-light-error text-label-sm">لغو اتاق</button>
+        <button type="button" id="room-start-btn" disabled class="col-span-2 py-3 rounded bg-light-surface-container-highest text-light-on-surface-variant opacity-50 cursor-not-allowed text-label-sm">
+          شروع (نیازمند آمادگی هر دو)
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared 4-Tab Bottom Navigation -->
+  <nav aria-label="ناوبری اصلی" class="theme-nav fixed bottom-0 inset-x-0 border-t z-40">
+    <div class="max-w-md mx-auto grid grid-cols-4 h-16">
+      <a href="../main-menu/MainMenu.html" class="flex flex-col items-center justify-center gap-0.5 theme-muted">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm" class="text-label-sm">خانه</span>
+      </a>
+      <a href="../online-lobby/OnlineLobby.html" class="flex flex-col items-center justify-center gap-0.5 theme-accent font-label">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">public</span>
+        <span data-design-text-token="label-sm" class="text-label-sm">آنلاین</span>
+      </a>
+      <a href="../profile-history/ProfileHistory.html" class="flex flex-col items-center justify-center gap-0.5 theme-muted">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">leaderboard</span>
+        <span data-design-text-token="label-sm" class="text-label-sm">پروفایل</span>
+      </a>
+      <a href="../settings/Settings.html" class="flex flex-col items-center justify-center gap-0.5 theme-muted">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">settings</span>
+        <span data-design-text-token="label-sm" class="text-label-sm">تنظیمات</span>
+      </a>
+    </div>
+  </nav>
+
+  <script>
+    var qmTimer = null, qmWaitIv = null, qmSec = 0;
+    (function init() {
+      try {
+        var t = localStorage.getItem('xo_theme') || 'classic';
+        if (t === 'gold') t = 'blackgold';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+      var p = new URLSearchParams(window.location.search);
+      if (p.get('tab')) switchTab(p.get('tab'));
+      if (p.get('mode')) document.getElementById('qm-mode').value = p.get('mode');
+    })();
+
+    function switchTab(t) {
+      ['quick','friends','room'].forEach(function(k) {
+        document.getElementById('panel-' + k).hidden = (k !== t);
+        document.getElementById('tab-' + k).className = (k === t) ? 'gold-cta py-2 px-2 rounded text-center font-label' : 'py-2 px-2 rounded text-center theme-muted';
+      });
+    }
+
+    function startQuickSearch() {
+      document.getElementById('qm-idle').hidden = true;
+      document.getElementById('qm-searching').hidden = false;
+      qmSec = 0;
+      document.getElementById('qm-wait').textContent = 'مدت انتظار: 00:00';
+      if (qmWaitIv) clearInterval(qmWaitIv);
+      qmWaitIv = setInterval(function() {
+        qmSec++;
+        document.getElementById('qm-wait').textContent = 'مدت انتظار: 00:' + String(qmSec).padStart(2, '0');
+      }, 1000);
+
+      qmTimer = setTimeout(function() {
+        clearInterval(qmWaitIv);
+        document.getElementById('qm-searching').hidden = true;
+        document.getElementById('qm-found').hidden = false;
+        var c = 3;
+        var iv = setInterval(function() {
+          c--;
+          if (c <= 0) {
+            clearInterval(iv);
+            saveOnlineCfg(Number(document.getElementById('qm-mode').value));
+            document.getElementById('qm-countdown').innerHTML = '<a href="../game-arena/GameArena.html" class="gold-cta inline-block px-6 py-2.5 rounded text-label-lg">تأیید و ورود به مسابقه</a>';
+          } else {
+            document.getElementById('qm-countdown').textContent = 'شروع تا ' + c + ' ثانیه...';
+          }
+        }, 800);
+      }, 1600);
+    }
+
+    function cancelQuickSearch() {
+      if (qmTimer) clearTimeout(qmTimer);
+      if (qmWaitIv) clearInterval(qmWaitIv);
+      document.getElementById('qm-searching').hidden = true;
+      document.getElementById('qm-idle').hidden = false;
+    }
+
+    function searchPlayerById() {
+      document.getElementById('friend-search-res').hidden = false;
+    }
+    function sendFriendReq() {
+      var btn = document.getElementById('send-req-btn');
+      btn.textContent = 'درخواست ارسال شد (لغو)';
+    }
+    function handleIncomingReq(accept) {
+      var card = document.getElementById('incoming-req-card');
+      card.innerHTML = '<span class="text-label-sm theme-muted">' + (accept ? 'درخواست دوستی پرهام شریفی پذیرفته شد.' : 'درخواست دوستی رد شد.') + '</span>';
+    }
+    function blockFriend(id) {
+      var st = document.getElementById('fr-status-' + id);
+      var btn = document.getElementById('fr-btn-' + id);
+      st.textContent = 'مسدود شده • ارسال دعوت غیرفعال';
+      st.className = 'text-label-sm text-light-error';
+      btn.disabled = true;
+      btn.className = 'px-3 py-2 rounded bg-light-surface-container-highest text-light-on-surface-variant opacity-50 text-label-sm';
+    }
+
+    function inviteFriend(id) {
+      var btn = document.getElementById('fr-btn-' + id);
+      var st = document.getElementById('fr-status-' + id);
+      if (btn.disabled) return;
+      btn.disabled = true;
+      btn.className = 'px-3 py-2 rounded bg-light-surface-container-highest text-light-on-surface-variant opacity-60 text-label-sm';
+      btn.textContent = 'ارسال شد';
+      st.textContent = 'در انتظار پاسخ (شبیه‌سازی)...';
+      setTimeout(function() {
+        if (id === 1) {
+          saveOnlineCfg(6);
+          st.innerHTML = 'پذیرفته شد! <a href="../game-arena/GameArena.html" class="underline theme-accent font-semibold">شروع بازی</a>';
+        } else {
+          st.textContent = 'در صف انتظار (حریف در حال بازی است)';
+          btn.disabled = false;
+          btn.className = 'gold-cta px-3 py-2 rounded font-label text-label-sm';
+          btn.textContent = 'دعوت';
+        }
+      }, 1000);
+    }
+
+    function copyRoomCode() {
+      document.getElementById('copy-label').textContent = 'کپی شد!';
+      setTimeout(function() { document.getElementById('copy-label').textContent = 'XO-4829'; }, 1200);
+    }
+    function shareRoomCode() {
+      document.getElementById('copy-label').textContent = 'لینک آماده اشتراک!';
+      setTimeout(function() { document.getElementById('copy-label').textContent = 'XO-4829'; }, 1400);
+    }
+    function roomError(msg) {
+      var el = document.getElementById('room-msg');
+      el.hidden = false;
+      el.textContent = msg;
+    }
+    function cancelRoom() {
+      document.getElementById('slot-2-name').textContent = 'در انتظار حریف...';
+      document.getElementById('slot-2-state').textContent = 'اتاق لغو شد';
+      document.getElementById('room-msg').hidden = true;
+    }
+
+    function simulateJoinRoom() {
+      document.getElementById('room-msg').hidden = true;
+      document.getElementById('slot-2').className = 'p-3 rounded border-2 border-gold-accent theme-card flex flex-col items-center gap-1';
+      document.getElementById('slot-2-name').textContent = 'مهدی کاظمی';
+      document.getElementById('slot-2-state').textContent = 'آماده';
+      document.getElementById('slot-2-state').className = 'text-label-sm text-success';
+      saveOnlineCfg(12);
+      var btn = document.getElementById('room-start-btn');
+      btn.outerHTML = '<a id="room-start-btn" href="../game-arena/GameArena.html" class="gold-cta col-span-2 py-3 rounded text-center block font-label text-label-sm">شروع مسابقه اتاق خصوصی</a>';
+    }
+
+    function saveOnlineCfg(mode) {
+      try {
+        localStorage.setItem('xo_match_cfg', JSON.stringify({
+          conn: 'online',
+          mode: mode,
+          opp: 'online',
+          diff: 'medium',
+          p1Mark: Math.random() < 0.5 ? 'X' : 'O',
+          starter: Math.random() < 0.5 ? 'X' : 'O'
+        }));
+      } catch (e) {}
+    }
+  </script>
+
+
+</body></html>
+
+<!-- پروفایل و تاریخچه -->
+<!DOCTYPE html><html lang="fa" dir="rtl" data-theme="classic"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>پروفایل، آواتارها و رده‌بندی — XO ARENA</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'mark-x': '#398BFF',
+        'mark-o': '#FF704F',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'gold-accent': '#D6B66C',
+        'gold-bright': '#E8CB85',
+        'gold-surface': '#0B0B0D',
+        'gold-surface-container': '#111111',
+        'gold-surface-high': '#1C1C20',
+        'gold-on-surface': '#FAF6EC',
+        'gold-on-surface-variant': '#C9BE9C',
+        'gold-primary': '#D6B66C',
+        'gold-on-primary': '#141000',
+        'gold-outline': '#6B5720',
+        'light-primary': '#111111',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D6B66C',
+        'light-on-primary-container': '#141000',
+        'light-secondary': '#704F00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F5E6B8',
+        'light-on-secondary-container': '#2B1E00',
+        'light-error': '#B91C1C',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#7F1D1D',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-low': '#F7F7F8',
+        'light-surface-container': '#EFEFF1',
+        'light-surface-container-high': '#EAEAEA',
+        'light-surface-container-highest': '#DCDCE0',
+        'light-on-surface': '#111111',
+        'light-on-surface-variant': '#555555',
+        'light-outline': '#777777',
+        'light-outline-variant': '#EAEAEA',
+        'dark-primary': '#D6B66C',
+        'dark-on-primary': '#141000',
+        'dark-primary-container': '#D6B66C',
+        'dark-on-primary-container': '#141000',
+        'dark-secondary': '#EAEAEA',
+        'dark-on-secondary': '#171717',
+        'dark-secondary-container': '#262626',
+        'dark-on-secondary-container': '#FFFFFF',
+        'dark-error': '#FCA5A5',
+        'dark-on-error': '#7F1D1D',
+        'dark-error-container': '#7F1D1D',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-surface': '#171717',
+        'dark-surface-container-low': '#1F1F1F',
+        'dark-surface-container': '#262626',
+        'dark-surface-container-high': '#303030',
+        'dark-surface-container-highest': '#3B3B3B',
+        'dark-on-surface': '#FFFFFF',
+        'dark-on-surface-variant': '#BDBDBD',
+        'dark-outline': '#777777',
+        'dark-outline-variant': '#2E2E2E',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Vazirmatn"', 'sans-serif'],
+        'headline': ['"Vazirmatn"', 'sans-serif'],
+        'title': ['"Vazirmatn"', 'sans-serif'],
+        'body': ['"Vazirmatn"', 'sans-serif'],
+        'label': ['"Vazirmatn"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '800' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'cell-place': '180ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'cell-place': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'cell-place': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .gold-cta {
+      background: linear-gradient(135deg, #E8CB85 0%, #D6B66C 55%, #B8933F 100%);
+      color: #141000;
+      box-shadow: 0 8px 20px -6px rgba(214, 182, 108, 0.45);
+    }
+    .theme-surface { background-color: #FFFFFF; color: #111111; }
+    .theme-card { background-color: #F7F7F8; border-color: #EAEAEA; color: #111111; box-shadow: 0 4px 16px -4px rgba(17, 17, 17, 0.05); }
+    .theme-card-elevated { background-color: #FFFFFF; border-color: #D6B66C; color: #111111; box-shadow: 0 8px 22px -6px rgba(214, 182, 108, 0.18); }
+    .theme-nav { background-color: rgba(255,255,255,0.96); border-color: #EAEAEA; }
+    .theme-muted { color: #555555; }
+    .theme-accent { color: #704F00; }
+
+    html[data-theme="dark"] body, html[data-theme="dark"] .theme-surface { background-color: #171717; color: #FFFFFF; }
+    html[data-theme="dark"] .theme-card { background-color: #1F1F1F; border-color: #2E2E2E; color: #FFFFFF; box-shadow: 0 6px 20px -4px rgba(0,0,0,0.35); }
+    html[data-theme="dark"] .theme-card-elevated { background-color: #262626; border-color: #D6B66C; color: #FFFFFF; box-shadow: 0 10px 26px -6px rgba(214, 182, 108, 0.18); }
+    html[data-theme="dark"] .theme-nav { background-color: rgba(23,23,23,0.96); border-color: #2E2E2E; }
+    html[data-theme="dark"] .theme-muted { color: #BDBDBD; }
+    html[data-theme="dark"] .theme-accent { color: #D6B66C; }
+
+    html[data-theme="blackgold"] body, html[data-theme="blackgold"] .theme-surface { background-color: #0B0B0D; color: #FAF6EC; }
+    html[data-theme="blackgold"] .theme-card { background-color: #111111; border-color: #6B5720; color: #FAF6EC; box-shadow: 0 8px 24px -4px rgba(214, 182, 108, 0.12); }
+    html[data-theme="blackgold"] .theme-card-elevated { background-color: #1C1C20; border-color: #D6B66C; color: #FAF6EC; box-shadow: 0 10px 28px -6px rgba(214, 182, 108, 0.25); }
+    html[data-theme="blackgold"] .theme-nav { background-color: rgba(11,11,13,0.96); border-color: #6B5720; }
+    html[data-theme="blackgold"] .theme-muted { color: #C9BE9C; }
+    html[data-theme="blackgold"] .theme-accent { color: #D6B66C; }
+  </style>
+</head>
+<body class="theme-surface font-body min-h-[884px] w-full overflow-x-hidden flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <header class="w-full max-w-md mx-auto px-page-margin pt-4 pb-3 flex items-center justify-between">
+    <div class="flex flex-col">
+      <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile">پروفایل بازیکن</h1>
+      <span data-design-text-token="label-sm" class="text-label-sm theme-accent">XO ARENA</span>
+    </div>
+    <span data-design-text-token="label-sm" class="px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container text-label-sm">داده‌های آزمایشی</span>
+  </header>
+
+  <main class="w-full max-w-md mx-auto px-page-margin flex flex-col gap-4">
+    <!-- Identity Card -->
+    <section class="theme-card-elevated p-4 rounded-md border flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="relative">
+          <div id="prof-avatar-box" class="w-12 h-12 rounded-full bg-gold-surface-container border-2 border-gold-accent flex items-center justify-center overflow-hidden"></div>
+          <span class="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-success border-2 border-white"></span>
+        </div>
+        <div class="flex flex-col">
+          <div class="flex items-center gap-2">
+            <span id="prof-name" data-design-text-token="title-md" class="font-title text-title-md">آرش کریمی</span>
+            <span id="prof-id" data-design-text-token="label-sm" dir="ltr" class="px-1.5 py-0.5 rounded bg-light-secondary-container text-light-on-secondary-container text-label-sm tabular-nums">#XO-8492</span>
+          </div>
+          <span id="prof-type" data-design-text-token="label-sm" class="text-label-sm theme-muted tabular-nums">رتبه طلا • امتیاز ۱۲۴۰ • ۶۲٪ برد</span>
+        </div>
+      </div>
+      <a id="link-acc-btn" href="../welcome-auth/WelcomeAuth.html" class="px-3 py-1.5 rounded bg-light-primary-container text-light-on-primary-container shrink-0">
+        <span data-design-text-token="label-sm" class="text-label-sm">اتصال حساب</span>
+      </a>
+    </section>
+
+    <!-- 4-Tab Switcher -->
+    <div role="tablist" aria-label="بخش‌های پروفایل" class="theme-card grid grid-cols-4 gap-1 p-1 rounded border">
+      <button type="button" role="tab" id="sec-tab-overview" onclick="switchSection(&#39;overview&#39;)" class="gold-cta py-2 px-1 rounded text-center font-label">
+        <span data-design-text-token="label-sm" class="text-label-sm">آمار و تاریخچه</span>
+      </button>
+      <button type="button" role="tab" id="sec-tab-avatars" onclick="switchSection(&#39;avatars&#39;)" class="py-2 px-1 rounded text-center theme-muted">
+        <span data-design-text-token="label-sm" class="text-label-sm">آواتارها</span>
+      </button>
+      <button type="button" role="tab" id="sec-tab-badges" onclick="switchSection(&#39;badges&#39;)" class="py-2 px-1 rounded text-center theme-muted">
+        <span data-design-text-token="label-sm" class="text-label-sm">دستاوردها</span>
+      </button>
+      <button type="button" role="tab" id="sec-tab-leaderboard" onclick="switchSection(&#39;leaderboard&#39;)" class="py-2 px-1 rounded text-center theme-muted">
+        <span data-design-text-token="label-sm" class="text-label-sm">رده‌بندی</span>
+      </button>
+    </div>
+
+    <!-- Tab 1: Overview & History -->
+    <div id="sec-overview" class="flex flex-col gap-4">
+      <section class="flex flex-col gap-2">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md">آمار به تفکیک حالت</h2>
+          <span data-design-text-token="label-sm" class="text-label-sm theme-muted">آفلاین ثبت نمی‌شود</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <article class="theme-card p-3 rounded border flex flex-col gap-1">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md theme-accent tabular-nums">دوز ۳ تایی</span>
+            <span data-design-text-token="label-sm" class="text-label-sm theme-muted tabular-nums">۱۸ برد • ۶ باخت • ۴ مساوی</span>
+          </article>
+          <article class="theme-card p-3 rounded border flex flex-col gap-1">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md theme-accent tabular-nums">دوز ۶ تایی</span>
+            <span data-design-text-token="label-sm" class="text-label-sm theme-muted tabular-nums">۹ برد • ۵ باخت • ۲ مساوی</span>
+          </article>
+          <article class="theme-card p-3 rounded border flex flex-col gap-1">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md theme-accent tabular-nums">دوز ۹ تایی</span>
+            <span data-design-text-token="label-sm" class="text-label-sm theme-muted tabular-nums">۴ برد • ۳ باخت • ۱ مساوی</span>
+          </article>
+          <article class="theme-card p-3 rounded border flex flex-col gap-1">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md theme-accent tabular-nums">دوز ۱۲ تایی</span>
+            <span data-design-text-token="label-sm" class="text-label-sm theme-muted tabular-nums">۲ برد • ۱ باخت • ۰ مساوی</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="flex flex-col gap-2.5">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md">تاریخچه مسابقات</h2>
+          <select id="hist-mode-filter" onchange="renderHistory()" aria-label="فیلتر حالت بازی" class="theme-card px-2.5 py-1 rounded border text-label-sm tabular-nums">
+            <option value="all">همه حالت‌ها</option>
+            <option value="۳×۳">۳×۳</option>
+            <option value="۶×۶">۶×۶</option>
+            <option value="۹×۹">۹×۹</option>
+            <option value="۱۲×۱۲">۱۲×۱۲</option>
+          </select>
+        </div>
+        <div role="tablist" aria-label="فیلتر نتیجه" class="theme-card grid grid-cols-4 gap-1 p-1 rounded border">
+          <button type="button" onclick="setResFilter(&#39;all&#39;)" id="flt-all" class="gold-cta py-1.5 rounded text-center font-label">
+            <span data-design-text-token="label-sm" class="text-label-sm">همه</span>
+          </button>
+          <button type="button" onclick="setResFilter(&#39;win&#39;)" id="flt-win" class="py-1.5 rounded text-center theme-muted">
+            <span data-design-text-token="label-sm" class="text-label-sm">برد</span>
+          </button>
+          <button type="button" onclick="setResFilter(&#39;loss&#39;)" id="flt-loss" class="py-1.5 rounded text-center theme-muted">
+            <span data-design-text-token="label-sm" class="text-label-sm">باخت</span>
+          </button>
+          <button type="button" onclick="setResFilter(&#39;draw&#39;)" id="flt-draw" class="py-1.5 rounded text-center theme-muted">
+            <span data-design-text-token="label-sm" class="text-label-sm">مساوی</span>
+          </button>
+        </div>
+        <div id="history-list" class="flex flex-col gap-2"></div>
+      </section>
+    </div>
+
+    <!-- Tab 2: 20 Selectable 2D Profile Avatars -->
+    <section id="sec-avatars" hidden class="flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md">انتخاب آواتار ۲بعدی (۲۰ طرح)</h2>
+        <span id="av-saved-msg" hidden class="text-label-sm text-success">ذخیره شد</span>
+      </div>
+      <div id="avatar-grid" class="grid grid-cols-4 gap-2.5"></div>
+    </section>
+
+    <!-- Tab 3: 2D Achievement Badges & Rank Emblems -->
+    <section id="sec-badges" hidden class="flex flex-col gap-4">
+      <div class="flex flex-col gap-2">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md">نشان‌های رتبه</h2>
+        <div class="grid grid-cols-4 gap-2">
+          <div class="theme-card p-2.5 rounded border flex flex-col items-center gap-1.5 text-center">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 24,8 22,20 14,26 6,20 4,8" stroke="#B45309" stroke-width="2" fill="#B45309" fill-opacity="0.18"></polygon></svg>
+            <span class="text-label-sm">برنز</span>
+          </div>
+          <div class="theme-card p-2.5 rounded border flex flex-col items-center gap-1.5 text-center">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 24,8 22,20 14,26 6,20 4,8" stroke="#777777" stroke-width="2" fill="#EAEAEA" fill-opacity="0.3"></polygon></svg>
+            <span class="text-label-sm">نقره</span>
+          </div>
+          <div class="theme-card-elevated p-2.5 rounded border-2 flex flex-col items-center gap-1.5 text-center">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 24,8 22,20 14,26 6,20 4,8" stroke="#D6B66C" stroke-width="2.2" fill="#D6B66C" fill-opacity="0.25"></polygon></svg>
+            <span class="text-label-sm theme-accent font-semibold">طلا (فعلی)</span>
+          </div>
+          <div class="theme-card p-2.5 rounded border flex flex-col items-center gap-1.5 text-center opacity-60">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><polygon points="14,2 25,14 14,26 3,14" stroke="#398BFF" stroke-width="2" fill="#398BFF" fill-opacity="0.18"></polygon></svg>
+            <span class="text-label-sm">الماس</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md">دستاوردهای بازی</h2>
+        <div class="grid grid-cols-2 gap-2.5">
+          <article class="theme-card p-3 rounded border flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-[24px] theme-accent" aria-hidden="true">emoji_events</span>
+            <div class="flex flex-col"><span class="text-label-lg">اولین پیروزی</span><span class="text-label-sm text-success">باز شده</span></div>
+          </article>
+          <article class="theme-card p-3 rounded border flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-[24px] theme-accent" aria-hidden="true">local_fire_department</span>
+            <div class="flex flex-col"><span class="text-label-lg">۳ برد پیاپی</span><span class="text-label-sm text-success">باز شده</span></div>
+          </article>
+          <article class="theme-card p-3 rounded border flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-[24px] theme-accent" aria-hidden="true">workspace_premium</span>
+            <div class="flex flex-col"><span class="text-label-lg">قهرمان دوز ۳ تایی</span><span class="text-label-sm text-success">باز شده</span></div>
+          </article>
+          <article class="theme-card p-3 rounded border flex items-center gap-2.5 opacity-60">
+            <span class="material-symbols-outlined text-[24px] theme-muted" aria-hidden="true">military_tech</span>
+            <div class="flex flex-col"><span class="text-label-lg">فاتح ۱۲×۱۲</span><span class="text-label-sm theme-muted">قفل (۲ از ۵ برد)</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 4: Separate Leaderboards per Mode -->
+    <section id="sec-leaderboard" hidden class="flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md">رده‌بندی رقابتی</h2>
+        <select id="lb-mode-select" onchange="renderLeaderboard()" aria-label="انتخاب جدول رده‌بندی" class="theme-card px-2.5 py-1 rounded border text-label-sm tabular-nums">
+          <option value="3">دوز ۳ تایی (۳×۳)</option>
+          <option value="6">دوز ۶ تایی (۶×۶)</option>
+          <option value="9">دوز ۹ تایی (۹×۹)</option>
+          <option value="12">دوز ۱۲ تایی (۱۲×۱۲)</option>
+        </select>
+      </div>
+      <p data-design-text-token="label-sm" class="text-label-sm theme-muted">تنها نتایج آنلاین تاییدشده در رتبه‌بندی محاسبه می‌شوند (آزمایشی).</p>
+      <div id="leaderboard-list" class="flex flex-col gap-2"></div>
+    </section>
+  </main>
+
+  <!-- Shared 4-Tab Bottom Navigation -->
+  <nav aria-label="ناوبری اصلی" class="theme-nav fixed bottom-0 inset-x-0 border-t z-40">
+    <div class="max-w-md mx-auto grid grid-cols-4 h-16">
+      <a href="../main-menu/MainMenu.html" class="flex flex-col items-center justify-center gap-0.5 theme-muted">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm" class="text-label-sm">خانه</span>
+      </a>
+      <a href="../online-lobby/OnlineLobby.html" class="flex flex-col items-center justify-center gap-0.5 theme-muted">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">public</span>
+        <span data-design-text-token="label-sm" class="text-label-sm">آنلاین</span>
+      </a>
+      <a href="../profile-history/ProfileHistory.html" class="flex flex-col items-center justify-center gap-0.5 theme-accent font-label">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">leaderboard</span>
+        <span data-design-text-token="label-sm" class="text-label-sm">پروفایل</span>
+      </a>
+      <a href="../settings/Settings.html" class="flex flex-col items-center justify-center gap-0.5 theme-muted">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">settings</span>
+        <span data-design-text-token="label-sm" class="text-label-sm">تنظیمات</span>
+      </a>
+    </div>
+  </nav>
+
+  <script>
+    var AVATAR_LIST = [
+      '<polygon points="20,5 33,12 31,28 20,35 9,28 7,12" stroke="#D6B66C" stroke-width="2" fill="#1F2937"/><circle cx="20" cy="20" r="5" fill="#D6B66C"/>',
+      '<path d="M8 28L12 12L20 19L28 12L32 28Z" stroke="#D6B66C" stroke-width="2" fill="#398BFF" fill-opacity="0.25"/>',
+      '<polygon points="20,6 24,15 34,15 26,21 29,31 20,25 11,31 14,21 6,15 16,15" stroke="#D6B66C" stroke-width="1.8" fill="#D6B66C" fill-opacity="0.25"/>',
+      '<circle cx="20" cy="20" r="12" stroke="#398BFF" stroke-width="2"/><path d="M20 8V32M8 20H32" stroke="#D6B66C" stroke-width="1.6"/>',
+      '<polygon points="20,6 33,20 20,34 7,20" stroke="#FF704F" stroke-width="2" fill="#FF704F" fill-opacity="0.2"/>',
+      '<path d="M20 7C13 7 9 13 9 20C9 27 13 33 20 33C16 30 15 25 15 20C15 15 16 10 20 7Z" fill="#D6B66C"/>',
+      '<path d="M20 6L28 20H21L24 34L12 19H19L20 6Z" stroke="#D6B66C" stroke-width="1.8" fill="#398BFF" fill-opacity="0.25"/>',
+      '<path d="M7 26Q14 14 20 22T33 18" stroke="#398BFF" stroke-width="2.5" fill="none"/><circle cx="20" cy="12" r="3" fill="#D6B66C"/>',
+      '<path d="M7 30L16 12L22 22L26 16L33 30Z" stroke="#D6B66C" stroke-width="2" fill="#D6B66C" fill-opacity="0.2"/>',
+      '<circle cx="20" cy="20" r="11" stroke="#FF704F" stroke-width="2"/><circle cx="20" cy="20" r="5" fill="#D6B66C"/>',
+      '<rect x="9" y="9" width="22" height="22" rx="6" stroke="#398BFF" stroke-width="2"/><circle cx="20" cy="20" r="4" fill="#FF704F"/>',
+      '<path d="M12 30V14L20 8L28 14V30Z" stroke="#D6B66C" stroke-width="2" fill="#398BFF" fill-opacity="0.18"/>',
+      '<polygon points="20,6 32,14 28,30 12,30 8,14" stroke="#FF704F" stroke-width="2" fill="#D6B66C" fill-opacity="0.2"/>',
+      '<circle cx="15" cy="17" r="4" stroke="#D6B66C" stroke-width="2"/><circle cx="25" cy="17" r="4" stroke="#D6B66C" stroke-width="2"/><path d="M14 27H26" stroke="#398BFF" stroke-width="2.2"/>',
+      '<path d="M10 28C10 18 14 10 20 10C26 10 30 18 30 28" stroke="#D6B66C" stroke-width="2.2"/><circle cx="20" cy="24" r="3.5" fill="#FF704F"/>',
+      '<polygon points="10,10 30,10 25,30 15,30" stroke="#398BFF" stroke-width="2" fill="#398BFF" fill-opacity="0.2"/>',
+      '<path d="M12 12L20 26L28 12" stroke="#FF704F" stroke-width="2.6" fill="none"/><circle cx="20" cy="11" r="3" fill="#D6B66C"/>',
+      '<rect x="11" y="11" width="18" height="18" transform="rotate(45 20 20)" stroke="#D6B66C" stroke-width="2"/>',
+      '<circle cx="20" cy="20" r="12" stroke="#D6B66C" stroke-width="2" stroke-dasharray="4 3"/><circle cx="20" cy="20" r="5" fill="#398BFF"/>',
+      '<path d="M8 22L20 8L32 22L20 32Z" stroke="#D6B66C" stroke-width="2" fill="#FF704F" fill-opacity="0.22"/>'
+    ];
+    function avatarSvg(idx, size) {
+      var p = AVATAR_LIST[idx % AVATAR_LIST.length] || AVATAR_LIST[0];
+      return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 40 40" fill="none" aria-hidden="true">' + p + '</svg>';
+    }
+
+    var currentResFilter = 'all';
+    var selectedAvatar = 0;
+    var matches = [
+      { mode: '۳×۳', opp: 'هوش مصنوعی (سخت)', res: 'win', label: 'برد', date: '۱۴۰۵/۱۰/۰۶', dur: '۰۰:۴۲' },
+      { mode: '۶×۶', opp: 'نیلوفر رضایی (آنلاین آزمایشی)', res: 'loss', label: 'باخت', date: '۱۴۰۵/۱۰/۰۵', dur: '۰۲:۱۵' },
+      { mode: '۹×۹', opp: 'دونفره محلی', res: 'draw', label: 'مساوی', date: '۱۴۰۵/۱۰/۰۴', dur: '۰۴:۰۸' },
+      { mode: '۱۲×۱۲', opp: 'هوش مصنوعی (متوسط)', res: 'win', label: 'برد', date: '۱۴۰۵/۱۰/۰۳', dur: '۰۵:۳۰' }
+    ];
+    var lbData = {
+      '3': [{ r:1, n:'کیوان نادری', w:48, s:1890, av:2 }, { r:2, n:'نیلوفر رضایی', w:41, s:1740, av:4 }, { r:12, n:'آرش کریمی (شما)', w:18, s:1240, av:0, me:true }],
+      '6': [{ r:1, n:'مهدی کاظمی', w:32, s:1680, av:6 }, { r:2, n:'سارا محمدی', w:27, s:1590, av:9 }, { r:9, n:'آرش کریمی (شما)', w:9, s:1180, av:0, me:true }],
+      '9': [{ r:1, n:'سهراب افشار', w:19, s:1520, av:11 }, { r:2, n:'پرهام شریفی', w:15, s:1410, av:14 }, { r:15, n:'آرش کریمی (شما)', w:4, s:1090, av:0, me:true }],
+      '12': [{ r:1, n:'کیوان نادری', w:12, s:1490, av:2 }, { r:2, n:'امیرحسین مرادی', w:9, s:1340, av:7 }, { r:18, n:'آرش کریمی (شما)', w:2, s:1040, av:0, me:true }]
+    };
+
+    (function init() {
+      try {
+        var t = localStorage.getItem('xo_theme') || 'classic';
+        if (t === 'gold') t = 'blackgold';
+        document.documentElement.setAttribute('data-theme', t);
+        selectedAvatar = Number(localStorage.getItem('xo_avatar') || '0');
+        document.getElementById('prof-avatar-box').innerHTML = avatarSvg(selectedAvatar, 40);
+        var raw = localStorage.getItem('xo_user');
+        if (raw) {
+          var u = JSON.parse(raw);
+          document.getElementById('prof-name').textContent = u.name || 'بازیکن مهمان';
+          if (u.id) document.getElementById('prof-id').textContent = u.id;
+          if (!u.isGuest) document.getElementById('link-acc-btn').hidden = true;
+        }
+      } catch (e) {}
+      var p = new URLSearchParams(window.location.search);
+      var tab = p.get('tab');
+      if (tab === 'leaderboard' || tab === 'avatars' || tab === 'badges') switchSection(tab);
+      renderHistory();
+      renderAvatars();
+      renderLeaderboard();
+    })();
+
+    function switchSection(sec) {
+      ['overview','avatars','badges','leaderboard'].forEach(function(k) {
+        document.getElementById('sec-' + k).hidden = (k !== sec);
+        document.getElementById('sec-tab-' + k).className = (k === sec) ? 'gold-cta py-2 px-1 rounded text-center font-label' : 'py-2 px-1 rounded text-center theme-muted';
+      });
+    }
+
+    function setResFilter(f) {
+      currentResFilter = f;
+      ['all','win','loss','draw'].forEach(function(k) {
+        document.getElementById('flt-' + k).className = (k === f) ? 'gold-cta py-1.5 rounded text-center font-label' : 'py-1.5 rounded text-center theme-muted';
+      });
+      renderHistory();
+    }
+
+    function renderHistory() {
+      var mFilter = document.getElementById('hist-mode-filter').value;
+      var list = document.getElementById('history-list');
+      list.innerHTML = '';
+      matches.filter(function(m) {
+        return (currentResFilter === 'all' || m.res === currentResFilter) && (mFilter === 'all' || m.mode === mFilter);
+      }).forEach(function(m) {
+        var cls = m.res === 'win' ? 'text-success' : (m.res === 'loss' ? 'text-light-error' : 'theme-accent');
+        var el = document.createElement('article');
+        el.className = 'theme-card p-3 rounded border flex items-center justify-between';
+        el.innerHTML = '<div class="flex flex-col"><span class="font-title text-title-md">' + m.mode + ' • ' + m.opp + '</span><span class="text-label-sm theme-muted tabular-nums">' + m.date + ' • مدت: ' + m.dur + '</span></div><span class="font-label text-label-lg ' + cls + '">' + m.label + '</span>';
+        list.appendChild(el);
+      });
+    }
+
+    function renderAvatars() {
+      var grid = document.getElementById('avatar-grid');
+      grid.innerHTML = '';
+      for (var i = 0; i < 20; i++) {
+        (function(idx) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('aria-label', 'آواتار ' + (idx + 1));
+          btn.className = (idx === selectedAvatar ? 'theme-card-elevated border-2' : 'theme-card border') + ' p-2.5 rounded flex flex-col items-center gap-1 transition-all';
+          btn.innerHTML = '<div class="w-11 h-11 rounded-full bg-gold-surface-container flex items-center justify-center">' + avatarSvg(idx, 34) + '</div><span class="text-label-sm tabular-nums">#' + (idx + 1) + '</span>';
+          btn.onclick = function() {
+            selectedAvatar = idx;
+            try { localStorage.setItem('xo_avatar', String(idx)); } catch (e) {}
+            document.getElementById('prof-avatar-box').innerHTML = avatarSvg(idx, 40);
+            document.getElementById('av-saved-msg').hidden = false;
+            setTimeout(function() { document.getElementById('av-saved-msg').hidden = true; }, 1000);
+            renderAvatars();
+          };
+          grid.appendChild(btn);
+        })(i);
+      }
+    }
+
+    function renderLeaderboard() {
+      var m = document.getElementById('lb-mode-select').value;
+      var list = document.getElementById('leaderboard-list');
+      list.innerHTML = '';
+      (lbData[m] || lbData['3']).forEach(function(item) {
+        var el = document.createElement('article');
+        el.className = (item.me ? 'theme-card-elevated border-2' : 'theme-card border') + ' p-3 rounded flex items-center justify-between';
+        el.innerHTML = '<div class="flex items-center gap-2.5"><span class="w-7 h-7 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center font-headline text-label-sm tabular-nums">' + item.r + '</span><div class="w-9 h-9 rounded-full bg-gold-surface-container flex items-center justify-center">' + avatarSvg(item.me ? selectedAvatar : item.av, 30) + '</div><div class="flex flex-col"><span class="font-title text-label-lg">' + item.n + '</span><span class="text-label-sm theme-muted tabular-nums">' + item.w + ' برد</span></div></div><span class="font-headline text-title-md theme-accent tabular-nums">' + item.s + '</span>';
+        list.appendChild(el);
+      });
+    }
+  </script>
+
+
+</body></html>
+
+<!-- تنظیمات و تم‌ها -->
+<!DOCTYPE html><html lang="fa" dir="rtl" data-theme="classic"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تنظیمات و تم‌ها — XO ARENA</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'mark-x': '#398BFF',
+        'mark-o': '#FF704F',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'gold-accent': '#D6B66C',
+        'gold-bright': '#E8CB85',
+        'gold-surface': '#0B0B0D',
+        'gold-surface-container': '#111111',
+        'gold-surface-high': '#1C1C20',
+        'gold-on-surface': '#FAF6EC',
+        'gold-on-surface-variant': '#C9BE9C',
+        'gold-primary': '#D6B66C',
+        'gold-on-primary': '#141000',
+        'gold-outline': '#6B5720',
+        'light-primary': '#111111',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D6B66C',
+        'light-on-primary-container': '#141000',
+        'light-secondary': '#704F00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F5E6B8',
+        'light-on-secondary-container': '#2B1E00',
+        'light-error': '#B91C1C',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#7F1D1D',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-low': '#F7F7F8',
+        'light-surface-container': '#EFEFF1',
+        'light-surface-container-high': '#EAEAEA',
+        'light-surface-container-highest': '#DCDCE0',
+        'light-on-surface': '#111111',
+        'light-on-surface-variant': '#555555',
+        'light-outline': '#777777',
+        'light-outline-variant': '#EAEAEA',
+        'dark-primary': '#D6B66C',
+        'dark-on-primary': '#141000',
+        'dark-primary-container': '#D6B66C',
+        'dark-on-primary-container': '#141000',
+        'dark-secondary': '#EAEAEA',
+        'dark-on-secondary': '#171717',
+        'dark-secondary-container': '#262626',
+        'dark-on-secondary-container': '#FFFFFF',
+        'dark-error': '#FCA5A5',
+        'dark-on-error': '#7F1D1D',
+        'dark-error-container': '#7F1D1D',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-surface': '#171717',
+        'dark-surface-container-low': '#1F1F1F',
+        'dark-surface-container': '#262626',
+        'dark-surface-container-high': '#303030',
+        'dark-surface-container-highest': '#3B3B3B',
+        'dark-on-surface': '#FFFFFF',
+        'dark-on-surface-variant': '#BDBDBD',
+        'dark-outline': '#777777',
+        'dark-outline-variant': '#2E2E2E',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Vazirmatn"', 'sans-serif'],
+        'headline': ['"Vazirmatn"', 'sans-serif'],
+        'title': ['"Vazirmatn"', 'sans-serif'],
+        'body': ['"Vazirmatn"', 'sans-serif'],
+        'label': ['"Vazirmatn"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '800' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'cell-place': '180ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'cell-place': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'cell-place': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .theme-surface { background-color: #FFFFFF; color: #111111; }
+    .theme-card { background-color: #F7F7F8; border-color: #EAEAEA; color: #111111; box-shadow: 0 4px 16px -4px rgba(17, 17, 17, 0.05); }
+    .theme-card-elevated { background-color: #FFFFFF; border-color: #D6B66C; color: #111111; box-shadow: 0 8px 22px -6px rgba(214, 182, 108, 0.18); }
+    .theme-nav { background-color: rgba(255,255,255,0.96); border-color: #EAEAEA; }
+    .theme-muted { color: #555555; }
+    .theme-accent { color: #704F00; }
+
+    html[data-theme="dark"] body, html[data-theme="dark"] .theme-surface { background-color: #171717; color: #FFFFFF; }
+    html[data-theme="dark"] .theme-card { background-color: #1F1F1F; border-color: #2E2E2E; color: #FFFFFF; box-shadow: 0 6px 20px -4px rgba(0,0,0,0.35); }
+    html[data-theme="dark"] .theme-card-elevated { background-color: #262626; border-color: #D6B66C; color: #FFFFFF; box-shadow: 0 10px 26px -6px rgba(214, 182, 108, 0.18); }
+    html[data-theme="dark"] .theme-nav { background-color: rgba(23,23,23,0.96); border-color: #2E2E2E; }
+    html[data-theme="dark"] .theme-muted { color: #BDBDBD; }
+    html[data-theme="dark"] .theme-accent { color: #D6B66C; }
+
+    html[data-theme="blackgold"] body, html[data-theme="blackgold"] .theme-surface { background-color: #0B0B0D; color: #FAF6EC; }
+    html[data-theme="blackgold"] .theme-card { background-color: #111111; border-color: #6B5720; color: #FAF6EC; box-shadow: 0 8px 24px -4px rgba(214, 182, 108, 0.12); }
+    html[data-theme="blackgold"] .theme-card-elevated { background-color: #1C1C20; border-color: #D6B66C; color: #FAF6EC; box-shadow: 0 10px 28px -6px rgba(214, 182, 108, 0.25); }
+    html[data-theme="blackgold"] .theme-nav { background-color: rgba(11,11,13,0.96); border-color: #6B5720; }
+    html[data-theme="blackgold"] .theme-muted { color: #C9BE9C; }
+    html[data-theme="blackgold"] .theme-accent { color: #D6B66C; }
+  </style>
+</head>
+<body class="theme-surface font-body min-h-[884px] w-full overflow-x-hidden flex flex-col gap-2 pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <header class="w-full max-w-md mx-auto px-page-margin pt-4 pb-3 flex items-center justify-between">
+    <div class="flex flex-col">
+      <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile">تنظیمات و تم‌ها</h1>
+      <span data-design-text-token="label-sm" class="text-label-sm theme-accent">XO ARENA</span>
+    </div>
+    <span id="saved-badge" hidden data-design-text-token="label-sm" class="px-3 py-1 rounded-full bg-success text-on-success text-label-sm">ذخیره شد</span>
+  </header>
+
+  <main class="w-full max-w-md mx-auto px-page-margin flex flex-col gap-4">
+    <!-- 3 Themes Selection -->
+    <section class="flex flex-col gap-2.5">
+      <h2 data-design-text-token="title-md" class="font-title text-title-md">انتخاب تم ظاهری</h2>
+      <div class="grid grid-cols-3 gap-2.5">
+        <button type="button" id="th-classic" onclick="setTheme(&#39;classic&#39;)" class="theme-card-elevated p-3 rounded border-2 flex flex-col items-center gap-2 transition-all">
+          <span class="w-9 h-9 rounded-full bg-white border-2 border-gold-accent shadow-sm flex items-center justify-center">
+            <span class="w-3.5 h-3.5 rounded-full bg-gold-accent"></span>
+          </span>
+          <span data-design-text-token="label-sm" class="text-label-sm font-semibold">کلاسیک لوکس</span>
+        </button>
+
+        <button type="button" id="th-dark" onclick="setTheme(&#39;dark&#39;)" class="theme-card p-3 rounded border flex flex-col items-center gap-2 transition-all">
+          <span class="w-9 h-9 rounded-full bg-dark-surface border-2 border-dark-surface-container-high shadow-sm flex items-center justify-center">
+            <span class="w-3.5 h-3.5 rounded-full bg-gold-accent"></span>
+          </span>
+          <span data-design-text-token="label-sm" class="text-label-sm font-semibold">تاریک</span>
+        </button>
+
+        <button type="button" id="th-blackgold" onclick="setTheme(&#39;blackgold&#39;)" class="theme-card p-3 rounded border flex flex-col items-center gap-2 transition-all">
+          <span class="w-9 h-9 rounded-full bg-gold-surface border-2 border-gold-accent shadow-sm flex items-center justify-center">
+            <span class="w-4 h-4 rounded-full bg-gold-accent"></span>
+          </span>
+          <span data-design-text-token="label-sm" class="text-label-sm font-semibold">طلای سیاه</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Audio (Independent Toggles, Sliders & Master Mute) + Haptic Feedback -->
+    <section class="theme-card p-4 rounded-md border flex flex-col gap-3.5">
+      <h2 data-design-text-token="title-md" class="font-title text-title-md">صدا و بازخورد لمسی</h2>
+
+      <div class="flex flex-col gap-1.5">
+        <label class="flex items-center justify-between gap-3 cursor-pointer">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-[20px] theme-accent" aria-hidden="true">volume_up</span>
+            <span data-design-text-token="body-md" class="text-body-md">افکت‌های صوتی بازی</span>
+          </div>
+          <input id="sfx-toggle" type="checkbox" checked onchange="saveAudio()" class="w-5 h-5 rounded text-gold-accent">
+        </label>
+        <input id="sfx-vol" type="range" min="0" max="100" value="80" onchange="saveAudio()" aria-label="شدت صدای افکت‌ها" class="w-full accent-gold-accent">
+      </div>
+
+      <div class="flex flex-col gap-1.5">
+        <label class="flex items-center justify-between gap-3 cursor-pointer">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-[20px] theme-accent" aria-hidden="true">music_note</span>
+            <span data-design-text-token="body-md" class="text-body-md">موسیقی پس‌زمینه</span>
+          </div>
+          <input id="music-toggle" type="checkbox" onchange="saveAudio()" class="w-5 h-5 rounded text-gold-accent">
+        </label>
+        <input id="music-vol" type="range" min="0" max="100" value="50" onchange="saveAudio()" aria-label="شدت صدای موسیقی" class="w-full accent-gold-accent">
+      </div>
+
+      <label class="flex items-center justify-between gap-3 cursor-pointer pt-1 border-t border-light-outline-variant/40">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-[20px] theme-muted" aria-hidden="true">volume_off</span>
+          <span data-design-text-token="body-md" class="text-body-md">بی‌صدای کلی (Master Mute)</span>
+        </div>
+        <input id="mute-toggle" type="checkbox" onchange="saveAudio()" class="w-5 h-5 rounded text-gold-accent">
+      </label>
+
+      <label class="flex items-center justify-between gap-3 cursor-pointer">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-[20px] theme-accent" aria-hidden="true">vibration</span>
+          <span data-design-text-token="body-md" class="text-body-md">لرزش و بازخورد لمسی</span>
+        </div>
+        <input id="haptic-toggle" type="checkbox" checked onchange="saveAudio()" class="w-5 h-5 rounded text-gold-accent">
+      </label>
+    </section>
+
+    <!-- Legal & About -->
+    <section class="theme-card p-4 rounded-md border flex flex-col gap-2.5">
+      <h2 data-design-text-token="title-md" class="font-title text-title-md">اطلاعات و قوانین</h2>
+      <div class="grid grid-cols-3 gap-2">
+        <button type="button" onclick="openInfoDialog(&#39;حریم خصوصی&#39;, &#39;اطلاعات حساب و آمار بازی فقط برای ارائه تجربه مسابقه ذخیره می‌شوند و داده‌های محرمانه در نسخه اندروید به صورت امن نگهداری خواهند شد.&#39;)" class="theme-card py-2 px-2 rounded border text-label-sm">حریم خصوصی</button>
+        <button type="button" onclick="openInfoDialog(&#39;قوانین و مقررات&#39;, &#39;رعایت قوانین جوانمردانه الزامی است. ترک عمدی مسابقه آنلاین باخت فنی محسوب می‌شود.&#39;)" class="theme-card py-2 px-2 rounded border text-label-sm">شرایط استفاده</button>
+        <button type="button" onclick="openInfoDialog(&#39;درباره XO ARENA&#39;, &#39;نسخه ۱.۰.۰ • بازی رقابتی دوز در ۴ جدول استاندارد ۳×۳ تا ۱۲×۱۲.&#39;)" class="theme-card py-2 px-2 rounded border text-label-sm">درباره ما</button>
+      </div>
+      <div class="flex items-center justify-between text-label-sm theme-muted pt-1">
+        <span>نسخه برنامه</span>
+        <span dir="ltr" class="tabular-nums">v1.0.0</span>
+      </div>
+    </section>
+
+    <!-- Visually Separated Account & App Exit Actions -->
+    <section class="flex flex-col gap-2.5">
+      <h2 data-design-text-token="title-md" class="font-title text-title-md">مدیریت حساب و نشست</h2>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button type="button" onclick="document.getElementById(&#39;logout-dialog&#39;).showModal()" class="theme-card py-3 px-3 rounded border border-light-error text-light-error flex items-center justify-center gap-1.5">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-sm" class="text-label-sm font-semibold">خروج از حساب</span>
+        </button>
+        <button type="button" onclick="document.getElementById(&#39;delete-dialog&#39;).showModal()" class="theme-card py-3 px-3 rounded border border-light-error text-light-error flex items-center justify-center gap-1.5">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete_forever</span>
+          <span data-design-text-token="label-sm" class="text-label-sm font-semibold">حذف حساب</span>
+        </button>
+      </div>
+
+      <div class="border-t border-light-outline-variant/40 my-1"></div>
+
+      <button type="button" onclick="document.getElementById(&#39;exit-dialog&#39;).showModal()" class="w-full py-3 px-4 rounded bg-light-error text-light-on-error flex items-center justify-between">
+        <span data-design-text-token="label-lg" class="text-label-lg">خروج از برنامه</span>
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">power_settings_new</span>
+      </button>
+    </section>
+  </main>
+
+  <!-- Info Dialog (Privacy / Terms / About) -->
+  <dialog id="info-dialog" class="w-full max-w-sm rounded-md border theme-card p-5 shadow-xl backdrop:bg-black/60">
+    <h2 id="info-title" data-design-text-token="headline-md" class="font-headline text-headline-md mb-2">اطلاعات</h2>
+    <p id="info-body" data-design-text-token="body-md" class="text-body-md theme-muted mb-5"></p>
+    <button type="button" onclick="document.getElementById(&#39;info-dialog&#39;).close()" class="theme-card w-full py-2.5 rounded border text-label-lg">بستن</button>
+  </dialog>
+
+  <!-- Log Out Confirmation Dialog -->
+  <dialog id="logout-dialog" role="alertdialog" class="w-full max-w-sm rounded-md border-2 border-light-error theme-card p-5 shadow-xl backdrop:bg-black/60">
+    <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-error mb-2">خروج از حساب کاربری؟</h2>
+    <p data-design-text-token="body-md" class="text-body-md theme-muted mb-5">
+      با خروج از حساب، به صفحه خوش‌آمدگویی بازمی‌گردید و برای بازی آنلاین باید دوباره وارد شوید.
+    </p>
+    <footer class="grid grid-cols-2 gap-2">
+      <button type="button" onclick="document.getElementById(&#39;logout-dialog&#39;).close()" class="theme-card py-2.5 rounded border">انصراف</button>
+      <a href="../welcome-auth/WelcomeAuth.html" class="py-2.5 rounded bg-light-error text-light-on-error text-center">تایید خروج</a>
+    </footer>
+  </dialog>
+
+  <!-- Delete Account Confirmation Dialog -->
+  <dialog id="delete-dialog" role="alertdialog" class="w-full max-w-sm rounded-md border-2 border-light-error theme-card p-5 shadow-xl backdrop:bg-black/60">
+    <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-error mb-2">حذف دائمی حساب کاربری؟</h2>
+    <p data-design-text-token="body-md" class="text-body-md theme-muted mb-5">
+      تمامی اطلاعات پروفایل، آواتار، دوستان و سوابق آنلاین شما حذف خواهد شد (در پروتوتایپ شبیه‌سازی می‌شود).
+    </p>
+    <footer class="grid grid-cols-2 gap-2">
+      <button type="button" onclick="document.getElementById(&#39;delete-dialog&#39;).close()" class="theme-card py-2.5 rounded border">انصراف</button>
+      <a href="../welcome-auth/WelcomeAuth.html" onclick="clearLocalUser()" class="py-2.5 rounded bg-light-error text-light-on-error text-center">حذف حساب</a>
+    </footer>
+  </dialog>
+
+  <!-- Exit Game Confirmation Dialog -->
+  <dialog id="exit-dialog" role="alertdialog" class="w-full max-w-sm rounded-md border-2 border-light-error theme-card p-5 shadow-xl backdrop:bg-black/60">
+    <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-error mb-2">بستن کامل برنامه؟</h2>
+    <p data-design-text-token="body-md" class="text-body-md theme-muted mb-5">
+      آیا مطمئن هستید که می‌خواهید از برنامه XO ARENA خارج شوید؟
+    </p>
+    <footer class="grid grid-cols-2 gap-2">
+      <button type="button" onclick="document.getElementById(&#39;exit-dialog&#39;).close()" class="theme-card py-2.5 rounded border">ادامه حضور</button>
+      <button type="button" onclick="document.getElementById(&#39;exit-dialog&#39;).close()" class="py-2.5 rounded bg-light-error text-light-on-error">خروج از برنامه</button>
+    </footer>
+  </dialog>
+
+  <!-- Shared 4-Tab Bottom Navigation -->
+  <nav aria-label="ناوبری اصلی" class="theme-nav fixed bottom-0 inset-x-0 border-t z-40">
+    <div class="max-w-md mx-auto grid grid-cols-4 h-16">
+      <a href="../main-menu/MainMenu.html" class="flex flex-col items-center justify-center gap-0.5 theme-muted">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm" class="text-label-sm">خانه</span>
+      </a>
+      <a href="../online-lobby/OnlineLobby.html" class="flex flex-col items-center justify-center gap-0.5 theme-muted">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">public</span>
+        <span data-design-text-token="label-sm" class="text-label-sm">آنلاین</span>
+      </a>
+      <a href="../profile-history/ProfileHistory.html" class="flex flex-col items-center justify-center gap-0.5 theme-muted">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">leaderboard</span>
+        <span data-design-text-token="label-sm" class="text-label-sm">پروفایل</span>
+      </a>
+      <a href="../settings/Settings.html" class="flex flex-col items-center justify-center gap-0.5 theme-accent font-label">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">settings</span>
+        <span data-design-text-token="label-sm" class="text-label-sm">تنظیمات</span>
+      </a>
+    </div>
+  </nav>
+
+  <script>
+    (function init() {
+      try {
+        var t = localStorage.getItem('xo_theme') || 'classic';
+        if (t === 'gold') t = 'blackgold';
+        applyThemeUI(t);
+        var sfx = localStorage.getItem('xo_sfx');
+        var mus = localStorage.getItem('xo_music');
+        var hap = localStorage.getItem('xo_haptic');
+        if (sfx !== null) document.getElementById('sfx-toggle').checked = (sfx === '1');
+        if (mus !== null) document.getElementById('music-toggle').checked = (mus === '1');
+        if (hap !== null) document.getElementById('haptic-toggle').checked = (hap === '1');
+      } catch (e) {}
+    })();
+
+    function setTheme(t) {
+      try { localStorage.setItem('xo_theme', t); } catch (e) {}
+      applyThemeUI(t);
+      flashSaved();
+    }
+
+    function applyThemeUI(t) {
+      if (t === 'gold') t = 'blackgold';
+      document.documentElement.setAttribute('data-theme', t);
+      ['classic','dark','blackgold'].forEach(function(k) {
+        var btn = document.getElementById('th-' + k);
+        if (!btn) return;
+        btn.className = (k === t ? 'theme-card-elevated border-2' : 'theme-card border') + ' p-3 rounded flex flex-col items-center gap-2 transition-all';
+      });
+    }
+
+    function saveAudio() {
+      try {
+        localStorage.setItem('xo_sfx', document.getElementById('sfx-toggle').checked ? '1' : '0');
+        localStorage.setItem('xo_music', document.getElementById('music-toggle').checked ? '1' : '0');
+        localStorage.setItem('xo_haptic', document.getElementById('haptic-toggle').checked ? '1' : '0');
+      } catch (e) {}
+      flashSaved();
+    }
+
+    function openInfoDialog(title, body) {
+      document.getElementById('info-title').textContent = title;
+      document.getElementById('info-body').textContent = body;
+      document.getElementById('info-dialog').showModal();
+    }
+    function clearLocalUser() {
+      try { localStorage.removeItem('xo_user'); } catch (e) {}
+    }
+
+    function flashSaved() {
+      var b = document.getElementById('saved-badge');
+      b.hidden = false;
+      setTimeout(function() { b.hidden = true; }, 1200);
+    }
+  </script>
+
+
+</body></html>
